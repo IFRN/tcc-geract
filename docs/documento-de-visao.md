@@ -20,24 +20,17 @@
 
 ### 1.1 Propósito
 
-Este documento estabelece a visão do produto a ser desenvolvido como Trabalho de Conclusão de
-Curso: quem são seus usuários, qual problema resolve, o que está e o que não está no seu
-escopo, e sob quais critérios será considerado válido. 
+Este documento estabelece a visão do produto a ser desenvolvido como Trabalho de Conclusão de Curso: quem são seus usuários, qual problema resolve, o que está e o que não está no seu escopo, e sob quais critérios será considerado válido.
 
 ### 1.2 Escopo
 
-O produto é uma plataforma web que recebe Casos de Uso preenchidos em template padronizado e
-gera, a partir das Condições de Entrada declaradas, casos de teste funcionais pelas técnicas de
-Particionamento por Classes de Equivalência (PCE) e Análise de Valor Limite (AVL), exibindo-os
-com a respectiva justificativa e exportando-os como documento Markdown.
+O produto é uma plataforma web que recebe Casos de Uso preenchidos em template padronizado e gera, a partir das Condições de Entrada declaradas, casos de teste funcionais pelas técnicas de Particionamento por Classes de Equivalência (PCE) e Análise de Valor Limite (AVL), exibindo-os com a respectiva justificativa e exportando-os como documento Markdown.
 
-A plataforma é um MVP acadêmico. A prioridade é a correção da aplicação das técnicas e sua
-validação, não a amplitude funcional.
+A plataforma é um MVP acadêmico. A prioridade é a correção da aplicação das técnicas e sua validação, não a amplitude funcional.
 
 ### 1.3 Definições
 
-A terminologia do projeto está definida no glossário, em `GLOSSARIO.md`, na raiz do repositório.
-Os termos ali definidos são usados neste documento com o sentido exato que recebem no glossário.
+A terminologia do projeto está definida no glossário, em `GLOSSARIO.md`, na raiz do repositório. Os termos ali definidos são usados neste documento com o sentido exato que recebem no glossário.
 
 ---
 
@@ -45,26 +38,13 @@ Os termos ali definidos são usados neste documento com o sentido exato que rece
 
 ### 2.1 Problema
 
-O projeto de casos de teste funcionais exige uma abstração que estudantes em formação
-frequentemente não dominam: identificar quais são as entradas de um requisito, particionar seu
-domínio em classes válidas e inválidas, localizar os limites dessas classes e derivar valores
-representativos. Feito à mão, o processo é lento, exige conhecimento técnico consolidado e está
-sujeito a erro. A ausência de ferramentas de apoio dedicadas a essa etapa contribui para que os
-testes sejam negligenciados ou executados de forma ineficaz no ambiente acadêmico.
+O projeto de casos de teste funcionais exige uma abstração que estudantes em formação frequentemente não dominam: identificar quais são as entradas de um requisito, particionar seu domínio em classes válidas e inválidas, localizar os limites dessas classes e derivar valores representativos. Feito à mão, o processo é lento, exige conhecimento técnico consolidado e está sujeito a erro. A ausência de ferramentas de apoio dedicadas a essa etapa contribui para que os testes sejam negligenciados ou executados de forma ineficaz no ambiente acadêmico.
 
-O problema não é a falta de automação de execução de testes, já que há ferramentas para isso.
-É a falta de apoio à **etapa anterior**: a derivação dos casos a partir do requisito, que é
-justamente a etapa conceitual.
+O problema não é a falta de automação de execução de testes, já que há ferramentas para isso. É a falta de apoio à **etapa anterior**: a derivação dos casos a partir do requisito, que é justamente a etapa conceitual.
 
 ### 2.2 Declaração de posicionamento
 
-Para **estudantes de computação aprendendo a projetar testes funcionais**, que **precisam
-derivar casos de teste a partir de requisitos e não dominam ainda a abstração exigida**, a
-plataforma é uma **ferramenta web de apoio à derivação de casos de teste** que **aplica PCE e
-AVL sobre Casos de Uso estruturados e explica, caso por caso, por que cada valor foi
-escolhido**. Diferente de ferramentas de automação de execução de testes, ela atua na etapa de
-projeto dos casos e trata a justificativa da derivação como parte do produto, não como
-metadado.
+Para **estudantes de computação aprendendo a projetar testes funcionais**, que **precisam derivar casos de teste a partir de requisitos e não dominam ainda a abstração exigida**, a plataforma é uma **ferramenta web de apoio à derivação de casos de teste** que **aplica PCE e AVL sobre Casos de Uso estruturados e explica, caso por caso, por que cada valor foi escolhido**. Diferente de ferramentas de automação de execução de testes, ela atua na etapa de projeto dos casos e trata a justificativa da derivação como parte do produto, não como metadado.
 
 ---
 
@@ -82,9 +62,7 @@ metadado.
 
 ### 4.1 Perspectiva
 
-A plataforma é autônoma: não se integra a sistemas externos, não executa os testes que gera e
-não depende de serviços de terceiros. Recebe entrada estruturada preenchida manualmente e
-produz um documento.
+A plataforma é autônoma: não se integra a sistemas externos, não executa os testes que gera e não depende de serviços de terceiros. Recebe entrada estruturada preenchida manualmente e produz um documento.
 
 ### 4.2 Fluxo do produto
 
@@ -100,8 +78,7 @@ Estudante
 
 ### 4.3 Suposições e dependências
 
-- A entrada é estruturada. A interpretação de requisitos em linguagem natural está fora do
-  escopo, e o Estudante é responsável por traduzir o requisito para o template.
+- A entrada é estruturada. A interpretação de requisitos em linguagem natural está fora do escopo, e o Estudante é responsável por traduzir o requisito para o template.
 - O motor de geração é determinístico: o mesmo CDU produz sempre o mesmo conjunto de casos.
 - Não há autenticação; o ambiente é de uso individual.
 

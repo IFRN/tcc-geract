@@ -1,20 +1,12 @@
 # GeraCT
 
-Plataforma web que gera casos de teste funcionais a partir de Casos de Uso estruturados,
-aplicando Particionamento por Classes de Equivalência (PCE) e Análise de Valor Limite (AVL).
-O usuário preenche um template de CDU declarando as condições de entrada e suas restrições; a
-plataforma deriva as classes válidas e inválidas, os valores de limite e os casos de teste
-correspondentes, cada um acompanhado da justificativa que explica por que aquele valor existe.
+Plataforma web que gera casos de teste funcionais a partir de Casos de Uso estruturados, aplicando Particionamento por Classes de Equivalência (PCE) e Análise de Valor Limite (AVL). O usuário preenche um template de CDU declarando as condições de entrada e suas restrições; a plataforma deriva as classes válidas e inválidas, os valores de limite e os casos de teste correspondentes, cada um acompanhado da justificativa que explica por que aquele valor existe.
 
-O público-alvo é o estudante que está aprendendo a projetar testes funcionais. A explicação de
-cada caso é parte do produto, não metadado: a plataforma existe para reduzir a barreira
-conceitual da etapa de derivação, não para acelerar a execução de testes.
+O público-alvo é o estudante que está aprendendo a projetar testes funcionais. A explicação de cada caso é parte do produto, não metadado: a plataforma existe para reduzir a barreira conceitual da etapa de derivação, não para acelerar a execução de testes.
 
 ## Trabalho de Conclusão de Curso
 
-**Título:** Geração de casos de teste funcionais a partir de casos de uso estruturados: uma
-plataforma web de apoio ao ensino de particionamento por classes de equivalência e análise de
-valor limite
+**Título:** Geração de casos de teste funcionais a partir de casos de uso estruturados: uma plataforma web de apoio ao ensino de particionamento por classes de equivalência e análise de valor limite
 
 **Autora:** Emanuelly Karine Fernandes dos Santos
 
@@ -24,8 +16,7 @@ valor limite
 
 ## Ambiente local
 
-> A preencher conforme o ambiente for configurado (a partir de 12/10), mantendo as dependências
-> fixadas — o RNF04 exige que o projeto suba a partir deste README, em repositório limpo.
+> A preencher conforme o ambiente for configurado (a partir de 12/10), mantendo as dependências fixadas — o RNF04 exige que o projeto suba a partir deste README, em repositório limpo.
 
 ```bash
 # backend
@@ -39,8 +30,7 @@ cd frontend && npm install && npm run dev
 
 ## Testes
 
-O motor de geração é independente de banco, framework web e interface. Sua suíte é derivada dos
-cenários do Gabarito, em `gabarito/`.
+O motor de geração é independente de banco, framework web e interface. Sua suíte é derivada dos cenários do Gabarito, em `gabarito/`.
 
 ```bash
 cd backend && pytest

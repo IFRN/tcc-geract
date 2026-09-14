@@ -5,20 +5,13 @@
 
 ## Context
 
-O Gabarito tem três usos simultâneos: oráculo da validação, suíte de testes automatizados do
-motor (RNF02) e apêndice do TCC. Mantê-lo em dois formatos — um documento legível para o texto
-e um conjunto de fixtures para os testes — levaria à divergência entre eles: uma correção
-aplicada aos testes durante o desenvolvimento não se refletiria no apêndice, e o trabalho seria
-entregue com um anexo que não corresponde ao que foi efetivamente verificado.
+O Gabarito tem três usos simultâneos: oráculo da validação, suíte de testes automatizados do motor (RNF02) e apêndice do TCC. Mantê-lo em dois formatos — um documento legível para o texto e um conjunto de fixtures para os testes — levaria à divergência entre eles: uma correção aplicada aos testes durante o desenvolvimento não se refletiria no apêndice, e o trabalho seria entregue com um anexo que não corresponde ao que foi efetivamente verificado.
 
 É o mesmo problema de informação duplicada tratado no ADR-0003, agora em documentação.
 
 ## Decision
 
-O Gabarito existe uma única vez, em arquivos YAML no diretório `gabarito/`, um por Cenário
-Controlado, contendo o CDU de entrada e os Casos de Teste esperados. Os testes automatizados o
-carregam diretamente como parametrização, e o apêndice em Markdown é gerado a partir dele por
-script. Correções são permitidas e versionadas, com data e justificativa no histórico.
+O Gabarito existe uma única vez, em arquivos YAML no diretório `gabarito/`, um por Cenário Controlado, contendo o CDU de entrada e os Casos de Teste esperados. Os testes automatizados o carregam diretamente como parametrização, e o apêndice em Markdown é gerado a partir dele por script. Correções são permitidas e versionadas, com data e justificativa no histórico.
 
 ## Alternatives considered
 

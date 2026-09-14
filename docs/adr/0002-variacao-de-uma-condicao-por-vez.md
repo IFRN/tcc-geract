@@ -5,21 +5,13 @@
 
 ## Context
 
-Um CDU realista tem mais de uma Condição de Entrada — um login tem ao menos usuário e senha.
-A fundamentação teórica adotada (Delamaro, Jino e Maldonado) determina que cada caso cubra o
-maior número possível de classes válidas, e que classes inválidas gerem casos exclusivos,
-porque um elemento inválido pode mascarar a validação de outro. Essa regra pressupõe
-combinação entre condições, enquanto o formato preliminar de caso de teste do planejamento
-supunha um valor escalar de uma única condição.
+Um CDU realista tem mais de uma Condição de Entrada — um login tem ao menos usuário e senha. A fundamentação teórica adotada (Delamaro, Jino e Maldonado) determina que cada caso cubra o maior número possível de classes válidas, e que classes inválidas gerem casos exclusivos, porque um elemento inválido pode mascarar a validação de outro. Essa regra pressupõe combinação entre condições, enquanto o formato preliminar de caso de teste do planejamento supunha um valor escalar de uma única condição.
 
 Era preciso decidir a estratégia de combinação antes de modelar o banco e a tabela de saída.
 
 ## Decision
 
-Para cada CDU: um Caso de Teste válido com todas as Condições de Entrada em valor válido; e,
-para cada classe inválida de cada condição, um caso exclusivo em que somente aquela condição é
-violada, permanecendo as demais no Valor Nominal Válido derivado pela plataforma. A AVL segue a
-mesma estratégia, variando o limite de uma condição por vez.
+Para cada CDU: um Caso de Teste válido com todas as Condições de Entrada em valor válido; e, para cada classe inválida de cada condição, um caso exclusivo em que somente aquela condição é violada, permanecendo as demais no Valor Nominal Válido derivado pela plataforma. A AVL segue a mesma estratégia, variando o limite de uma condição por vez.
 
 ## Alternatives considered
 

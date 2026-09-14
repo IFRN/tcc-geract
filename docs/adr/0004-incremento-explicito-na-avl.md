@@ -5,21 +5,13 @@
 
 ## Context
 
-O planejamento descrevia a derivação da AVL como "limite − 1, limite e limite + 1", regra
-correta apenas para domínios inteiros, que eram os únicos presentes nos exemplos. Em domínio
-decimal a mesma fórmula produz valores incorretos: para uma faixa de 0,00 a 5.000,00, o valor
-4.999 seria apresentado como imediatamente abaixo do limite superior, quando de fato pertence
-ao interior da classe válida — o caso deixaria de exercitar o limite sem que nada indicasse o
-problema.
+O planejamento descrevia a derivação da AVL como "limite − 1, limite e limite + 1", regra correta apenas para domínios inteiros, que eram os únicos presentes nos exemplos. Em domínio decimal a mesma fórmula produz valores incorretos: para uma faixa de 0,00 a 5.000,00, o valor 4.999 seria apresentado como imediatamente abaixo do limite superior, quando de fato pertence ao interior da classe válida — o caso deixaria de exercitar o limite sem que nada indicasse o problema.
 
-Numa ferramenta de propósito didático, uma derivação com a forma correta e o efeito errado é
-mais danosa que a ausência da derivação, porque ensina a técnica de modo incorreto.
+Numa ferramenta de propósito didático, uma derivação com a forma correta e o efeito errado é mais danosa que a ausência da derivação, porque ensina a técnica de modo incorreto.
 
 ## Decision
 
-A Condição de Entrada do tipo faixa numérica passa a ter um campo Incremento, com valor padrão
-1, representando a menor variação representável no domínio. A AVL deriva `limite − incremento`,
-`limite` e `limite + incremento`.
+A Condição de Entrada do tipo faixa numérica passa a ter um campo Incremento, com valor padrão 1, representando a menor variação representável no domínio. A AVL deriva `limite − incremento`, `limite` e `limite + incremento`.
 
 ## Alternatives considered
 

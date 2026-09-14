@@ -5,21 +5,13 @@
 
 ## Context
 
-O planejamento previa armazenar os CDUs e os casos de teste gerados. O motor de geração,
-porém, é determinístico: PCE e AVL são aritmética sobre as Restrições declaradas, sem
-aleatoriedade nem inferência, de modo que o mesmo CDU produz sempre o mesmo conjunto de casos.
+O planejamento previa armazenar os CDUs e os casos de teste gerados. O motor de geração, porém, é determinístico: PCE e AVL são aritmética sobre as Restrições declaradas, sem aleatoriedade nem inferência, de modo que o mesmo CDU produz sempre o mesmo conjunto de casos.
 
-Armazenar os casos significaria persistir informação derivada, com o problema associado de
-desatualização silenciosa: ao editar o limite de uma Condição de Entrada, os casos já gravados
-passariam a afirmar classificações incorretas. Corrigir isso exigiria invalidação em cascata,
-recálculo no salvamento ou restrição à edição de CDUs já processados — complexidade relevante
-para um MVP com prazo curto e uma interrupção prevista no cronograma.
+Armazenar os casos significaria persistir informação derivada, com o problema associado de desatualização silenciosa: ao editar o limite de uma Condição de Entrada, os casos já gravados passariam a afirmar classificações incorretas. Corrigir isso exigiria invalidação em cascata, recálculo no salvamento ou restrição à edição de CDUs já processados — complexidade relevante para um MVP com prazo curto e uma interrupção prevista no cronograma.
 
 ## Decision
 
-O CDU, com suas Condições de Entrada e Restrições, é a única fonte da verdade persistida. Os
-Casos de Teste são derivados sob demanda, na consulta e na exportação, e não constituem
-entidade armazenada.
+O CDU, com suas Condições de Entrada e Restrições, é a única fonte da verdade persistida. Os Casos de Teste são derivados sob demanda, na consulta e na exportação, e não constituem entidade armazenada.
 
 ## Alternatives considered
 

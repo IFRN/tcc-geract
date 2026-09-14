@@ -1,23 +1,15 @@
 # Glossary
 ### Estudante
-Usuário primário da plataforma: aluno de graduação em computação que está aprendendo a
-projetar testes funcionais e ainda não domina a abstração de identificar entradas, classes e
-limites a partir de um requisito.
+Usuário primário da plataforma: aluno de graduação em computação que está aprendendo a projetar testes funcionais e ainda não domina a abstração de identificar entradas, classes e limites a partir de um requisito.
 
 ### Propósito didático
-A plataforma existe para reduzir a barreira conceitual do Estudante, não para acelerar o
-trabalho de um testador experiente. Consequência: cada caso gerado precisa vir acompanhado da
-Justificativa que explica por que ele existe.
+A plataforma existe para reduzir a barreira conceitual do Estudante, não para acelerar o trabalho de um testador experiente. Consequência: cada caso gerado precisa vir acompanhado da Justificativa que explica por que ele existe (a explicação é o produto).
 
 ### Justificativa
-Texto curto, gerado junto com cada caso de teste, que declara a técnica aplicada e a razão da
-escolha daquele valor (ex.: "imediatamente abaixo do limite inferior"). É o elemento que
-converte a saída da ferramenta em material de aprendizagem.
+Texto curto, gerado junto com cada caso de teste, que declara a técnica aplicada e a razão da escolha daquele valor (ex.: "imediatamente abaixo do limite inferior"). É o elemento que converte a saída da ferramenta em material de aprendizagem.
 
 ### Caso de Uso (CDU)
-Descrição estruturada de uma interação entre um ator e o sistema, preenchida pelo Estudante a
-partir de um template padronizado. É o recipiente que agrupa e dá contexto às Condições de
-Entrada, e a unidade pela qual os resultados são organizados, consultados e exportados.
+Descrição estruturada de uma interação entre um ator e o sistema, preenchida pelo Estudante a partir de um template padronizado. É o recipiente que agrupa e dá contexto às Condições de Entrada, e a unidade pela qual os resultados são organizados, consultados e exportados.
 Fluxos, atores, pré e pós-condições integram o CDU para fins de contexto e rastreabilidade,
 mas não são processados pelas técnicas.
 
@@ -196,8 +188,7 @@ a Restrição violada, e desta para a Exceção que deve ser acionada.
 Estrutura de preenchimento, organizada em quatro blocos:
 
 - **Identificação** — Código (obrigatório, único) e Nome (obrigatório).
-- **Contexto** — Ator (obrigatório), Fluxo principal (obrigatório, pois é o que caracteriza um
-  Caso de Uso), Pré-condições, Fluxos alternativos e Pós-condições (opcionais).
+- **Contexto** — Ator principal e Fluxo normal (obrigatórios; o fluxo normal é o que caracteriza um Caso de Uso), Evento disparador, Pré-condição, Fluxos alternativos e as Pós-condições em caso de sucesso e em caso de falha (opcionais).
 - **Exceções** — lista de código e descrição; opcional, porém necessária para referenciar
   Saídas Esperadas.
 - **Condições de Entrada** — lista; cada item com nome, tipo, Obrigatoriedade, as Restrições
@@ -207,8 +198,24 @@ Estrutura de preenchimento, organizada em quatro blocos:
 Os campos de contexto não são processados pelas técnicas: existem para caracterizar o artefato
 como Caso de Uso e sustentar a Rastreabilidade.
 
+A estrutura deriva do formulário de caso de uso do CPRE Foundation Level (IREB), estendida com os blocos de Regras de Negócio, Exceções e Condições de Entrada. Os nomes dos campos emprestados seguem os do CPRE: o que a literatura em português costuma chamar de "fluxo principal" aparece como Fluxo normal, e "ator" como Ator principal. Não foram adotados os campos Extensões, Outros atores e Informações relacionadas.
+
+### Pós-condição em caso de sucesso e em caso de falha
+
+Estados finais esperados do CDU, declarados separadamente. Correspondem ao Resultado Esperado binário: a pós-condição de sucesso é o que o caso válido verifica, e a de falha é o que os casos inválidos verificam. Declará-las em campos distintos, como faz o CPRE, evita que a distinção se perca num campo único de pós-condições.
+
 ### GeraCT
 Nome da plataforma. Formado por "gera" e "CT", a sigla de Caso de Teste já usada na
 identificação dos casos (CT-001, CT-002). No texto do TCC aparece como "a plataforma,
 denominada GeraCT" na primeira ocorrência e como GeraCT nas demais. Repositório:
 `tcc-geract`.
+
+### Regra de Negócio
+
+Afirmação sobre o domínio declarada no CDU, identificada por código e descrição, na mesma estrutura das Exceções (ex.: RN01 — o cadastro é permitido apenas para candidatos de 12 a 18 anos). Não é processada pelas técnicas: existe para ajudar o Estudante a descobrir quais são as Condições de Entrada e quais Exceções decorrem delas. Condições de Entrada e Exceções podem referenciar a Regra de Negócio que as originou.
+
+Distingue-se da Restrição: a Regra de Negócio é o enunciado do domínio; a Restrição é o limite formal sobre uma variável, derivado dele. Uma Regra pode originar várias Restrições, ou nenhuma — "o sistema deve registrar log de acesso" é regra legítima e não impõe limite a nenhum dado informado pelo usuário.
+
+### Dica de cobertura
+
+Aviso que a plataforma exibe quando uma Regra de Negócio declarada não originou nenhuma Condição de Entrada, convidando o Estudante a verificar se ela impõe algum limite sobre um dado informado. Nunca bloqueia a geração, e o Estudante pode marcar a Regra como não geradora de entrada — sem isso, toda regra de fluxo produziria alarme falso e o aviso passaria a ser ignorado. É a forma preferida de orientar: uma lacuna concreta e nomeada, em vez de um texto instrutivo genérico na interface.
