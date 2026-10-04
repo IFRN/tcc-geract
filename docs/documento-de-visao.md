@@ -84,36 +84,58 @@ Estudante
 
 ---
 
-## 5. Requisitos Funcionais (RF)
+## 5. Requisitos
 
-| # | Recurso | Descrição |
-| --- | --- | --- |
-| R01 | Cadastro de CDU | Preenchimento do template padronizado, identificado por Código único obrigatório e Nome descritivo |
-| R02 | Declaração de Condições de Entrada | Registro estruturado de cada variável de entrada com tipo, Restrições, Obrigatoriedade e Saída Esperada opcional por Restrição |
-| R03 | Consulta e edição de CDUs | Listagem plana dos CDUs cadastrados, com abertura, edição e exclusão |
-| R04 | Geração por PCE | Derivação das classes válidas e inválidas de cada Condição de Entrada e seleção de um valor representativo por classe |
-| R05 | Geração por AVL | Derivação dos valores sobre e imediatamente acima e abaixo de cada limitante, para condições de domínio ordenado |
-| R06 | Declaração de aplicabilidade | Registro explícito, com motivo, quando uma técnica não se aplica a uma Condição de Entrada |
-| R07 | Marca de redundância | Indicação dos casos cujo valor já foi derivado por outra técnica no mesmo CDU |
-| R08 | Visualização dos resultados | Apresentação em tabela, agrupada por Condição de Entrada e, dentro dela, por técnica, com PCE antes da AVL |
-| R09 | Exportação em Markdown | Geração de um Documento de Casos de Teste por CDU, produzido no backend pelo mesmo motor que alimenta a tela |
-| R10 | Persistência dos CDUs | Armazenamento dos CDUs, Condições de Entrada e Restrições, que constituem a única fonte da verdade |
-| R11 | Regras de negócio | Declaração opcional de regras identificadas por código, referenciáveis pelas Condições de Entrada e pelas Exceções que delas decorrem |
-| R12 | Dica de cobertura | Aviso, não bloqueante, quando uma regra declarada não originou nenhuma Condição de Entrada |
-| R13 | Material de apoio às técnicas | Páginas de consulta que explicam o Particionamento por Classes de Equivalência, a Análise de Valor Limite e a ocorrência de casos redundantes, com exemplos resolvidos |
+### 5.1 Requisitos Funcionais (RF)
+
+| Identificador | Descrição |
+| --- | --- |
+| **Gestão de CDU** | |
+| RF01 | O sistema deve permitir que o estudante cadastre um CDU, informando seu Código e seu Nome descritivo. |
+| RF02 | O sistema deve impedir o cadastro de um CDU cujo Código já esteja cadastrado na plataforma. |
+| RF03 | O sistema deve permitir que o estudante salve um CDU como rascunho, mesmo que ainda não atenda aos critérios de aptidão à geração. |
+| RF04 | O sistema deve permitir que o estudante edite os dados de um CDU cadastrado. |
+| RF05 | O sistema deve permitir que o estudante exclua um CDU cadastrado. |
+| RF06 | O sistema deve permitir que o estudante consulte os dados de um CDU cadastrado. |
+| RF07 | O sistema deve persistir os CDUs, as Condições de Entrada, as Restrições, as Regras de Negócio e as Exceções cadastrados, sem persistir os Casos de Teste, que são derivados sob demanda. |
+| **Declaração de entrada** | |
+| RF08 | O sistema deve permitir que o estudante cadastre Condições de Entrada com tipo, Restrições e indicação de Obrigatoriedade. |
+| RF09 | O sistema deve permitir que o estudante cadastre Exceções identificadas por código e descrição. |
+| RF10 | O sistema deve permitir que o estudante declare uma Saída Esperada para uma Restrição, referenciando uma Exceção cadastrada. |
+| RF11 | O sistema deve permitir que o estudante cadastre Regras de Negócio identificadas por código e descrição. |
+| RF12 | O sistema deve permitir que o estudante associe uma Regra de Negócio à Condição de Entrada que dela se origina. |
+| RF13 | O sistema deve permitir que o estudante associe uma Regra de Negócio à Exceção que dela se origina. |
+| RF14 | O sistema deve exibir uma dica de cobertura, sem bloquear a geração, quando uma Regra de Negócio marcada como geradora de entrada não estiver associada a nenhuma Condição de Entrada. |
+| RF15 | O sistema deve permitir que o estudante marque uma Regra de Negócio como não geradora de entrada. |
+| **Geração** | |
+| RF16 | O sistema deve permitir a geração de casos de teste somente quando o CDU contiver ao menos uma Condição de Entrada com ao menos uma Restrição. |
+| RF17 | O sistema deve informar ao estudante quais Condições de Entrada ou Restrições faltam para que o CDU esteja apto à geração, em vez de apresentar uma tabela vazia. |
+| RF18 | O sistema deve gerar casos de teste por PCE, derivando classes válidas e inválidas e selecionando um valor representativo por classe. |
+| RF19 | O sistema deve gerar casos de teste por AVL, derivando valores sobre e imediatamente acima e abaixo dos limitantes de domínios ordenados. |
+| RF20 | O sistema deve informar quando uma técnica não for aplicável a uma Condição de Entrada e exibir o motivo. |
+| RF21 | O sistema deve marcar os casos de teste cujo valor também tenha sido derivado por outra técnica no mesmo CDU. |
+| **Apresentação e exportação** | |
+| RF22 | O sistema deve exibir os casos de teste agrupados por Condição de Entrada e por técnica, apresentando PCE antes de AVL. |
+| RF23 | O sistema deve permitir que o estudante exporte um Documento de Casos de Teste em Markdown para cada CDU, com resultados gerados pelo mesmo motor utilizado na interface. |
+| **Material de apoio** | |
+| RF24 | O sistema deve disponibilizar material de consulta sobre PCE, AVL e casos redundantes, com exemplos resolvidos. |
+
+Os requisitos RF16, RF17, RF20, RF21 e RF14 merecem esclarecimento. O RF16 impede a geração sem ao menos uma Condição de Entrada restringida, enquanto o RF17 informa o que falta em vez de exibir uma tabela vazia. O RF20 explicita o motivo da inaplicabilidade de uma técnica, como ocorre com a AVL para um conjunto de valores. O RF21 mantém casos derivados por técnicas diferentes mesmo quando compartilham o mesmo valor, preservando o raciocínio didático; a marca indica a sobreposição, sem deduplicar os casos. O RF14 aponta uma Regra de Negócio marcada como geradora que ainda não originou uma Condição de Entrada, sem impedir a geração. Como nem toda regra gera uma entrada, o RF15 permite classificá-la como não geradora e evita avisos indevidos.
 
 ---
 
-## 5.1 Requisitos Não-Funcionais (RNF)
+### 5.2 Requisitos Não-Funcionais (RNF)
 
 
-| # | Requisito | Verificação |
+| Identificador | Requisito | Verificação |
 | --- | --- | --- |
 | RNF01 | Determinismo: a mesma entrada produz sempre a mesma saída, na mesma ordem | Execução repetida do mesmo CDU com comparação das saídas |
 | RNF02 | Testabilidade: o motor de geração é implementado sem dependência de banco, framework web ou interface, e coberto por testes automatizados derivados do Gabarito | Suíte de testes do motor executável isoladamente |
 | RNF03 | Tempo de resposta: geração síncrona em menos de 2 segundos para um CDU de até 10 Condições de Entrada | Medição sobre os Cenários Controlados |
 | RNF04 | Reprodutibilidade: o projeto sobe em ambiente local a partir de instruções documentadas, com dependências fixadas | Execução a partir do repositório limpo, seguindo apenas o README |
 | RNF05 | Terminologia consistente: interface, Markdown gerado e texto do TCC usam os termos do glossário, em português | Revisão cruzada contra `GLOSSARIO.md` |
+
+O RNF02 merece destaque porque trata da confiabilidade do próprio mecanismo que constitui o objeto do trabalho. O motor é testado automaticamente contra o Gabarito, derivado manualmente antes da implementação; assim, a saída da plataforma é comparada a uma referência independente, evitando que a validação dependa apenas do comportamento esperado por quem desenvolveu o código. A execução isolada do motor também permite verificar essa lógica sem interferência do banco de dados ou da interface.
 
 
 ## 6. Restrições
@@ -203,5 +225,7 @@ a divergência evidencia que a técnica é subespecificada nesse ponto.
 | Template de CDU indefinido na implementação | Estrutura do template e das Condições de Entrada validada com a orientação antes de telas e banco |
 | Validação circular | Gabarito elaborado e datado antes da implementação, com os exemplos da literatura como primeiros cenários |
 | Atraso na implementação | O motor é independente de banco e interface e pode ser implementado e testado isoladamente, antes deles |
+| Tempo disponível reduzido por causa do concurso | Priorizar o fluxo essencial do MVP e adiar recursos que não contribuam diretamente para cadastro, geração e exportação |
+| Divergência entre documentação e implementação | Revisar requisitos, Gabarito e documentação junto às alterações do motor e executar a suíte de testes correspondente |
 
 

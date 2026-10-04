@@ -1,0 +1,18 @@
+flowchart TD
+
+    A["1. Cadastro de CDU"] --> B["2. Condições de Entrada"]
+
+    B --> C["3. Verificação das técnicas aplicáveis"]
+
+    C --> D["PCE<br/>Particionamento por Classes de Equivalência"]
+
+    C --> E["AVL<br/>Análise de Valor Limite"]
+
+    D --> F["4. Geração dos Casos de Teste"]
+    E --> F
+
+    F --> G["5. Visualização dos Resultados"]
+
+    G --> H["6. Exportação em Markdown"]
+
+    H --> I["Documento de Casos de Teste"]
