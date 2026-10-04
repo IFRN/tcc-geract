@@ -98,6 +98,9 @@ Estudante
 | R08 | Visualização dos resultados | Apresentação em tabela, agrupada por Condição de Entrada e, dentro dela, por técnica, com PCE antes da AVL |
 | R09 | Exportação em Markdown | Geração de um Documento de Casos de Teste por CDU, produzido no backend pelo mesmo motor que alimenta a tela |
 | R10 | Persistência dos CDUs | Armazenamento dos CDUs, Condições de Entrada e Restrições, que constituem a única fonte da verdade |
+| R11 | Regras de negócio | Declaração opcional de regras identificadas por código, referenciáveis pelas Condições de Entrada e pelas Exceções que delas decorrem |
+| R12 | Dica de cobertura | Aviso, não bloqueante, quando uma regra declarada não originou nenhuma Condição de Entrada |
+| R13 | Material de apoio às técnicas | Páginas de consulta que explicam o Particionamento por Classes de Equivalência, a Análise de Valor Limite e a ocorrência de casos redundantes, com exemplos resolvidos |
 
 ---
 
@@ -134,7 +137,11 @@ Estudante
 - Autenticação, perfis e gerenciamento de usuários.
 - Colaboração, gerenciamento de projetos ou agrupamento de CDUs.
 - Pesquisa e refinamento de usabilidade e experiência do usuário. O caráter didático do produto
-  está no conteúdo gerado, não na interface.
+  está no conteúdo gerado e no material de apoio, não no refinamento da interface.
+- Painel inicial com retomada de sessão e estatísticas de uso. Depende de estado que a
+  derivação sob demanda não mantém, e atende à conveniência e não à aprendizagem.
+- Exercícios interativos no material de apoio. Implicariam um segundo motor de geração,
+  paralelo ao principal.
 - Condições de entrada do tipo data, e demais técnicas funcionais como Grafo Causa-Efeito.
 - Histórico de gerações e comparação entre versões de um mesmo CDU.
 
