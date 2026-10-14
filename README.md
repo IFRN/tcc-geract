@@ -1,6 +1,6 @@
 # GeraCT
 
-Plataforma web que gera casos de teste funcionais a partir de Casos de Uso estruturados, aplicando Particionamento por Classes de Equivalência (PCE) e Análise de Valor Limite (AVL). O usuário preenche um template de CDU declarando as condições de entrada e suas restrições; a plataforma deriva as classes válidas e inválidas, os valores de limite e os casos de teste correspondentes, cada um acompanhado da justificativa que explica por que aquele valor existe.
+Plataforma web que gera casos de teste funcionais a partir de Casos de Uso estruturados, aplicando Particionamento por Classes de Equivalência (PCE) e Análise de Valor Limite (AVL). O usuário preenche um template de CDU declarando as variáveis de entrada e suas condições; a plataforma deriva as classes válidas e inválidas, os valores de limite e os casos de teste correspondentes, cada um acompanhado da justificativa que explica por que aquele valor existe.
 
 O público-alvo é o estudante que está aprendendo a projetar testes funcionais. A explicação de cada caso é parte do produto, não metadado: a plataforma existe para reduzir a barreira conceitual da etapa de derivação, não para acelerar a execução de testes.
 
