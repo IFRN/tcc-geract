@@ -1,0 +1,25 @@
+flowchart TB
+
+    UI["Front-end · React com TypeScript<br/>interface do estudante"]
+
+    subgraph API["API · Django e Django REST Framework (geract/api)"]
+        VIEWS["Endpoints HTTP e serialização"]
+        EXPORT["Formatação do Markdown"]
+    end
+
+    subgraph MOTOR["Motor de geração · Python puro, só biblioteca padrão (geract/core)"]
+        PCE["PCE"]
+        AVL["AVL"]
+    end
+
+    DB[("PostgreSQL<br/>CDU e seus componentes")]
+
+    GAB["Gabarito · gabarito/*.yaml"]
+    TESTES["Testes do motor · pytest"]
+
+    UI -- "HTTP / JSON" --> VIEWS
+    VIEWS -- "gerar_casos(CDU)" --> MOTOR
+    EXPORT -- "gerar_casos(CDU)" --> MOTOR
+    VIEWS -- "Django ORM" --> DB
+    TESTES -- "importa" --> MOTOR
+    TESTES -- "lê" --> GAB
