@@ -18,22 +18,31 @@ O público-alvo é o estudante que está aprendendo a projetar testes funcionais
 
 > A preencher conforme o ambiente for configurado (a partir de 12/10), mantendo as dependências fixadas — o RNF04 exige que o projeto suba a partir deste README, em repositório limpo.
 
-```bash
-# backend
-cd backend && python -m venv .venv && source .venv/bin/activate
-pip install -r requirements.txt
-python manage.py migrate && python manage.py runserver
+```powershell
+# backend (execute a partir da raiz do repositório)
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+pip install -r backend/requirements.txt
+cd backend
+python manage.py migrate
+python manage.py runserver
+```
 
-# frontend
-cd frontend && npm install && npm run dev
+Para iniciar o frontend, em outro terminal a partir da raiz:
+
+```powershell
+cd frontend
+npm install
+npm run dev
 ```
 
 ## Testes
 
-O motor de geração é independente de banco, framework web e interface. Sua suíte é derivada dos cenários do Gabarito, em `gabarito/`.
+O motor de geração é validado contra os cenários do Gabarito, em `gabarito/`.
 
-```bash
-cd backend && pytest
+```powershell
+cd backend
+pytest
 ```
 
 ## Documentação
@@ -46,7 +55,7 @@ cd backend && pytest
 ## Estrutura
 
 ```
-backend/    Django; o motor PCE/AVL isolado de banco e web
+backend/    Django (config/) e domínio da aplicação (geract/core/, geract/api/)
 frontend/   React + TypeScript
 gabarito/   cenários controlados em YAML — fonte única da validação
 scripts/    geração do apêndice do TCC a partir do gabarito

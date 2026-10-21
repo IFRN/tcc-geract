@@ -1,0 +1,5 @@
+Django==5.2.18           # framework do back-end
+djangorestframework==3.18.3  # API que o front consome
+psycopg[binary]==3.3.6   # driver do PostgreSQL
+PyYAML==6.0.3            # lê o gabarito nos testes
+pytest==9.1.1            # suíte do motor

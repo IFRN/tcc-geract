@@ -1,0 +1,17 @@
+# Python
+__pycache__/
+*.py[cod]
+
+# Django e testes
+*.sqlite3
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Variáveis de ambiente
+.venv
+
+# Frontend
+node_modules/
+frontend/dist/
+frontend/build/

@@ -1,0 +1,108 @@
+# Derivado aplicando as diretrizes de Myers reportadas em Delamaro, Jino e Maldonado
+# (2007, p. 12-14). O campo `base` de cada caso indica se ele decorre da literatura (L*)
+# ou de uma regra de projeto que preenche uma lacuna dela (P*). Ver README.md.
+
+cenario: C4
+titulo: Cadastrar usuário — conjunto de valores sem ordenação
+exercita: >
+  Uma classe válida por valor admitido e a declaração explícita de inaplicabilidade da análise
+  do valor limite. A quinta recomendação de Myers trata do primeiro e do último elemento apenas
+  quando a entrada é um conjunto ordenado.
+data_derivacao: 2026-10-20
+derivado_por: Emanuelly Karine Fernandes dos Santos
+
+caso_de_uso:
+  codigo: CDU-004
+  nome: Cadastrar usuário
+  ator_principal: Administrador
+  evento_disparador: O administrador cadastra um novo usuário.
+  fluxo_normal: >
+    O administrador informa o perfil de acesso do usuário e o sistema avalia se ele é um dos
+    perfis admitidos.
+  pos_condicao_sucesso: Usuário cadastrado com o perfil informado.
+  pos_condicao_falha: Cadastro recusado e mensagem exibida.
+  regras_negocio:
+    - codigo: RN01
+      descricao: O usuário deve ter um dos perfis aluno, professor ou coordenador.
+  excecoes:
+    - codigo: E01
+      descricao: Perfil de acesso não reconhecido.
+      origem: RN01
+    - codigo: E02
+      descricao: Campo obrigatório não preenchido.
+      origem: null
+  variaveis_entrada:
+    - nome: perfil
+      tipo: conjunto_de_valores
+      obrigatoria: true
+      origem: RN01
+      condicoes:
+        valores_admitidos: [aluno, professor, coordenador]
+      saida_esperada: { fora_do_conjunto: E01, ausente: E02 }
+
+inaplicabilidades_esperadas:
+  - variavel: perfil
+    tecnica: AVL
+    motivo: >
+      A análise do valor limite explora os limitantes das classes de equivalência, e a
+      recomendação sobre conjuntos vale apenas para conjuntos ordenados. Um conjunto de valores
+      sem ordem não tem primeiro nem último elemento, de modo que não há limites a explorar.
+
+casos_esperados:
+  - id: CT-001
+    tecnica: PCE
+    variavel: perfil
+    entrada: { perfil: aluno }
+    classe: valida
+    resultado_esperado: aceito
+    justificativa: >
+      Classe válida própria do valor admitido aluno. A terceira diretriz determina uma classe válida para cada valor quando o programa pode manipulá-los de forma diferente.
+    base: L1
+    redundante_com: null
+
+  - id: CT-002
+    tecnica: PCE
+    variavel: perfil
+    entrada: { perfil: professor }
+    classe: valida
+    resultado_esperado: aceito
+    justificativa: >
+      Classe válida própria do valor admitido professor.
+    base: L1
+    redundante_com: null
+
+  - id: CT-003
+    tecnica: PCE
+    variavel: perfil
+    entrada: { perfil: coordenador }
+    classe: valida
+    resultado_esperado: aceito
+    justificativa: >
+      Classe válida própria do valor admitido coordenador.
+    base: L1
+    redundante_com: null
+
+  - id: CT-004
+    tecnica: PCE
+    variavel: perfil
+    entrada: { perfil: diretor }
+    classe: invalida
+    resultado_esperado: rejeitado
+    saida_esperada: E01
+    justificativa: >
+      Classe inválida formada por outro valor qualquer, fora do conjunto admitido.
+    base: L1
+    redundante_com: null
+
+  - id: CT-005
+    tecnica: PCE
+    variavel: perfil
+    entrada: { perfil: null }
+    classe: invalida
+    resultado_esperado: rejeitado
+    saida_esperada: E02
+    justificativa: >
+      Classe inválida de ausência de valor, decorrente da obrigatoriedade da variável.
+    base: P6
+    redundante_com: null
+

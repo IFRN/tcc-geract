@@ -1,0 +1,157 @@
+# Derivado aplicando as diretrizes de Myers reportadas em Delamaro, Jino e Maldonado
+# (2007, p. 12-14). O campo `base` de cada caso indica se ele decorre da literatura (L*)
+# ou de uma regra de projeto que preenche uma lacuna dela (P*). Ver README.md.
+
+cenario: C5
+titulo: Nome — sobreposição entre comprimento zero e ausência de valor
+exercita: >
+  Caso de borda do comprimento mínimo igual a 1. A segunda recomendação de Myers prescreve o
+  caso com nenhum valor, que aqui produz comprimento zero e coincide com a classe de ausência.
+  Três casos recaem sobre a mesma entrada, com justificativas distintas.
+data_derivacao: 2026-10-20
+derivado_por: Emanuelly Karine Fernandes dos Santos
+
+caso_de_uso:
+  codigo: CDU-005
+  nome: Cadastrar participante
+  ator_principal: Atendente
+  evento_disparador: O atendente cadastra um participante.
+  fluxo_normal: >
+    O atendente informa o nome do participante e o sistema avalia se ele respeita o
+    comprimento admitido.
+  pos_condicao_sucesso: Participante cadastrado.
+  pos_condicao_falha: Cadastro recusado e mensagem exibida.
+  regras_negocio:
+    - codigo: RN01
+      descricao: O nome do participante deve ter no máximo 50 caracteres.
+  excecoes:
+    - codigo: E01
+      descricao: Nome fora do comprimento permitido.
+      origem: RN01
+    - codigo: E02
+      descricao: Campo obrigatório não preenchido.
+      origem: null
+  variaveis_entrada:
+    - nome: nome
+      tipo: texto_com_tamanho
+      obrigatoria: true
+      origem: RN01
+      condicoes: { tamanho_minimo: 1, tamanho_maximo: 50 }
+      saida_esperada: { fora_do_tamanho: E01, ausente: E02 }
+
+casos_esperados:
+  - id: CT-001
+    tecnica: PCE
+    variavel: nome
+    entrada: { nome: "a" }
+    comprimento: 1
+    classe: valida
+    resultado_esperado: aceito
+    justificativa: >
+      Elemento da classe válida de comprimento entre 1 e 50, no comprimento mínimo (P4).
+    base: L1 + P4
+    redundante_com: CT-006
+
+  - id: CT-002
+    tecnica: PCE
+    variavel: nome
+    entrada: { nome: "" }
+    comprimento: 0
+    classe: invalida
+    resultado_esperado: rejeitado
+    saida_esperada: E01
+    justificativa: >
+      Classe inválida de comprimento abaixo do mínimo. Com mínimo igual a 1, o único comprimento inferior é zero, o que torna esta classe degenerada e coincidente com a ausência de valor.
+    base: L1 + P2
+    redundante_com:
+      - CT-003
+      - CT-005
+
+  - id: CT-003
+    tecnica: PCE
+    variavel: nome
+    entrada: { nome: "" }
+    comprimento: 0
+    classe: invalida
+    resultado_esperado: rejeitado
+    saida_esperada: E02
+    justificativa: >
+      Classe inválida de ausência de valor, decorrente da obrigatoriedade da variável. A entrada é a mesma do caso anterior, mas a saída esperada difere.
+    base: P6
+    redundante_com:
+      - CT-002
+      - CT-005
+
+  - id: CT-004
+    tecnica: PCE
+    variavel: nome
+    entrada: { nome: "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa" }
+    comprimento: 51
+    classe: invalida
+    resultado_esperado: rejeitado
+    saida_esperada: E01
+    justificativa: >
+      Classe inválida de comprimento acima do máximo admitido (P2).
+    base: L1 + P2
+    redundante_com: CT-008
+
+  - id: CT-005
+    tecnica: AVL
+    variavel: nome
+    origem_avl: externo
+    limite: inferior
+    entrada: { nome: "" }
+    comprimento: 0
+    classe: invalida
+    resultado_esperado: rejeitado
+    saida_esperada: E01
+    justificativa: >
+      A segunda recomendação de Myers prescreve, para condição de quantidade, o caso com nenhum valor. Aqui ele produz comprimento zero, que coincide com a ausência de valor e por isso é marcado como redundante.
+    base: L5
+    redundante_com:
+      - CT-002
+      - CT-003
+
+  - id: CT-006
+    tecnica: AVL
+    variavel: nome
+    origem_avl: sobre
+    limite: inferior
+    entrada: { nome: "a" }
+    comprimento: 1
+    classe: valida
+    resultado_esperado: aceito
+    justificativa: >
+      Caso com somente um valor, correspondente ao comprimento mínimo admitido.
+    base: L5
+    redundante_com: CT-001
+
+  - id: CT-007
+    tecnica: AVL
+    variavel: nome
+    origem_avl: sobre
+    limite: superior
+    entrada: { nome: "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa" }
+    comprimento: 50
+    classe: valida
+    resultado_esperado: aceito
+    justificativa: >
+      Caso com o número máximo de valores admitido.
+    base: L5
+    redundante_com: null
+
+  - id: CT-008
+    tecnica: AVL
+    variavel: nome
+    origem_avl: externo
+    limite: superior
+    entrada: { nome: "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa" }
+    comprimento: 51
+    classe: invalida
+    resultado_esperado: rejeitado
+    saida_esperada: E01
+    justificativa: >
+      Caso com um valor acima do máximo admitido.
+    base: L5
+    redundante_com: CT-004
+

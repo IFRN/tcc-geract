@@ -1,0 +1,149 @@
+# Derivado aplicando as diretrizes de Myers reportadas em Delamaro, Jino e Maldonado
+# (2007, p. 12-14). O campo `base` de cada caso indica se ele decorre da literatura (L*)
+# ou de uma regra de projeto que preenche uma lacuna dela (P*). Ver README.md.
+
+cenario: C3
+titulo: Registrar compra — domínio decimal com incremento declarado
+exercita: >
+  Faixa numérica de domínio decimal. A diretriz do valor limite determina o dado
+  "imediatamente subsequente", e o que é imediato depende da precisão do domínio: no exemplo
+  da literatura, o vizinho de +1,0 é +1,001 porque a precisão adotada é de três casas.
+observacao: >
+  O valor 0,00 pertence à classe inválida inferior e não se confunde com a ausência de valor:
+  são entradas distintas e geram casos distintos.
+data_derivacao: 2026-10-20
+derivado_por: Emanuelly Karine Fernandes dos Santos
+
+caso_de_uso:
+  codigo: CDU-003
+  nome: Registrar compra
+  ator_principal: Operador de caixa
+  evento_disparador: O operador registra o valor de uma compra.
+  fluxo_normal: >
+    O operador informa o valor da compra e o sistema avalia se ele está dentro do intervalo
+    admitido para registro.
+  pos_condicao_sucesso: Compra registrada.
+  pos_condicao_falha: Registro recusado e mensagem exibida.
+  regras_negocio:
+    - codigo: RN01
+      descricao: O valor da compra deve estar entre R$ 0,01 e R$ 5.000,00.
+  excecoes:
+    - codigo: E01
+      descricao: Valor da compra fora do intervalo permitido.
+      origem: RN01
+    - codigo: E02
+      descricao: Campo obrigatório não preenchido.
+      origem: null
+  variaveis_entrada:
+    - nome: valor
+      tipo: faixa_numerica
+      obrigatoria: true
+      origem: RN01
+      condicoes:
+        limite_inferior: 0.01
+        limite_superior: 5000.00
+        incremento: 0.01
+      saida_esperada: { fora_do_intervalo: E01, ausente: E02 }
+
+casos_esperados:
+  - id: CT-001
+    tecnica: PCE
+    variavel: valor
+    entrada: { valor: 2500.00 }
+    classe: valida
+    resultado_esperado: aceito
+    justificativa: >
+      Elemento da classe válida. O ponto médio do intervalo é 2500,005, arredondado para baixo até o múltiplo do incremento (P1).
+    base: L1 + P1
+    redundante_com: null
+
+  - id: CT-002
+    tecnica: PCE
+    variavel: valor
+    entrada: { valor: 0.00 }
+    classe: invalida
+    resultado_esperado: rejeitado
+    saida_esperada: E01
+    justificativa: >
+      Elemento da classe inválida abaixo do limite inferior, a um incremento de distância (P2).
+    base: L1 + P2
+    redundante_com: CT-005
+
+  - id: CT-003
+    tecnica: PCE
+    variavel: valor
+    entrada: { valor: 5000.01 }
+    classe: invalida
+    resultado_esperado: rejeitado
+    saida_esperada: E01
+    justificativa: >
+      Elemento da classe inválida acima do limite superior, a um incremento de distância (P2).
+    base: L1 + P2
+    redundante_com: CT-008
+
+  - id: CT-004
+    tecnica: PCE
+    variavel: valor
+    entrada: { valor: null }
+    classe: invalida
+    resultado_esperado: rejeitado
+    saida_esperada: E02
+    justificativa: >
+      Classe inválida de ausência de valor, decorrente da obrigatoriedade da variável. Distingue-se de 0,00, que é um valor informado.
+    base: P6
+    redundante_com: null
+
+  - id: CT-005
+    tecnica: AVL
+    variavel: valor
+    origem_avl: externo
+    limite: inferior
+    entrada: { valor: 0.00 }
+    classe: invalida
+    resultado_esperado: rejeitado
+    saida_esperada: E01
+    justificativa: >
+      Dado imediatamente subsequente ao limite inferior. Com incremento de 0,01, o vizinho de 0,01 é 0,00, e não -0,99.
+    base: L4 + P3
+    redundante_com: CT-002
+
+  - id: CT-006
+    tecnica: AVL
+    variavel: valor
+    origem_avl: sobre
+    limite: inferior
+    entrada: { valor: 0.01 }
+    classe: valida
+    resultado_esperado: aceito
+    justificativa: >
+      Dado situado exatamente sobre o limite inferior do intervalo.
+    base: L4
+    redundante_com: null
+
+  - id: CT-007
+    tecnica: AVL
+    variavel: valor
+    origem_avl: sobre
+    limite: superior
+    entrada: { valor: 5000.00 }
+    classe: valida
+    resultado_esperado: aceito
+    justificativa: >
+      Dado situado exatamente sobre o limite superior do intervalo.
+    base: L4
+    redundante_com: null
+
+  - id: CT-008
+    tecnica: AVL
+    variavel: valor
+    origem_avl: externo
+    limite: superior
+    entrada: { valor: 5000.01 }
+    classe: invalida
+    resultado_esperado: rejeitado
+    saida_esperada: E01
+    justificativa: >
+      Dado imediatamente subsequente ao limite superior, obtido somando um incremento de 0,01.
+    base: L4 + P3
+    redundante_com: CT-003
+

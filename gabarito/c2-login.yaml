@@ -1,0 +1,255 @@
+# Derivado aplicando as diretrizes de Myers reportadas em Delamaro, Jino e Maldonado
+# (2007, p. 12-14). O campo `base` de cada caso indica se ele decorre da literatura (L*)
+# ou de uma regra de projeto que preenche uma lacuna dela (P*). Ver README.md.
+
+cenario: C2
+titulo: Realizar login — duas variáveis de texto obrigatórias
+exercita: >
+  Múltiplas variáveis de entrada, Valor Nominal Válido, casos exclusivos para as classes
+  inválidas e análise do valor limite aplicada ao comprimento do texto.
+data_derivacao: 2026-10-20
+derivado_por: Emanuelly Karine Fernandes dos Santos
+
+caso_de_uso:
+  codigo: CDU-001
+  nome: Realizar login
+  ator_principal: Usuário
+  evento_disparador: O usuário solicita acesso ao sistema.
+  fluxo_normal: O usuário informa credenciais e o sistema autentica o acesso.
+  pos_condicao_sucesso: Sessão iniciada e usuário autenticado.
+  pos_condicao_falha: Acesso negado, sessão não iniciada e mensagem exibida.
+  regras_negocio:
+    - codigo: RN01
+      descricao: As credenciais devem respeitar os tamanhos definidos pela política de acesso.
+    - codigo: RN02
+      descricao: Três tentativas malsucedidas bloqueiam o acesso por 15 minutos.
+  excecoes:
+    - codigo: E01
+      descricao: Credencial fora do tamanho permitido.
+      origem: RN01
+    - codigo: E02
+      descricao: Campo obrigatório não preenchido.
+      origem: null
+  variaveis_entrada:
+    - nome: usuario
+      tipo: texto_com_tamanho
+      obrigatoria: true
+      origem: RN01
+      condicoes: { tamanho_minimo: 5, tamanho_maximo: 20 }
+      saida_esperada: { fora_do_tamanho: E01, ausente: E02 }
+    - nome: senha
+      tipo: texto_com_tamanho
+      obrigatoria: true
+      origem: RN01
+      condicoes: { tamanho_minimo: 8, tamanho_maximo: 20 }
+      saida_esperada: { fora_do_tamanho: E01, ausente: E02 }
+
+casos_esperados:
+  - id: CT-001
+    tecnica: PCE
+    variavel: usuario, senha
+    entrada: { usuario: "aaaaa", senha: "aaaaaaaa" }
+    comprimentos: { usuario: 5, senha: 8 }
+    classe: valida
+    resultado_esperado: aceito
+    justificativa: >
+      Caso válido único, cobrindo simultaneamente a classe válida de usuario e a de senha, conforme a diretriz de cobrir o maior número possível de classes válidas por caso.
+    base: L1 + L2 + P4
+    redundante_com:
+      - CT-009
+      - CT-013
+
+  - id: CT-002
+    tecnica: PCE
+    variavel: usuario
+    entrada: { usuario: "aaaa", senha: "aaaaaaaa" }
+    comprimentos: { usuario: 4, senha: 8 }
+    classe: invalida
+    resultado_esperado: rejeitado
+    saida_esperada: E01
+    justificativa: >
+      Classe inválida de comprimento abaixo do mínimo de usuario, em caso exclusivo. A senha permanece no Valor Nominal Válido para que a rejeição seja atribuível a uma única variável, evitando o mascaramento.
+    base: L2 + P2 + P7
+    redundante_com: CT-008
+
+  - id: CT-003
+    tecnica: PCE
+    variavel: usuario
+    entrada: { usuario: "aaaaaaaaaaaaaaaaaaaaa", senha: "aaaaaaaa" }
+    comprimentos: { usuario: 21, senha: 8 }
+    classe: invalida
+    resultado_esperado: rejeitado
+    saida_esperada: E01
+    justificativa: >
+      Classe inválida de comprimento acima do máximo de usuario, em caso exclusivo.
+    base: L2 + P2 + P7
+    redundante_com: CT-011
+
+  - id: CT-004
+    tecnica: PCE
+    variavel: usuario
+    entrada: { usuario: "", senha: "aaaaaaaa" }
+    comprimentos: { usuario: 0, senha: 8 }
+    classe: invalida
+    resultado_esperado: rejeitado
+    saida_esperada: E02
+    justificativa: >
+      Classe inválida de ausência de valor, decorrente da obrigatoriedade de usuario.
+    base: P6
+    redundante_com: null
+
+  - id: CT-005
+    tecnica: PCE
+    variavel: senha
+    entrada: { usuario: "aaaaa", senha: "aaaaaaa" }
+    comprimentos: { usuario: 5, senha: 7 }
+    classe: invalida
+    resultado_esperado: rejeitado
+    saida_esperada: E01
+    justificativa: >
+      Classe inválida de comprimento abaixo do mínimo de senha, em caso exclusivo.
+    base: L2 + P2 + P7
+    redundante_com: CT-012
+
+  - id: CT-006
+    tecnica: PCE
+    variavel: senha
+    entrada: { usuario: "aaaaa", senha: "aaaaaaaaaaaaaaaaaaaaa" }
+    comprimentos: { usuario: 5, senha: 21 }
+    classe: invalida
+    resultado_esperado: rejeitado
+    saida_esperada: E01
+    justificativa: >
+      Classe inválida de comprimento acima do máximo de senha, em caso exclusivo.
+    base: L2 + P2 + P7
+    redundante_com: CT-015
+
+  - id: CT-007
+    tecnica: PCE
+    variavel: senha
+    entrada: { usuario: "aaaaa", senha: "" }
+    comprimentos: { usuario: 5, senha: 0 }
+    classe: invalida
+    resultado_esperado: rejeitado
+    saida_esperada: E02
+    justificativa: >
+      Classe inválida de ausência de valor, decorrente da obrigatoriedade de senha.
+    base: P6
+    redundante_com: null
+
+  - id: CT-008
+    tecnica: AVL
+    variavel: usuario
+    origem_avl: externo
+    limite: inferior
+    entrada: { usuario: "aaaa", senha: "aaaaaaaa" }
+    comprimentos: { usuario: 4, senha: 8 }
+    classe: invalida
+    resultado_esperado: rejeitado
+    saida_esperada: E01
+    justificativa: >
+      Comprimento imediatamente abaixo do mínimo de usuario, explorando a classe inválida vizinha.
+    base: L4 + L5 + P4
+    redundante_com: CT-002
+
+  - id: CT-009
+    tecnica: AVL
+    variavel: usuario
+    origem_avl: sobre
+    limite: inferior
+    entrada: { usuario: "aaaaa", senha: "aaaaaaaa" }
+    comprimentos: { usuario: 5, senha: 8 }
+    classe: valida
+    resultado_esperado: aceito
+    justificativa: >
+      Comprimento situado exatamente sobre o mínimo de usuario.
+    base: L4 + L5 + P4
+    redundante_com: CT-001
+
+  - id: CT-010
+    tecnica: AVL
+    variavel: usuario
+    origem_avl: sobre
+    limite: superior
+    entrada: { usuario: "aaaaaaaaaaaaaaaaaaaa", senha: "aaaaaaaa" }
+    comprimentos: { usuario: 20, senha: 8 }
+    classe: valida
+    resultado_esperado: aceito
+    justificativa: >
+      Comprimento situado exatamente sobre o máximo de usuario.
+    base: L4 + L5 + P4
+    redundante_com: null
+
+  - id: CT-011
+    tecnica: AVL
+    variavel: usuario
+    origem_avl: externo
+    limite: superior
+    entrada: { usuario: "aaaaaaaaaaaaaaaaaaaaa", senha: "aaaaaaaa" }
+    comprimentos: { usuario: 21, senha: 8 }
+    classe: invalida
+    resultado_esperado: rejeitado
+    saida_esperada: E01
+    justificativa: >
+      Comprimento imediatamente acima do máximo de usuario.
+    base: L4 + L5 + P4
+    redundante_com: CT-003
+
+  - id: CT-012
+    tecnica: AVL
+    variavel: senha
+    origem_avl: externo
+    limite: inferior
+    entrada: { usuario: "aaaaa", senha: "aaaaaaa" }
+    comprimentos: { usuario: 5, senha: 7 }
+    classe: invalida
+    resultado_esperado: rejeitado
+    saida_esperada: E01
+    justificativa: >
+      Comprimento imediatamente abaixo do mínimo de senha.
+    base: L4 + L5 + P4
+    redundante_com: CT-005
+
+  - id: CT-013
+    tecnica: AVL
+    variavel: senha
+    origem_avl: sobre
+    limite: inferior
+    entrada: { usuario: "aaaaa", senha: "aaaaaaaa" }
+    comprimentos: { usuario: 5, senha: 8 }
+    classe: valida
+    resultado_esperado: aceito
+    justificativa: >
+      Comprimento situado exatamente sobre o mínimo de senha.
+    base: L4 + L5 + P4
+    redundante_com: CT-001
+
+  - id: CT-014
+    tecnica: AVL
+    variavel: senha
+    origem_avl: sobre
+    limite: superior
+    entrada: { usuario: "aaaaa", senha: "aaaaaaaaaaaaaaaaaaaa" }
+    comprimentos: { usuario: 5, senha: 20 }
+    classe: valida
+    resultado_esperado: aceito
+    justificativa: >
+      Comprimento situado exatamente sobre o máximo de senha.
+    base: L4 + L5 + P4
+    redundante_com: null
+
+  - id: CT-015
+    tecnica: AVL
+    variavel: senha
+    origem_avl: externo
+    limite: superior
+    entrada: { usuario: "aaaaa", senha: "aaaaaaaaaaaaaaaaaaaaa" }
+    comprimentos: { usuario: 5, senha: 21 }
+    classe: invalida
+    resultado_esperado: rejeitado
+    saida_esperada: E01
+    justificativa: >
+      Comprimento imediatamente acima do máximo de senha.
+    base: L4 + L5 + P4
+    redundante_com: CT-006
+

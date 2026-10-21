@@ -1,0 +1,132 @@
+# Derivado aplicando as diretrizes de Myers reportadas em Delamaro, Jino e Maldonado
+# (2007, p. 12-14). O campo `base` de cada caso indica se ele decorre da literatura (L*)
+# ou de uma regra de projeto que preenche uma lacuna dela (P*). Ver README.md.
+
+cenario: C1
+titulo: Faixa numérica inteira, variável única
+exercita: >
+  Âncora na literatura. A derivação é conferível diretamente contra as diretrizes do
+  particionamento e da análise do valor limite, reportadas em Delamaro, Jino e Maldonado
+  (2007, p. 12-14).
+data_derivacao: 2026-10-20
+derivado_por: Emanuelly Karine Fernandes dos Santos
+
+caso_de_uso:
+  codigo: CDU-002
+  nome: Inscrever candidato
+  ator_principal: Candidato
+  evento_disparador: O candidato solicita a inscrição no processo seletivo.
+  fluxo_normal: >
+    O candidato informa a idade e o sistema avalia se ela está dentro da faixa admitida
+    pelo edital.
+  pos_condicao_sucesso: Inscrição registrada.
+  pos_condicao_falha: Inscrição recusada e mensagem exibida.
+  regras_negocio:
+    - codigo: RN01
+      descricao: O edital admite candidatos de 12 a 18 anos.
+  excecoes:
+    - codigo: E01
+      descricao: Idade fora do intervalo permitido.
+      origem: RN01
+  variaveis_entrada:
+    - nome: idade
+      tipo: faixa_numerica
+      obrigatoria: false
+      origem: RN01
+      condicoes:
+        limite_inferior: 12
+        limite_superior: 18
+        incremento: 1
+      saida_esperada:
+        fora_do_intervalo: E01
+
+casos_esperados:
+  - id: CT-001
+    tecnica: PCE
+    variavel: idade
+    entrada: { idade: 15 }
+    classe: valida
+    resultado_esperado: aceito
+    justificativa: >
+      Elemento da classe válida 12 ≤ idade ≤ 18. A literatura escolhe o elemento arbitrariamente; a plataforma adota o ponto médio do intervalo (P1).
+    base: L1 + P1
+    redundante_com: null
+
+  - id: CT-002
+    tecnica: PCE
+    variavel: idade
+    entrada: { idade: 11 }
+    classe: invalida
+    resultado_esperado: rejeitado
+    saida_esperada: E01
+    justificativa: >
+      Elemento da classe inválida formada pelos valores abaixo do limite inferior. A plataforma adota o valor a um incremento do limite (P2).
+    base: L1 + P2
+    redundante_com: CT-004
+
+  - id: CT-003
+    tecnica: PCE
+    variavel: idade
+    entrada: { idade: 19 }
+    classe: invalida
+    resultado_esperado: rejeitado
+    saida_esperada: E01
+    justificativa: >
+      Elemento da classe inválida formada pelos valores acima do limite superior (P2).
+    base: L1 + P2
+    redundante_com: CT-007
+
+  - id: CT-004
+    tecnica: AVL
+    variavel: idade
+    origem_avl: externo
+    limite: inferior
+    entrada: { idade: 11 }
+    classe: invalida
+    resultado_esperado: rejeitado
+    saida_esperada: E01
+    justificativa: >
+      Dado imediatamente subsequente ao limite inferior, que explora a classe inválida vizinha.
+    base: L4
+    redundante_com: CT-002
+
+  - id: CT-005
+    tecnica: AVL
+    variavel: idade
+    origem_avl: sobre
+    limite: inferior
+    entrada: { idade: 12 }
+    classe: valida
+    resultado_esperado: aceito
+    justificativa: >
+      Dado situado exatamente sobre o limite inferior do intervalo.
+    base: L4
+    redundante_com: null
+
+  - id: CT-006
+    tecnica: AVL
+    variavel: idade
+    origem_avl: sobre
+    limite: superior
+    entrada: { idade: 18 }
+    classe: valida
+    resultado_esperado: aceito
+    justificativa: >
+      Dado situado exatamente sobre o limite superior do intervalo.
+    base: L4
+    redundante_com: null
+
+  - id: CT-007
+    tecnica: AVL
+    variavel: idade
+    origem_avl: externo
+    limite: superior
+    entrada: { idade: 19 }
+    classe: invalida
+    resultado_esperado: rejeitado
+    saida_esperada: E01
+    justificativa: >
+      Dado imediatamente subsequente ao limite superior, que explora a classe inválida vizinha.
+    base: L4
+    redundante_com: CT-003
+
