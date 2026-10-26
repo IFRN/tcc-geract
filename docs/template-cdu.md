@@ -32,12 +32,12 @@ Os campos de contexto não são processados pelas técnicas: existem para caract
 
 Lista opcional de itens, cada um com **código** e **descrição**. Não é processada pelas técnicas: existe para ajudar a descobrir quais são as Variáveis de Entrada e quais Exceções decorrem delas. Preencher este bloco antes do próximo é o caminho recomendado.
 
-| Código | Descrição | Gera entrada |
-| --- | --- | --- |
-| RN01 | O cadastro é permitido apenas para candidatos de 12 a 18 anos | Sim |
-| RN02 | Todo acesso ao sistema é registrado em log | Não |
+| Código | Descrição |
+| --- | --- |
+| RN01 | O cadastro é permitido apenas para candidatos de 12 a 18 anos |
+| RN02 | Todo acesso ao sistema é registrado em log |
 
-Quando uma regra marcada como geradora não é associada a nenhuma Variável de Entrada, a plataforma exibe uma dica apontando a lacuna. A dica não bloqueia a geração.
+Nem toda regra origina uma Variável de Entrada: a RN02 do exemplo descreve um comportamento do sistema, não um dado fornecido pelo ator.
 
 ## 4. Exceções
 
@@ -100,10 +100,10 @@ Cada item contém:
 
 **Regras de negócio**
 
-| Código | Descrição | Gera entrada |
-| --- | --- | --- |
-| RN01 | As credenciais devem respeitar os tamanhos definidos pela política de acesso | Sim |
-| RN02 | Três tentativas malsucedidas bloqueiam o acesso por 15 minutos | Não |
+| Código | Descrição |
+| --- | --- |
+| RN01 | As credenciais devem respeitar os tamanhos definidos pela política de acesso |
+| RN02 | Três tentativas malsucedidas bloqueiam o acesso por 15 minutos |
 
 **Exceções**
 
