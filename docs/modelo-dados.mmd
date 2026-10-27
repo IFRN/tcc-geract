@@ -1,0 +1,52 @@
+erDiagram
+    CASO_DE_USO ||--o{ REGRA_NEGOCIO      : declara
+    CASO_DE_USO ||--o{ EXCECAO            : declara
+    CASO_DE_USO ||--o{ VARIAVEL_ENTRADA   : declara
+    REGRA_NEGOCIO ||--o{ EXCECAO          : origina
+    REGRA_NEGOCIO ||--o{ VARIAVEL_ENTRADA : origina
+    EXCECAO ||--o{ VARIAVEL_ENTRADA       : "é saída da ausência de"
+    EXCECAO ||--o{ CONDICAO               : "é saída esperada de"
+    VARIAVEL_ENTRADA ||--o{ CONDICAO      : "restringe o domínio por"
+
+    CASO_DE_USO {
+        text codigo UK "único (RNG02)"
+        text nome
+        text ator_principal
+        text evento_disparador
+        text fluxo_normal
+        text pre_condicao
+        text fluxos_alternativos
+        text pos_condicao_sucesso
+        text pos_condicao_falha
+    }
+    REGRA_NEGOCIO {
+        int  caso_de_uso_id FK
+        text codigo "único no CDU"
+        text descricao
+        int  ordem
+    }
+    EXCECAO {
+        int  caso_de_uso_id FK
+        text codigo "único no CDU"
+        text descricao
+        int  regra_origem_id FK
+        int  ordem
+    }
+    VARIAVEL_ENTRADA {
+        int     caso_de_uso_id FK
+        text    nome "único no CDU"
+        text    tipo "faixa_numerica, conjunto_de_valores ou texto_com_tamanho"
+        bool    obrigatoria
+        decimal incremento "obrigatório em faixa; nulo nos demais"
+        int     saida_ausencia_id FK
+        int     regra_origem_id FK
+        int     ordem "ordem dos casos (RNF01)"
+    }
+    CONDICAO {
+        int     variavel_id FK
+        text    tipo "limite_inferior, limite_superior, tamanho_minimo, tamanho_maximo ou valor_admitido"
+        decimal valor_numerico
+        text    valor_texto
+        int     saida_esperada_id FK
+        int     ordem
+    }
