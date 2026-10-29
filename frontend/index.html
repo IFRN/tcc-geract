@@ -902,12 +902,14 @@ function generate(u){
   const groups=conds.map(c=>{
     const deste=todos.filter(x=>x.cond===c.id);
     const pce=deste.filter(x=>x.tec==='PCE'), avl=deste.filter(x=>x.tec==='AVL');
-    // Conjunto: o valor nominal também é uma classe válida (o caso base), então entra na régua.
-    const classes=(c.tipo==='conjunto'?[classeDe(base,c)]:[]).concat(pce.map(x=>classeDe(x,c)));
+    // A classe válida desta variável está no caso base. Ele aparece como linha "Aceita" na tabela de PCE.
+    const classes=[classeDe(base,c)].concat(pce.map(x=>classeDe(x,c)));
+    const linhaBase={...base, cond:c.id};
     const na=c.tipo==='conjunto'?((res.inaplicabilidades||[]).find(i=>i.variavel===c.nome)||{}).motivo||null:null;
-    return {cond:c, classes, pce, avl:c.tipo==='conjunto'?[]:avl, na, notas:[]};
+    return {cond:c, classes, pce:[linhaBase].concat(pce), avl:c.tipo==='conjunto'?[]:avl, na, notas:[]};
   });
-  const cases=[base, ...groups.flatMap(g=>g.pce), ...groups.flatMap(g=>g.avl)];
+  // Os casos do resumo vêm da lista original, para o caso base não contar duas vezes.
+  const cases=[base, ...todos.filter(x=>x.cond&&x.tec==='PCE'), ...todos.filter(x=>x.cond&&x.tec==='AVL')];
   const classes=groups.flatMap(g=>g.classes);
   return {apt, conds, groups, base, cases, classes};
 }
@@ -1202,7 +1204,7 @@ RENDER['tela-resultado']=()=>{
   </div>
   ${notes.length?`<div class="callout" style="margin-bottom:var(--space-3)">${svg(ICON.info,20)}<p>${notes.map(f=>esc(f).replace(/`([^`]+)`/g,'<code>$1</code>')).join(' ')}</p></div>`:''}
   ${!single&&on('PCE')?`<section class="tech"><div class="tech-head base"><h3>Caso válido comum</h3><span>todas as variáveis no Valor Nominal Válido</span></div>${caseRow(u,g,g.base)}</section>`:''}
-  ${g.groups.map(G=>{ const c=G.cond; const pce=(single?[g.base]:[]).concat(G.pce);
+  ${g.groups.map(G=>{ const c=G.cond; const pce=G.pce;
     return `<section class="cond-block" aria-labelledby="cb-${c.id}">
     <div class="cond-title"><h2 id="cb-${c.id}">${esc(c.nome)}</h2><span class="badge">${TIPOS[c.tipo]}${c.tipo==='faixa'?`, ${esc(domShort(c))}`:c.tipo==='texto'?`, ${esc(domShort(c))}`:''}</span><span class="badge ${c.obrig?'b-yellow':'b-na'}">${c.obrig?'Obrigatória':'Opcional'}</span></div>
     ${ruler(G)}
@@ -1216,15 +1218,13 @@ RENDER['tela-resultado']=()=>{
 function domShort(c){ if(c.tipo==='faixa'){ const a=nz(c.lo), b=nz(c.hi); return a!=null&&b!=null?`${fN(c,a)} a ${fN(c,b)}`:a!=null?`a partir de ${fN(c,a)}`:`até ${fN(c,b)}`; } const a=nz(c.minLen)??0, b=nz(c.maxLen); return b!=null?`${a} a ${b} caracteres`:`mínimo ${a}`; }
 document.addEventListener('click',e=>{ const f=e.target.closest('[data-rf]'); if(!f) return; resF=f.dataset.rf; RENDER['tela-resultado'](); $(`[data-rf="${resF}"]`)?.focus(); });
 
-let downloads=null;
-(async()=>{ try{ if(window.claude&&typeof window.claude.use==='function') downloads=await window.claude.use('downloads'); }catch(e){ downloads=null; } })();
 async function openExport(){ const u=UCS.find(x=>x.id===resUC), name=`${u.codigo}-${slug(u.nome)}.md`, ov=$('#ov-export');
   const resp=await fetch(API+encodeURIComponent(u.codigo)+'/documento/'); if(!resp.ok){ toast('Não foi possível gerar o documento. Confira os campos do CDU.'); return; }
   const md=await resp.text();
-  $('#ex-md').textContent=md; $('#ex-name').textContent=`Arquivo ${name}. Gerado pelo servidor a partir dos casos de teste.`; $('#ex-dl').hidden=!downloads;
+  $('#ex-md').textContent=md; $('#ex-name').textContent=`Arquivo ${name}. Gerado pelo servidor a partir dos casos de teste.`; $('#ex-dl').hidden=false;
   lastFocus=document.activeElement; ov.classList.add('open'); $('#ex-copy').focus(); const close=()=>{ ov.classList.remove('open'); lastFocus&&lastFocus.focus(); }; $('#ex-close').onclick=close; trap(ov,close);
   $('#ex-copy').onclick=async()=>{ try{ await navigator.clipboard.writeText(md); toast('Markdown copiado.'); }catch(e){ const r=document.createRange(); r.selectNodeContents($('#ex-md')); const s=getSelection(); s.removeAllRanges(); s.addRange(r); toast('Texto selecionado. Use Ctrl+C para copiar.'); } };
-  $('#ex-dl').onclick=async()=>{ const b=$('#ex-dl'); b.classList.add('loading'); try{ await downloads.save({filename:name, data:md}); toast(`${name} baixado.`); }catch(e){ toast(e&&e.code==='declined'?'Download cancelado.':'Não foi possível baixar aqui. Use Copiar Markdown.'); } finally{ b.classList.remove('loading'); } }; }
+  $('#ex-dl').onclick=()=>{ const url=URL.createObjectURL(new Blob([md],{type:'text/markdown;charset=utf-8'})); const a=document.createElement('a'); a.href=url; a.download=name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(url),1000); toast(`${name} baixado.`); }; }
 
 /* ========================= Acessibilidade e atalhos ========================= */
 const root=document.documentElement; let prefs=LS.get('geract-a11y',{});

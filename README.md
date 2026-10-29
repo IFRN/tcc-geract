@@ -31,7 +31,7 @@ docker run -d --name geract-pg \
   -p 5433:5432 postgres:16
 ```
 
-Depois de criar o container, configure as variáveis de conexão. O `settings.py` lê estas variáveis do ambiente (ele não lê o arquivo `.env` sozinho):
+Depois de criar o container, configure as variáveis de conexão. O `settings.py` carrega automaticamente o arquivo `.env` na raiz do repositório, sem sobrescrever variáveis já definidas no ambiente:
 
 | Variável | Padrão | Valor para o container acima |
 | --- | --- | --- |
@@ -41,10 +41,12 @@ Depois de criar o container, configure as variáveis de conexão. O `settings.py
 | `POSTGRES_HOST` | `localhost` | `localhost` |
 | `POSTGRES_PORT` | `5432` | `5433` |
 
-Se preferir guardar as variáveis em um arquivo `.env` na raiz (já ignorado pelo Git), carregue-as no terminal antes de rodar qualquer comando:
+Crie o arquivo `.env` na raiz (já ignorado pelo Git):
 
 ```bash
-set -a; . ./.env; set +a   # macOS / Linux
+POSTGRES_PASSWORD=<escolha-uma-senha>
+POSTGRES_USER=geract
+POSTGRES_PORT=5433
 ```
 
 ## Ambiente Python
