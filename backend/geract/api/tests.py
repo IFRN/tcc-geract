@@ -503,3 +503,16 @@ class FrontEApiRascunhoTest(TestCase):
         self.assertEqual(resposta.status_code, 201)
         self.cliente.delete("/api/casos-de-uso/CDU-002/")
         self.assertEqual(self.cliente.get("/api/casos-de-uso/CDU-999/").status_code, 200)
+
+
+class DocumentoComEspecificacaoTest(TestCase):
+    def test_documento_traz_fluxo_regras_excecoes_e_variaveis(self):
+        cliente = APIClient()
+        cliente.post("/api/casos-de-uso/", caso_do_gabarito("c2-login.yaml"), format="json")
+        texto = cliente.get("/api/casos-de-uso/CDU-001/documento/").content.decode("utf-8")
+        self.assertIn("### Fluxo normal", texto)
+        self.assertIn("### Regras de negócio", texto)
+        self.assertIn("### Exceções", texto)
+        self.assertIn("### Variáveis de entrada", texto)
+        self.assertIn("| usuario | Texto com tamanho | Sim | mínimo 5 caracteres; máximo 20 caracteres |", texto)
+        self.assertIn("| ID | Técnica | Entrada |", texto)
