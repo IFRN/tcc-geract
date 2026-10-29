@@ -13,7 +13,7 @@ from pathlib import Path
 import pytest
 import yaml
 
-GABARITO = Path(__file__).resolve().parents[3] / "gabarito"
+GABARITO = Path(__file__).resolve().parents[2] / "gabarito"
 
 motor = pytest.importorskip(
     "geract.core.gerador",

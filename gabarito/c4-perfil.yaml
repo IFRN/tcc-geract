@@ -85,7 +85,7 @@ casos_esperados:
   - id: CT-004
     tecnica: PCE
     variavel: perfil
-    entrada: { perfil: diretor }
+    entrada: { perfil: valor_invalido }
     classe: invalida
     resultado_esperado: rejeitado
     saida_esperada: E01

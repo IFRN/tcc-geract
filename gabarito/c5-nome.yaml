@@ -64,25 +64,10 @@ casos_esperados:
       Classe inválida de comprimento abaixo do mínimo. Com mínimo igual a 1, o único comprimento inferior é zero, o que torna esta classe degenerada e coincidente com a ausência de valor.
     base: L1 + P2
     redundante_com:
-      - CT-003
+      - CT-004
       - CT-005
 
   - id: CT-003
-    tecnica: PCE
-    variavel: nome
-    entrada: { nome: "" }
-    comprimento: 0
-    classe: invalida
-    resultado_esperado: rejeitado
-    saida_esperada: E02
-    justificativa: >
-      Classe inválida de ausência de valor, decorrente da obrigatoriedade da variável. A entrada é a mesma do caso anterior, mas a saída esperada difere.
-    base: P6
-    redundante_com:
-      - CT-002
-      - CT-005
-
-  - id: CT-004
     tecnica: PCE
     variavel: nome
     entrada: { nome: "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa" }
@@ -94,6 +79,21 @@ casos_esperados:
       Classe inválida de comprimento acima do máximo admitido (P2).
     base: L1 + P2
     redundante_com: CT-008
+
+  - id: CT-004
+    tecnica: PCE
+    variavel: nome
+    entrada: { nome: "" }
+    comprimento: 0
+    classe: invalida
+    resultado_esperado: rejeitado
+    saida_esperada: E02
+    justificativa: >
+      Classe inválida de ausência de valor, decorrente da obrigatoriedade da variável. A entrada é a mesma do CT-002, mas a saída esperada difere.
+    base: P6
+    redundante_com:
+      - CT-002
+      - CT-005
 
   - id: CT-005
     tecnica: AVL
@@ -110,7 +110,7 @@ casos_esperados:
     base: L5
     redundante_com:
       - CT-002
-      - CT-003
+      - CT-004
 
   - id: CT-006
     tecnica: AVL
@@ -153,5 +153,4 @@ casos_esperados:
     justificativa: >
       Caso com um valor acima do máximo admitido.
     base: L5
-    redundante_com: CT-004
-
+    redundante_com: CT-003
