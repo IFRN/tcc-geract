@@ -1,11 +1,17 @@
 from decimal import Decimal
+from pathlib import Path
 
+import yaml
 from django.core.exceptions import ValidationError
 from django.db import IntegrityError, transaction
 from django.db.models import ProtectedError
 from django.test import TestCase
+from rest_framework.test import APIClient
 
 from geract.api.models import CasoDeUso, Condicao, Excecao, RegraNegocio, VariavelEntrada
+from geract.core.gerador import gerar_casos
+
+GABARITO = Path(__file__).resolve().parents[3] / "gabarito"
 
 
 def criar_caso(codigo="CDU-01"):
@@ -386,3 +392,114 @@ class ComportamentoDeReferenciasTest(TestCase):
             [v.nome for v in self.caso.variaveis.all()],
             ["a", "b", "c"],
         )
+
+
+def caso_do_gabarito(nome_arquivo):
+    with (GABARITO / nome_arquivo).open(encoding="utf-8") as arquivo:
+        return yaml.safe_load(arquivo)["caso_de_uso"]
+
+
+class ApiCasosDeUsoTest(TestCase):
+    def setUp(self):
+        self.cliente = APIClient()
+        self.caso = caso_do_gabarito("c2-login.yaml")
+
+    def test_cadastro_e_leitura_do_caso(self):
+        resposta = self.cliente.post("/api/casos-de-uso/", self.caso, format="json")
+        self.assertEqual(resposta.status_code, 201)
+
+        leitura = self.cliente.get("/api/casos-de-uso/CDU-001/")
+        self.assertEqual(leitura.status_code, 200)
+        self.assertEqual(leitura.json()["nome"], "Realizar login")
+        self.assertEqual(len(leitura.json()["variaveis_entrada"]), 2)
+
+    def test_cadastro_recusa_campo_obrigatorio_ausente(self):
+        sem_fluxo = dict(self.caso)
+        del sem_fluxo["fluxo_normal"]
+        resposta = self.cliente.post("/api/casos-de-uso/", sem_fluxo, format="json")
+        self.assertEqual(resposta.status_code, 400)
+        self.assertIn("fluxo_normal", resposta.json()["erros"][0])
+
+    def test_cadastro_recusa_codigo_repetido(self):
+        self.cliente.post("/api/casos-de-uso/", self.caso, format="json")
+        resposta = self.cliente.post("/api/casos-de-uso/", self.caso, format="json")
+        self.assertEqual(resposta.status_code, 400)
+
+    def test_rascunho_sem_variaveis_e_salvo_mas_nao_gera(self):
+        rascunho = dict(self.caso, variaveis_entrada=[])
+        self.assertEqual(self.cliente.post("/api/casos-de-uso/", rascunho, format="json").status_code, 201)
+        resposta = self.cliente.get("/api/casos-de-uso/CDU-001/casos/")
+        self.assertEqual(resposta.status_code, 422)
+
+    def test_documento_em_markdown(self):
+        self.cliente.post("/api/casos-de-uso/", self.caso, format="json")
+        resposta = self.cliente.get("/api/casos-de-uso/CDU-001/documento/")
+        self.assertEqual(resposta.status_code, 200)
+        self.assertIn("text/markdown", resposta["Content-Type"])
+        self.assertIn("| CT-001 |", resposta.content.decode("utf-8"))
+
+    def test_exclusao_remove_o_caso(self):
+        self.cliente.post("/api/casos-de-uso/", self.caso, format="json")
+        self.assertEqual(self.cliente.delete("/api/casos-de-uso/CDU-001/").status_code, 204)
+        self.assertEqual(self.cliente.get("/api/casos-de-uso/CDU-001/").status_code, 404)
+
+
+class ApiIdaEVoltaTest(TestCase):
+    """Gravar o caso pela API e gerar a partir do banco tem de dar o mesmo resultado que
+    chamar o motor direto com o dicionário do gabarito."""
+
+    def test_motor_pela_api_igual_ao_motor_direto(self):
+        cliente = APIClient()
+        for arquivo in sorted(GABARITO.glob("*.yaml")):
+            with self.subTest(cenario=arquivo.name):
+                caso = caso_do_gabarito(arquivo.name)
+                resposta = cliente.post("/api/casos-de-uso/", caso, format="json")
+                self.assertEqual(resposta.status_code, 201, resposta.content)
+
+                pela_api = cliente.get(f"/api/casos-de-uso/{caso['codigo']}/casos/").json()["casos"]
+                self.assertEqual(pela_api, gerar_casos(caso))
+
+
+class FrontEApiRascunhoTest(TestCase):
+    def setUp(self):
+        self.cliente = APIClient()
+
+    def test_pagina_do_front_e_servida_na_raiz(self):
+        resposta = self.cliente.get("/")
+        self.assertEqual(resposta.status_code, 200)
+        self.assertIn("text/html", resposta["Content-Type"])
+        self.assertIn("GeraCT", resposta.content.decode("utf-8"))
+
+    def test_rascunho_com_limite_em_branco_e_salvo(self):
+        caso = caso_do_gabarito("c1-idade.yaml")
+        caso["variaveis_entrada"][0]["condicoes"]["limite_superior"] = None
+        resposta = self.cliente.post("/api/casos-de-uso/", caso, format="json")
+        self.assertEqual(resposta.status_code, 201, resposta.content)
+        variavel = resposta.json()["variaveis_entrada"][0]
+        self.assertEqual(variavel["condicoes"]["limite_superior"], None)
+        self.assertEqual(variavel["condicoes"]["limite_inferior"], 12)
+
+    def test_rascunho_sem_condicoes_nao_gera_mas_e_lido(self):
+        caso = caso_do_gabarito("c1-idade.yaml")
+        caso["variaveis_entrada"] = [{"nome": "idade", "tipo": "faixa_numerica", "obrigatoria": False,
+                                      "origem": None, "condicoes": {}, "saida_esperada": {}}]
+        self.assertEqual(self.cliente.post("/api/casos-de-uso/", caso, format="json").status_code, 201)
+        self.assertEqual(self.cliente.get("/api/casos-de-uso/CDU-002/").status_code, 200)
+        self.assertEqual(self.cliente.get("/api/casos-de-uso/CDU-002/casos/").status_code, 422)
+
+    def test_casos_trazem_variavel_e_posicao(self):
+        self.cliente.post("/api/casos-de-uso/", caso_do_gabarito("c2-login.yaml"), format="json")
+        casos = self.cliente.get("/api/casos-de-uso/CDU-001/casos/").json()["casos"]
+        self.assertIsNone(casos[0]["variavel"])
+        avl = [c for c in casos if c["tecnica"] == "AVL"]
+        self.assertEqual([c["posicao"] for c in avl[:4]], ["lo-", "lo", "hi", "hi+"])
+        self.assertEqual(avl[0]["variavel"], "usuario")
+
+    def test_renomear_cdu_troca_o_codigo(self):
+        caso = caso_do_gabarito("c1-idade.yaml")
+        self.cliente.post("/api/casos-de-uso/", caso, format="json")
+        renomeado = dict(caso, codigo="CDU-999")
+        resposta = self.cliente.post("/api/casos-de-uso/", renomeado, format="json")
+        self.assertEqual(resposta.status_code, 201)
+        self.cliente.delete("/api/casos-de-uso/CDU-002/")
+        self.assertEqual(self.cliente.get("/api/casos-de-uso/CDU-999/").status_code, 200)

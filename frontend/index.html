@@ -1,0 +1,1267 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>GeraCT — Protótipo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Figtree:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* Paleta forte (inspiração 1) — branco sobre cada cor ≥ 4.5:1, exceto amarelo, que usa texto escuro */
+  --blue:#1D6CE0; --orange:#C94A06; --green:#23833A; --yellow:#FFC21A; --purple:#7048E8; --red:#C92A2A;
+  --on-yellow:#2B2100;
+  --color-primary:var(--blue); --color-primary-strong:#1A5FD0; --color-primary-contrast:#FFFFFF; --color-primary-soft:#E3EDFF;
+  --color-accent:var(--yellow);
+  --color-bg:#FFFFFF; --color-surface:#FFFFFF; --color-surface-2:#F4F7FD; --color-border:#D8E2F3;
+  --color-text:#141B34; --color-text-muted:#4A5578;
+  --color-success:var(--green); --color-success-soft:#D7F5DE; --color-success-text:#1B6B31;
+  --color-danger:var(--red); --color-danger-soft:#FFE1E1; --color-danger-text:#B02020;
+  --color-avl:var(--orange); --color-avl-soft:#FFE8D6; --color-avl-text:#A33C04;
+  --color-pce:var(--purple); --color-pce-soft:#EEE8FF; --color-pce-text:#5B35D5;
+  --font-head:"Sora",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --font-body:"Figtree",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --fs-scale:1;
+  --fs-xs:calc(.8125rem*var(--fs-scale)); --fs-sm:calc(.875rem*var(--fs-scale)); --fs-base:calc(1rem*var(--fs-scale)); --fs-lg:calc(1.25rem*var(--fs-scale));
+  --fs-xl:calc(1.5rem*var(--fs-scale)); --fs-2xl:calc(1.875rem*var(--fs-scale));
+  --lh:1.5; --ls:0;
+  --space-1:.25rem; --space-2:.5rem; --space-3:.75rem; --space-4:1rem; --space-5:1.5rem; --space-6:2rem; --space-7:3rem;
+  --radius-sm:8px; --radius-md:12px; --radius-lg:20px; --radius-full:999px;
+  --shadow-1:0 1px 2px rgba(20,27,52,.06),0 6px 18px rgba(29,108,224,.08);
+  --shadow-2:0 18px 44px rgba(20,27,52,.22);
+  --shadow-color:0 10px 24px -8px var(--sc,rgba(29,108,224,.55));
+  --tap:44px; --header-h:64px; --tabbar-h:64px;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){ :root:not([data-theme="light"]){
+  --color-primary:#7FB0FF; --color-primary-strong:#A6C8FF; --color-primary-contrast:#081636; --color-primary-soft:#1B2C55;
+  --color-bg:#0B1226; --color-surface:#141D38; --color-surface-2:#1A2544; --color-border:#2A3864;
+  --color-text:#EEF2FC; --color-text-muted:#AAB5D3;
+  --color-success-soft:#153A24; --color-success-text:#5FD37E; --color-danger-soft:#42191C; --color-danger-text:#FF8A8A;
+  --color-avl-soft:#43240E; --color-avl-text:#FF9A5C; --color-pce-soft:#2A2152; --color-pce-text:#B9A2FF;
+}}
+:root[data-theme="dark"]{
+  --color-primary:#7FB0FF; --color-primary-strong:#A6C8FF; --color-primary-contrast:#081636; --color-primary-soft:#1B2C55;
+  --color-bg:#0B1226; --color-surface:#141D38; --color-surface-2:#1A2544; --color-border:#2A3864;
+  --color-text:#EEF2FC; --color-text-muted:#AAB5D3;
+  --color-success-soft:#153A24; --color-success-text:#5FD37E; --color-danger-soft:#42191C; --color-danger-text:#FF8A8A;
+  --color-avl-soft:#43240E; --color-avl-text:#FF9A5C; --color-pce-soft:#2A2152; --color-pce-text:#B9A2FF;
+}
+:root.a11y-contrast{
+  --blue:#000; --orange:#000; --green:#000; --yellow:#000; --purple:#000; --red:#000; --on-yellow:#fff;
+  --color-primary:#FFE600; --color-primary-strong:#FFE600; --color-primary-contrast:#000; --color-primary-soft:#222;
+  --color-bg:#000; --color-surface:#000; --color-surface-2:#000; --color-border:#FFF;
+  --color-text:#FFF; --color-text-muted:#FFF;
+  --color-success-soft:#000; --color-success-text:#7CFF9B; --color-danger-soft:#000; --color-danger-text:#FF7B7B;
+  --color-avl-soft:#000; --color-avl-text:#FFB27A; --color-pce-soft:#000; --color-pce-text:#D9C2FF;
+}
+:root.a11y-contrast .tint,:root.a11y-contrast .hero{border:2px solid #fff!important}
+:root.a11y-lowsat body{filter:saturate(.45)}
+:root.a11y-links a:not(.btn):not(.nav-item):not(.logo){text-decoration:underline!important}
+:root.a11y-spacing{--lh:1.9; --ls:.04em}
+:root.a11y-nomotion *,:root.a11y-nomotion *::before,:root.a11y-nomotion *::after{animation:none!important;transition:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+html{height:100%; scroll-padding-top:calc(env(safe-area-inset-top,0px) + var(--header-h))}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0; min-height:100%; background:var(--color-bg); color:var(--color-text);
+  font-family:var(--font-body); font-size:var(--fs-base); line-height:var(--lh); letter-spacing:var(--ls); -webkit-font-smoothing:antialiased}
+h1,h2,h3,h4{font-family:var(--font-head); line-height:1.2; margin:0 0 var(--space-3); letter-spacing:-.01em}
+h1{font-size:var(--fs-2xl)} h2{font-size:var(--fs-xl)} h3{font-size:var(--fs-lg)} h4{font-size:var(--fs-base)}
+p{margin:0 0 var(--space-4); max-width:70ch}
+a{color:var(--color-primary-strong)}
+img,svg{max-width:100%}
+main:focus,main:focus-visible{outline:none}
+:focus-visible{outline:3px solid var(--color-primary); outline-offset:2px; border-radius:6px}
+.tint :focus-visible,.hero :focus-visible{outline-color:#fff}
+.skip{position:absolute; left:-999px; top:0; background:var(--color-primary); color:var(--color-primary-contrast); padding:var(--space-3); z-index:100}
+.skip:focus{left:var(--space-3); top:calc(env(safe-area-inset-top,0px) + var(--space-3))}
+.muted{color:var(--color-text-muted)} .small{font-size:var(--fs-sm)}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+code,.mono,.val{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+code{font-size:.92em; background:var(--color-surface-2); padding:1px 5px; border-radius:5px}
+.val{background:var(--color-surface-2); border:1px solid var(--color-border); padding:1px 8px; border-radius:6px; font-size:var(--fs-sm); white-space:nowrap}
+
+/* ===== Layout ===== */
+.app{display:grid; grid-template-columns:minmax(0,1fr); min-height:100%}
+main,.card,.stack>*{min-width:0}
+.header{position:sticky; top:env(safe-area-inset-top,0px); z-index:20; height:var(--header-h);
+  display:flex; align-items:center; gap:var(--space-3); padding:0 var(--space-4);
+  background:var(--color-surface); border-bottom:1px solid var(--color-border)}
+.logo{display:flex; align-items:center; gap:var(--space-2); font:800 1.3rem/1 var(--font-head); color:var(--color-text); text-decoration:none; white-space:nowrap}
+.logo b{color:var(--color-primary)}
+.search{flex:1; max-width:440px; position:relative; margin-left:auto}
+.search input{width:100%; height:42px; padding:0 var(--space-3) 0 40px; border-radius:var(--radius-full); border:1px solid var(--color-border); background:var(--color-surface-2); color:var(--color-text); font:inherit}
+.search svg{position:absolute; left:13px; top:50%; transform:translateY(-50%); color:var(--color-text-muted)}
+.search kbd{position:absolute; right:12px; top:50%; transform:translateY(-50%); font:700 .75rem var(--font-body); color:var(--color-text-muted); border:1px solid var(--color-border); border-radius:6px; padding:1px 6px; background:var(--color-surface)}
+@media (max-width:560px){.search kbd{display:none} .logo span{display:none}}
+.icon-btn{width:var(--tap); height:var(--tap); display:grid; place-items:center; border:0; background:transparent; color:inherit; border-radius:var(--radius-full); cursor:pointer; font:inherit; flex:none}
+.icon-btn:hover{background:var(--color-primary-soft); color:var(--color-text)}
+.sidebar{display:none}
+main{padding:var(--space-5) var(--space-4) calc(var(--tabbar-h) + var(--space-7)); max-width:1260px; width:100%; margin:0 auto; outline:none}
+.screen{display:none} .screen.active{display:block}
+@keyframes fade{from{opacity:0} to{opacity:1}}
+.breadcrumb{font-size:var(--fs-sm); color:var(--color-text-muted); margin-bottom:var(--space-3); display:flex; flex-wrap:wrap; gap:6px}
+.breadcrumb a{color:inherit}
+.page-head{display:flex; flex-wrap:wrap; align-items:flex-end; justify-content:space-between; gap:var(--space-4); margin-bottom:var(--space-5)}
+.page-head h1{margin:0}
+.page-head .actions{display:flex; gap:var(--space-2); flex-wrap:wrap}
+.tabbar{position:fixed; left:0; right:0; bottom:0; z-index:20; display:flex; justify-content:space-around;
+  background:var(--color-surface); border-top:1px solid var(--color-border); padding-bottom:env(safe-area-inset-bottom,0px)}
+.nav-item{flex:1; min-height:var(--tabbar-h); display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px;
+  font-size:.75rem; color:var(--color-text-muted); text-decoration:none; cursor:pointer}
+.nav-item[aria-current="page"]{color:var(--color-primary-strong); font-weight:800}
+.nav-group{font-size:var(--fs-xs); color:var(--color-text-muted); font-weight:700; padding:var(--space-4) var(--space-3) var(--space-1)}
+@media (min-width:960px){
+  .app{grid-template-columns:252px minmax(0,1fr)}
+  .header{grid-column:1/-1; padding:0 var(--space-5)}
+  .sidebar{display:flex; flex-direction:column; gap:var(--space-1); padding:var(--space-4); border-right:1px solid var(--color-border); background:var(--color-surface);
+    position:sticky; top:calc(env(safe-area-inset-top,0px) + var(--header-h)); height:calc(100vh - var(--header-h)); align-self:start; overflow:auto}
+  .sidebar .nav-item{flex:none; flex-direction:row; justify-content:flex-start; gap:var(--space-3); min-height:var(--tap); padding:0 var(--space-3); border-radius:var(--radius-md); font-size:var(--fs-base)}
+  .sidebar .nav-item:hover{background:var(--color-surface-2); color:var(--color-text)}
+  .sidebar .nav-item[aria-current="page"]{background:var(--color-primary); color:var(--color-primary-contrast); box-shadow:var(--shadow-color)}
+  .side-foot{margin-top:auto; padding:var(--space-4); border-radius:var(--radius-lg); background:var(--yellow); color:var(--on-yellow); font-size:var(--fs-sm)}
+  .side-foot p{margin:0 0 var(--space-2)} .side-foot a{color:var(--on-yellow); font-weight:800}
+  .tabbar{display:none}
+  main{padding:var(--space-6) var(--space-6) var(--space-7)}
+}
+
+/* ===== Componentes ===== */
+.btn{display:inline-flex; align-items:center; justify-content:center; gap:var(--space-2); min-height:var(--tap); padding:0 var(--space-5);
+  border-radius:var(--radius-md); border:2px solid transparent; font:800 var(--fs-base)/1 var(--font-body); cursor:pointer; text-decoration:none; transition:background .15s, transform .1s; white-space:nowrap}
+.btn:active{transform:scale(.98)}
+.btn-primary{background:var(--color-primary); color:var(--color-primary-contrast); box-shadow:var(--shadow-color)}
+.btn-primary:hover{background:var(--color-primary-strong)}
+.btn-secondary{background:var(--color-surface); color:var(--color-primary-strong); border-color:var(--color-primary)}
+.btn-secondary:hover{background:var(--color-primary-soft)}
+.btn-ghost{background:transparent; color:inherit}
+.btn-ghost:hover{background:var(--color-surface-2); color:var(--color-text)}
+.btn-danger{background:var(--red); color:#fff}
+.btn-light{background:#fff; color:#12214A}
+.btn-light:hover{background:#EAF1FF}
+.btn-outline-light{background:transparent; color:#fff; border-color:rgba(255,255,255,.8)}
+.btn-outline-light:hover{background:rgba(255,255,255,.14)}
+.btn-sm{min-height:36px; padding:0 var(--space-3); font-size:var(--fs-sm)}
+.btn[disabled]{opacity:.5; cursor:not-allowed}
+.btn.loading{pointer-events:none; opacity:.85}
+.btn.loading::after{content:""; width:16px; height:16px; border:2px solid currentColor; border-right-color:transparent; border-radius:50%; animation:spin .7s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.card{background:var(--color-surface); border:1px solid var(--color-border); border-radius:var(--radius-lg); padding:var(--space-5); box-shadow:var(--shadow-1)}
+.card>h2,.card>h3{margin-bottom:var(--space-4)}
+.grid{display:grid; gap:var(--space-4); grid-template-columns:repeat(auto-fill,minmax(min(270px,100%),1fr))}
+.stack>*+*{margin-top:var(--space-4)}
+.row{display:flex; gap:var(--space-3); align-items:center; flex-wrap:wrap}
+.field{display:flex; flex-direction:column; gap:var(--space-1); margin-bottom:var(--space-5)}
+.field label,.field .lbl{font-weight:800; font-size:var(--fs-sm)}
+.field .opt{font-weight:400; color:var(--color-text-muted)}
+.inp,.field input:not([type=checkbox]),.field select,.field textarea{min-height:var(--tap); padding:0 var(--space-3); border:1px solid var(--color-border); border-radius:var(--radius-md); background:var(--color-surface); color:var(--color-text); font:inherit; width:100%}
+.field textarea{padding:var(--space-3); min-height:96px; resize:vertical}
+.field input:hover,.field select:hover,.field textarea:hover,.inp:hover{border-color:var(--color-text-muted)}
+.field .hint{font-size:var(--fs-sm); color:var(--color-text-muted)}
+.field .error{font-size:var(--fs-sm); color:var(--color-danger-text); display:none; align-items:center; gap:4px; font-weight:800}
+.field.invalid input,.field.invalid textarea,.field.invalid select{border-color:var(--red); border-width:2px}
+.field.invalid .error{display:flex}
+.fields-2{display:grid; gap:0 var(--space-4); grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.fields-3{display:grid; gap:0 var(--space-4); grid-template-columns:repeat(auto-fit,minmax(160px,1fr))}
+.chips{display:flex; flex-wrap:wrap; gap:var(--space-2)}
+.chip{min-height:40px; padding:0 var(--space-4); border-radius:var(--radius-full); border:2px solid var(--color-border); background:var(--color-surface); color:var(--color-text); font:700 var(--fs-sm) var(--font-body); cursor:pointer; display:inline-flex; align-items:center; gap:6px}
+.chip:hover{border-color:var(--color-primary)}
+.chip[aria-pressed="true"],.chip[aria-checked="true"]{background:var(--color-primary); color:var(--color-primary-contrast); border-color:var(--color-primary)}
+.chip .n{font-weight:800; opacity:.85}
+.switch{display:inline-flex; align-items:center; gap:var(--space-2); cursor:pointer; min-height:var(--tap); font-weight:700; font-size:var(--fs-sm)}
+.switch input{appearance:none; width:44px; height:26px; border-radius:99px; background:var(--color-border); position:relative; cursor:pointer; margin:0; flex:none; transition:background .15s}
+.switch input::after{content:""; position:absolute; top:3px; left:3px; width:20px; height:20px; border-radius:50%; background:#fff; transition:transform .15s; box-shadow:0 1px 2px rgba(0,0,0,.3)}
+.switch input:checked{background:var(--green)} .switch input:checked::after{transform:translateX(18px)}
+.stepper{display:grid; gap:var(--space-2); grid-template-columns:repeat(auto-fit,minmax(110px,1fr)); margin-bottom:var(--space-5)}
+.step{display:flex; flex-direction:column; gap:6px; background:none; border:0; padding:0; text-align:left; cursor:pointer; font:inherit; color:var(--color-text-muted)}
+.step .bar{height:8px; border-radius:99px; background:var(--color-border)}
+.step span{font-size:var(--fs-sm); font-weight:700}
+.step.done .bar{background:var(--green)} .step.current .bar{background:var(--color-primary)}
+.step.current{color:var(--color-text)} .step.current span{font-weight:800}
+.badge{display:inline-flex; align-items:center; gap:4px; font-size:var(--fs-xs); font-weight:800; padding:3px 10px; border-radius:var(--radius-full); background:var(--color-primary-soft); color:var(--color-primary-strong); white-space:nowrap}
+.b-valid{background:var(--green); color:#fff} .b-invalid{background:var(--red); color:#fff}
+.b-avl{background:var(--orange); color:#fff} .b-pce{background:var(--purple); color:#fff}
+.b-yellow{background:var(--yellow); color:var(--on-yellow)}
+.b-soft-valid{background:var(--color-success-soft); color:var(--color-success-text)} .b-soft-invalid{background:var(--color-danger-soft); color:var(--color-danger-text)}
+.b-na{background:var(--color-surface-2); color:var(--color-text-muted); border:1px dashed var(--color-text-muted)}
+.b-red{background:var(--color-surface-2); color:var(--color-text); border:1px solid var(--color-border)}
+.empty{text-align:center; padding:var(--space-7) var(--space-4); color:var(--color-text-muted)}
+.empty svg{color:var(--color-primary); margin-bottom:var(--space-3)}
+.empty h3{color:var(--color-text)}
+.skeleton{background:linear-gradient(90deg,var(--color-border) 25%,var(--color-surface-2) 50%,var(--color-border) 75%); background-size:200% 100%; animation:sk 1.2s infinite; border-radius:var(--radius-sm); height:1em}
+@keyframes sk{to{background-position:-200% 0}}
+.table-wrap{overflow-x:auto; border:1px solid var(--color-border); border-radius:var(--radius-md)}
+table{width:100%; border-collapse:collapse; font-size:var(--fs-sm)}
+th,td{text-align:left; padding:var(--space-3); border-bottom:1px solid var(--color-border); vertical-align:top}
+th{background:var(--color-surface-2); font-weight:800}
+tr:last-child td{border-bottom:0}
+.callout{display:flex; gap:var(--space-3); padding:var(--space-4); border-radius:var(--radius-md); background:var(--color-primary-soft); color:var(--color-text); font-size:var(--fs-sm); align-items:flex-start}
+.callout>svg{flex:none; color:var(--color-primary-strong)}
+.callout p{margin:0}
+.callout.warn{background:#FFF3C4; color:#3A2C00} .callout.warn>svg{color:#7A5A00}
+:root[data-theme="dark"] .callout.warn{background:#3A3010; color:#FFE9A8}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .callout.warn{background:#3A3010; color:#FFE9A8}}
+.callout.warn .btn-ghost{color:inherit; text-decoration:underline}
+
+
+/* ===== Cartões de CDU (cores fortes) ===== */
+.tint{--t:var(--blue); --ot:#fff; background:var(--t); color:var(--ot)}
+.t1{--t:var(--blue); --sc:rgba(29,108,224,.55)} .t2{--t:var(--orange); --sc:rgba(201,74,6,.5)} .t3{--t:var(--green); --sc:rgba(35,131,58,.5)}
+.t4{--t:var(--yellow); --ot:var(--on-yellow); --sc:rgba(230,170,0,.55)} .t5{--t:var(--purple); --sc:rgba(112,72,232,.5)}
+.uc-card{border-radius:var(--radius-lg); padding:var(--space-5); display:flex; flex-direction:column; gap:var(--space-2); min-height:230px; position:relative; box-shadow:var(--shadow-color); overflow:hidden}
+.uc-card::after{content:""; position:absolute; right:-40px; bottom:-40px; width:140px; height:140px; border-radius:50%; background:rgba(255,255,255,.12); pointer-events:none}
+.uc-card .code{font:800 var(--fs-xs) var(--font-body); display:inline-flex; align-self:flex-start; background:#fff; color:#141B34; padding:4px 10px; border-radius:99px}
+.uc-card .cen{font:700 var(--fs-xs) var(--font-body); margin-left:6px}
+.uc-card h3{margin:var(--space-2) 0 0; font-size:1.2rem; padding-right:40px}
+.uc-card h3 a{color:inherit; text-decoration:none}
+.uc-card h3 a:hover{text-decoration:underline}
+.uc-card .meta{font-size:var(--fs-sm)}
+.uc-card .apt{display:inline-flex; align-items:center; gap:6px; font-weight:800; font-size:var(--fs-sm)}
+.uc-card .counts{display:flex; gap:var(--space-2); flex-wrap:wrap; margin-top:auto; padding-top:var(--space-3); position:relative; z-index:1}
+.uc-card .counts span{background:#fff; color:#141B34; border-radius:99px; padding:3px 10px; font-size:var(--fs-xs); font-weight:800}
+.uc-card .menu-btn{position:absolute; top:var(--space-3); right:var(--space-3); z-index:2}
+.uc-card .menu-btn:hover{background:rgba(255,255,255,.22); color:inherit}
+.menu{position:absolute; top:54px; right:var(--space-3); z-index:10; background:var(--color-surface); color:var(--color-text); border:1px solid var(--color-border); border-radius:var(--radius-md); box-shadow:var(--shadow-2); padding:var(--space-1); min-width:180px; display:none}
+.menu.open{display:block}
+.menu button{display:flex; width:100%; align-items:center; gap:var(--space-2); min-height:42px; padding:0 var(--space-3); border:0; background:none; color:var(--color-text); font:inherit; border-radius:var(--radius-sm); cursor:pointer; text-align:left}
+.menu button:hover{background:var(--color-surface-2)}
+.menu button.danger{color:var(--color-danger-text)}
+.toolbar{display:flex; flex-wrap:wrap; gap:var(--space-3); align-items:center; justify-content:space-between; margin-bottom:var(--space-4)}
+.toolbar .field{margin:0; flex-direction:row; align-items:center; gap:var(--space-2)}
+.toolbar .field select{width:auto}
+
+/* ===== Editor ===== */
+.editor{display:grid; gap:var(--space-5)}
+@media (min-width:1120px){.editor{grid-template-columns:minmax(0,1fr) 300px; align-items:start}}
+.aside-help{position:sticky; top:calc(var(--header-h) + var(--space-5)); border-top:6px solid var(--color-primary)}
+.cond{border:1px solid var(--color-border); border-radius:var(--radius-lg); padding:var(--space-5); background:var(--color-surface-2); margin-bottom:var(--space-4); border-left:6px solid var(--purple)}
+.cond-head{display:flex; align-items:center; gap:var(--space-3); margin-bottom:var(--space-4)}
+.cond-head h3{margin:0; font-size:var(--fs-base)}
+.cond-head .icon-btn{margin-left:auto}
+.draft{font-size:var(--fs-sm); color:var(--color-text-muted); display:inline-flex; align-items:center; gap:6px}
+.form-foot{display:flex; justify-content:space-between; gap:var(--space-3); flex-wrap:wrap; border-top:1px solid var(--color-border); padding-top:var(--space-5); margin-top:var(--space-5)}
+.items{display:flex; flex-direction:column; gap:var(--space-2); margin-bottom:var(--space-3)}
+.item{display:grid; grid-template-columns:110px minmax(0,1fr) auto auto; gap:var(--space-2); align-items:center}
+.item.exc{grid-template-columns:110px minmax(0,1fr) 150px auto}
+@media (max-width:640px){.item,.item.exc{grid-template-columns:90px minmax(0,1fr) auto} .item .wide{grid-column:1/-1}}
+.item .switch{font-size:var(--fs-xs)}
+.apt-box{border-radius:var(--radius-md); padding:var(--space-4); margin-top:var(--space-4)}
+.apt-box.ok{background:var(--color-success-soft); color:var(--color-success-text)}
+.apt-box.no{background:#FFF3C4; color:#3A2C00}
+.apt-box p{margin:0} .apt-box ul{margin:var(--space-2) 0 0; padding-left:1.2em}
+
+/* ===== Resultado ===== */
+.summary{display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:var(--space-3); margin-bottom:var(--space-5)}
+.summary .stat{background:var(--color-surface); border:1px solid var(--color-border); box-shadow:var(--shadow-1)}
+.cond-block{margin-bottom:var(--space-6)}
+.cond-title{display:flex; flex-wrap:wrap; gap:var(--space-2); align-items:center; margin-bottom:var(--space-3)}
+.cond-title h2{margin:0}
+.ruler{width:100%; overflow-x:auto; margin:var(--space-2) 0 var(--space-4)}
+.ruler svg{display:block; min-width:600px; width:100%; height:auto}
+.ruler .pt{cursor:pointer} .ruler .pt:focus{outline:none}
+.ruler .pt:focus-visible circle.ring,.ruler .pt:hover circle.ring{stroke:var(--color-primary); stroke-width:3.5}
+.cls-list{display:grid; gap:var(--space-2); grid-template-columns:repeat(auto-fill,minmax(min(290px,100%),1fr)); list-style:none; padding:0; margin:0 0 var(--space-4)}
+.cls-list li{display:flex; flex-wrap:wrap; gap:var(--space-2); align-items:center; font-size:var(--fs-sm); padding:var(--space-2) var(--space-3); border-radius:var(--radius-sm); background:var(--color-surface-2)}
+.cls-list .id{font-weight:800; font-family:ui-monospace,Menlo,monospace; font-size:.8rem}
+.tech{border-radius:var(--radius-md); border:1px solid var(--color-border); overflow:hidden; margin-bottom:var(--space-4); background:var(--color-surface)}
+.tech-head{display:flex; flex-wrap:wrap; align-items:center; gap:var(--space-2); padding:var(--space-3) var(--space-4); color:#fff}
+.tech-head.pce{background:var(--purple)} .tech-head.avl{background:var(--orange)} .tech-head.base{background:var(--green)}
+.tech-head h3{margin:0; font-size:var(--fs-base); color:#fff}
+.tech-head span{font-size:var(--fs-sm); opacity:.95}
+.tc{display:grid; grid-template-columns:auto minmax(0,1fr); gap:var(--space-2) var(--space-4); padding:var(--space-4); border-top:1px solid var(--color-border); scroll-margin-top:calc(var(--header-h) + 16px)}
+.tc:first-of-type{border-top:0}
+.tc.flash{box-shadow:inset 0 0 0 3px var(--color-primary)}
+.tc-id{font:800 var(--fs-sm) ui-monospace,Menlo,monospace; background:var(--color-surface-2); border-radius:8px; padding:6px 8px; align-self:start}
+.tc-top{display:flex; flex-wrap:wrap; gap:var(--space-2) var(--space-3); align-items:center}
+.tc-why{margin:var(--space-2) 0 0; font-size:var(--fs-sm); max-width:80ch}
+.tc-why b{font-weight:800}
+.tc-rest{margin:var(--space-2) 0 0; font-size:var(--fs-xs); color:var(--color-text-muted)}
+.res{display:inline-flex; align-items:center; gap:4px; font-weight:800; font-size:var(--fs-sm)}
+.res.ok{color:var(--color-success-text)} .res.no{color:var(--color-danger-text)}
+.redund{display:inline-flex; align-items:center; gap:4px; font-size:var(--fs-xs); font-weight:800; padding:2px 9px; border-radius:99px; border:1.5px dashed var(--orange); color:var(--color-avl-text)}
+.filters{display:flex; flex-wrap:wrap; gap:var(--space-3); align-items:center; margin-bottom:var(--space-4)}
+.md-preview{max-height:52vh; overflow:auto; background:var(--color-surface-2); border:1px solid var(--color-border); border-radius:var(--radius-md); padding:var(--space-4); white-space:pre-wrap; font:.82rem/1.55 ui-monospace,Menlo,monospace; margin:0; color:var(--color-text)}
+.ctx{display:grid; gap:var(--space-2) var(--space-5); grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); font-size:var(--fs-sm)}
+.ctx dt{font-weight:800} .ctx dd{margin:0 0 var(--space-2); color:var(--color-text-muted)}
+details.card>summary{cursor:pointer; font:800 var(--fs-base) var(--font-head); min-height:var(--tap); display:flex; align-items:center}
+
+/* ===== Aprender ===== */
+.subnav{display:flex; flex-wrap:wrap; gap:var(--space-2); margin-bottom:var(--space-5)}
+.subnav a{min-height:40px; padding:0 var(--space-4); border-radius:var(--radius-full); border:2px solid var(--color-border); background:var(--color-surface); color:var(--color-text); font:700 var(--fs-sm) var(--font-body); text-decoration:none; display:inline-flex; align-items:center}
+.subnav a:hover{border-color:var(--color-primary)}
+.subnav a[aria-current="page"]{background:var(--color-primary); color:var(--color-primary-contrast); border-color:var(--color-primary)}
+.learn-page{max-width:72ch; background:var(--color-surface); border:1px solid var(--color-border); border-top:6px solid var(--c,var(--blue)); border-radius:var(--radius-lg); padding:var(--space-6); box-shadow:var(--shadow-1)}
+.learn-page h1{margin:var(--space-3) 0 var(--space-4)}
+.learn-page h2{font-size:var(--fs-lg); margin:var(--space-6) 0 var(--space-3)}
+.learn-page .table-wrap{margin-bottom:var(--space-3)}
+.learn-page ul.plain{padding-left:1.2em; display:grid; gap:var(--space-2)}
+@media (max-width:640px){.learn-page{padding:var(--space-5) var(--space-4)}}
+
+
+/* ===== Feedback global ===== */
+.toast-host{position:fixed; left:50%; transform:translateX(-50%); bottom:calc(var(--tabbar-h) + env(safe-area-inset-bottom,0px) + var(--space-4)); z-index:60; display:flex; flex-direction:column; gap:var(--space-2); width:min(92vw,440px)}
+@media (min-width:960px){.toast-host{bottom:var(--space-6)}}
+.toast{display:flex; align-items:center; gap:var(--space-3); background:#141B34; color:#fff; padding:var(--space-3) var(--space-4); border-radius:var(--radius-md); box-shadow:var(--shadow-2); font-size:var(--fs-sm); border-left:6px solid var(--yellow)}
+.toast button{margin-left:auto; background:none; border:0; color:var(--yellow); font-weight:800; text-decoration:underline; cursor:pointer; min-height:36px; font-size:inherit}
+.overlay{position:fixed; inset:0; background:rgba(8,14,34,.55); display:none; place-items:center; z-index:70; padding:var(--space-4)}
+.overlay.open{display:grid}
+.modal{background:var(--color-surface); color:var(--color-text); border-radius:var(--radius-lg); padding:var(--space-6); width:min(100%,470px); box-shadow:var(--shadow-2); max-height:90vh; overflow:auto}
+.modal.wide{width:min(100%,780px)}
+.modal .actions{display:flex; gap:var(--space-3); justify-content:flex-end; margin-top:var(--space-5); flex-wrap:wrap}
+.a11y-fab{position:fixed; right:var(--space-4); bottom:calc(var(--tabbar-h) + env(safe-area-inset-bottom,0px) + var(--space-4)); z-index:50;
+  width:52px; height:52px; border-radius:50%; border:0; background:var(--purple); color:#fff; box-shadow:0 10px 24px -6px rgba(112,72,232,.7); cursor:pointer; display:grid; place-items:center}
+@media (min-width:960px){.a11y-fab{bottom:var(--space-6)}}
+.a11y-panel{position:fixed; right:var(--space-4); bottom:calc(var(--tabbar-h) + env(safe-area-inset-bottom,0px) + 84px); z-index:55; width:min(92vw,310px);
+  background:var(--color-surface); border:1px solid var(--color-border); border-radius:var(--radius-lg); padding:var(--space-4); box-shadow:var(--shadow-2); display:none}
+@media (min-width:960px){.a11y-panel{bottom:104px}}
+.a11y-panel.open{display:block}
+.a11y-panel .arow{display:flex; justify-content:space-between; align-items:center; min-height:var(--tap); gap:var(--space-2); font-size:var(--fs-sm)}
+.a11y-panel select{font:inherit; min-height:36px; border-radius:8px; border:1px solid var(--color-border); background:var(--color-surface); color:var(--color-text)}
+.a11y-panel input[type=checkbox]{width:20px; height:20px; accent-color:var(--purple)}
+
+.sumline{display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:var(--space-3); margin-bottom:var(--space-5); padding:var(--space-4) var(--space-5); border:1px solid var(--color-border); border-radius:var(--radius-lg)}
+.sumline p{margin:0; display:flex; flex-wrap:wrap; align-items:center; gap:6px 8px}
+.sumline .big{font:800 1.6rem/1 var(--font-head)}
+.linkbtn{background:none; border:0; padding:0; font:inherit; color:var(--color-primary-strong); text-decoration:underline; cursor:pointer}
+.tc{display:block; padding:0; border-top:1px solid var(--color-border)}
+.tc:first-of-type{border-top:0}
+.tc-head{display:grid; grid-template-columns:72px minmax(120px,210px) minmax(0,1fr) auto; gap:var(--space-3); align-items:center; width:100%; padding:var(--space-3) var(--space-4); background:none; border:0; text-align:left; font:inherit; color:inherit; cursor:pointer; min-height:52px}
+.tc-head:hover{background:var(--color-surface-2)}
+.tc-s{font-size:var(--fs-sm); color:var(--color-text-muted); min-width:0}
+.tc-r{display:flex; align-items:center; gap:var(--space-2)}
+.tc-r .chev{color:var(--color-text-muted); transition:transform .2s}
+.tc[data-open="true"] .chev{transform:rotate(180deg)}
+.tc-body{display:none; padding:0 var(--space-4) var(--space-4) calc(var(--space-4) + 84px)}
+.tc[data-open="true"] .tc-body{display:block}
+.tc[data-open="true"] .tc-head{background:var(--color-surface-2)}
+.tc-dl{display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:var(--space-2) var(--space-5); margin:var(--space-3) 0 0; font-size:var(--fs-sm)}
+.tc-dl dt{font-weight:800} .tc-dl dd{margin:0; color:var(--color-text-muted)}
+.tech-head{padding:var(--space-2) var(--space-4)}
+@media (max-width:640px){ .tc-head{grid-template-columns:auto minmax(0,1fr) auto} .tc-s{grid-column:2/-1; grid-row:2} .tc-body{padding-left:var(--space-4)} }
+.dom{display:flex; flex-wrap:wrap; gap:var(--space-3); margin:var(--space-2) 0 var(--space-2)}
+.dom-g{border-radius:var(--radius-lg); padding:var(--space-3); display:flex; flex-direction:column; gap:var(--space-2); border:2px solid}
+.dom-g.inv{background:var(--color-danger-soft); border-color:var(--red)}
+.dom-g.val{background:var(--color-success-soft); border-color:var(--green)}
+.dom-g.grow{flex:1 1 280px}
+.dom-l{font-size:var(--fs-sm); font-weight:800}
+.dom-g.inv .dom-l{color:var(--color-danger-text)} .dom-g.val .dom-l{color:var(--color-success-text)}
+.dom-t{display:flex; flex-wrap:wrap; gap:var(--space-2); align-items:center}
+.dom-t.spread{justify-content:space-between}
+.dom-t .side{display:flex; gap:var(--space-2); flex-wrap:wrap}
+.dom-t .gap{color:var(--color-success-text); font-weight:800; letter-spacing:.2em; padding:0 var(--space-2)}
+.vt{display:inline-flex; flex-direction:column; align-items:center; justify-content:center; gap:2px; min-width:64px; min-height:56px; padding:var(--space-2) var(--space-3); border-radius:var(--radius-md); background:var(--color-surface); border:2px solid; font:inherit; color:var(--color-text); cursor:pointer; box-shadow:0 2px 0 rgba(20,27,52,.08); transition:transform .18s var(--spring), box-shadow .18s}
+.vt b{font:800 1.05rem/1.1 ui-monospace,Menlo,monospace}
+.vt small{font-size:.72rem; font-weight:700; color:var(--color-text-muted)}
+.vt.ok{border-color:var(--green)} .vt.no{border-color:var(--red)}
+.vt.red{border-style:dashed; border-color:var(--orange)}
+.vt:not(.static):hover{transform:translateY(-3px); box-shadow:0 8px 16px -8px rgba(20,27,52,.35)}
+.vt.static{cursor:default; box-shadow:none}
+.dom-cap{margin:0 0 var(--space-4)}
+/* ===== Dinamismo só no que é clicável (desliga com "Pausar animações" e prefers-reduced-motion — AC11) ===== */
+:root{--ease:cubic-bezier(.2,.85,.25,1); --spring:cubic-bezier(.34,1.56,.64,1)}
+@keyframes rise{from{opacity:0;transform:translateY(14px) scale(.985)}to{opacity:1;transform:none}}
+@keyframes pop{0%{opacity:0;transform:scale(.3)}70%{opacity:1;transform:scale(1.15)}100%{transform:scale(1)}}
+@keyframes grow{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+@keyframes growX{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes slideIn{from{opacity:0;transform:translateY(16px) scale(.96)}to{opacity:1;transform:none}}
+@keyframes modalIn{from{opacity:0;transform:translateY(10px) scale(.96)}to{opacity:1;transform:none}}
+@keyframes fadeBg{from{opacity:0}to{opacity:1}}
+@keyframes pulse{0%{box-shadow:inset 0 0 0 3px var(--color-primary)}50%{box-shadow:inset 0 0 0 6px var(--color-primary-soft)}100%{box-shadow:inset 0 0 0 3px var(--color-primary)}}
+@keyframes wiggle{0%,100%{transform:rotate(0)}25%{transform:rotate(-8deg)}75%{transform:rotate(8deg)}}
+@keyframes sweep{from{transform:translateX(0)}to{transform:translateX(var(--sx,200px))}}
+@keyframes floaty{0%,100%{transform:translate(0,0)}50%{transform:translate(-14px,10px)}}
+.anim{animation:rise .5s var(--ease) backwards; animation-delay:calc(var(--i,0) * 55ms)}
+.uc-card,.chip,.btn,.icon-btn{transition:transform .22s var(--ease), box-shadow .22s var(--ease), background .15s, border-color .15s, color .15s}
+.uc-card:hover{transform:translateY(-6px) rotate(-.6deg); box-shadow:0 22px 34px -14px var(--sc)}
+.uc-card:nth-child(even):hover{transform:translateY(-6px) rotate(.6deg)}
+.uc-card::after{transition:transform .5s var(--ease)}
+.uc-card:hover::after{transform:scale(1.5) translate(-10px,-10px)}
+.btn-primary:hover,.btn-light:hover{transform:translateY(-2px)}
+.btn:active,.chip:active{transform:scale(.95)}
+.chip[aria-pressed="true"],.chip[aria-checked="true"]{animation:pop .3s var(--spring)}
+.nav-item svg{transition:transform .25s var(--spring)}
+.nav-item:hover svg{transform:scale(1.18) rotate(-6deg)}
+.stepper .bar{position:relative; overflow:hidden; background:var(--color-border)!important}
+.stepper .bar::after{content:""; position:absolute; inset:0; border-radius:inherit; background:transparent; transform-origin:left; transform:scaleX(0); transition:transform .45s var(--ease)}
+.step.done .bar::after{background:var(--green); transform:scaleX(1)} .step.current .bar::after{background:var(--color-primary); transform:scaleX(1)}
+.ruler .pt{transform-box:fill-box; transform-origin:center}
+.ruler .pt>g{transform-box:fill-box; transform-origin:center; animation:pop .45s var(--spring) backwards; animation-delay:calc(var(--i,0) * 70ms + 350ms)}
+.ruler .pt:hover>g{transform:scale(1.12); transition:transform .2s var(--spring)}
+.tc.flash{animation:pulse .5s ease 3}
+.toast{animation:slideIn .32s var(--spring)}
+.overlay.open{animation:fadeBg .2s ease}
+.overlay.open .modal{animation:modalIn .3s var(--spring)}
+.menu.open,.a11y-panel.open{animation:modalIn .22s var(--ease); transform-origin:top right}
+.a11y-fab{transition:transform .25s var(--spring)} .a11y-fab:hover{transform:scale(1.1) rotate(-10deg)}
+
+/* ===== Paleta 2 — referência de plataforma de cursos: azul, lima, rosa, céu e laranja ===== */
+:root{
+  --blue:#2174E0; --lime:#D9F36B; --pink:#F3B5E8; --sky:#63A7F5; --orange:#FF9F43; --ink:#16181D;
+  --green:#3E9B2F; --red:#E5484D; --yellow:var(--lime); --purple:var(--sky); --on-yellow:var(--ink); --line-orange:#D9730D;
+  --color-primary:var(--blue); --color-primary-strong:#1A63C6; --color-primary-soft:#EAF2FE;
+  --color-bg:#FFFFFF; --color-surface:#FFFFFF; --color-surface-2:#F4F5F7; --color-border:#E6E8EC;
+  --color-text:var(--ink); --color-text-muted:#5A6170;
+  --color-success-soft:#DFF5D3; --color-success-text:#2E6B17;
+  --color-danger-soft:#FDE2E1; --color-danger-text:#B42318;
+  --color-avl-soft:#FFE9D2; --color-avl-text:#9A4A00;
+  --color-pce-soft:#E3EEFD; --color-pce-text:#1F63C8;
+  --radius-lg:24px; --shadow-1:none;
+}
+.card{background:var(--color-surface-2); border-color:transparent}
+.card .card,.review.card{background:var(--color-surface)}
+.btn{border-radius:var(--radius-full)}
+.b-valid{background:var(--color-success-soft); color:var(--color-success-text)}
+.b-invalid{background:var(--color-danger-soft); color:var(--color-danger-text)}
+.b-avl{background:var(--color-avl-soft); color:var(--color-avl-text)}
+.b-pce{background:var(--color-pce-soft); color:var(--color-pce-text)}
+.b-yellow{background:var(--lime); color:var(--ink)}
+.tech{border-color:var(--color-border)}
+.tech-head,.tech-head h3{color:var(--ink)}
+.tech-head.pce{background:var(--sky)} .tech-head.avl{background:var(--orange)} .tech-head.base{background:var(--lime)}
+.t1{--t:var(--blue); --ot:#fff; --sc:rgba(33,116,224,.5)}
+.t2{--t:var(--lime); --ot:var(--ink); --sc:rgba(170,200,40,.55)}
+.t3{--t:var(--pink); --ot:var(--ink); --sc:rgba(220,120,200,.5)}
+.t4{--t:var(--sky); --ot:var(--ink); --sc:rgba(99,167,245,.55)}
+.t5{--t:var(--orange); --ot:var(--ink); --sc:rgba(255,140,40,.5)}
+.sumline{background:var(--color-surface-2); border-color:transparent}
+.side-foot{background:var(--orange)!important; color:var(--ink)!important}
+.side-foot a{color:var(--ink)!important}
+@media (min-width:960px){
+  .sidebar .nav-item{background:var(--color-primary-soft); color:var(--color-primary-strong); margin-bottom:6px}
+  .sidebar .nav-item:hover{background:#DCE9FD; color:var(--color-primary-strong)}
+  .sidebar .nav-item[aria-current="page"]{background:var(--blue); color:#fff}
+}
+.switch input:checked{background:var(--blue)}
+.cond{border-left-color:var(--sky)}
+.aside-help{border-top-color:var(--sky)}
+.a11y-fab{background:var(--pink); color:var(--ink); box-shadow:0 10px 24px -6px rgba(220,120,200,.7)}
+.a11y-panel input[type=checkbox]{accent-color:var(--blue)}
+.vt.red{border-color:var(--line-orange)} .redund{border-color:var(--line-orange)}
+.dom-g{border-width:0}
+.dom-g.inv{background:var(--color-danger-soft)} .dom-g.val{background:var(--color-success-soft)}
+.toast{border-left-color:var(--lime)} .toast button{color:var(--lime)}
+.uc-card .code{background:#fff}
+.t2 .menu-btn:hover,.t3 .menu-btn:hover,.t4 .menu-btn:hover,.t5 .menu-btn:hover{background:rgba(0,0,0,.08)}
+:root.a11y-contrast{--lime:#000; --pink:#000; --sky:#000; --orange:#000; --ink:#fff}
+.tc-v{min-width:0} .tc-v .val{white-space:normal; display:inline-block; max-width:100%}
+.tc-head{grid-template-columns:72px minmax(140px,250px) minmax(0,1fr) auto}
+@media (max-width:640px){.tc-head{grid-template-columns:auto minmax(0,1fr) auto}}
+
+</style>
+</head>
+<body>
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+<div class="app">
+  <header class="header">
+    <a class="logo" data-go="tela-casos" href="#tela-casos" aria-label="GeraCT, ir para os casos de uso">
+      <svg width="36" height="36" viewBox="0 0 34 34" aria-hidden="true">
+        <rect width="34" height="34" rx="10" fill="#2174E0"/>
+        <path d="M7 24h20" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/>
+        <path d="M10 24v-5M14 24v-9M20 24v-9M24 24v-5" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/>
+        <circle cx="14" cy="11" r="2.6" fill="#D9F36B"/><circle cx="20" cy="11" r="2.6" fill="#D9F36B"/>
+      </svg>
+      <span>Gera<b>CT</b></span>
+    </a>
+    <form class="search" role="search" id="search-form">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <label class="sr-only" for="q">Buscar CDU</label>
+      <input id="q" type="search" placeholder="Buscar CDU pelo código ou nome" autocomplete="off" list="q-sug">
+      <datalist id="q-sug"></datalist>
+      <kbd aria-hidden="true">/</kbd>
+    </form>
+    <button class="icon-btn" data-go="tela-aprender" aria-label="Ajuda: aprender as técnicas" title="Ajuda (tecla ?)">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14M12 17h.01"/></svg>
+    </button>
+  </header>
+
+  <nav class="sidebar" aria-label="Principal" id="nav-side"></nav>
+
+  <main id="conteudo" tabindex="-1">
+
+    <!-- ================= CDUs ================= -->
+    <section class="screen" id="tela-casos" data-title="Casos de uso">
+            <div class="page-head">
+        <div>
+          <h1>Casos de uso (CDUs)</h1>
+          <p class="muted" style="margin:var(--space-2) 0 0">Lista única, sem agrupamento. Salvos no servidor da GeraCT.</p>
+        </div>
+        <div class="actions"><button class="btn btn-primary" onclick="newUC()">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Cadastrar CDU</button></div>
+      </div>
+      <div class="toolbar">
+        <div class="chips" role="group" aria-label="Filtrar CDUs" id="list-filters"></div>
+        <div class="field"><label for="sort">Ordenar por</label>
+          <select id="sort"><option value="code">Código</option><option value="name">Nome (A a Z)</option><option value="cases">Mais casos de teste</option></select>
+        </div>
+      </div>
+      <p class="small muted" id="list-status" aria-live="polite"></p>
+      <div class="grid" id="uc-list"></div>
+    </section>
+
+    <!-- ================= EDITOR ================= -->
+    <section class="screen" id="tela-editor" data-title="CDU">
+      <nav class="breadcrumb" aria-label="Você está em"><a href="#tela-casos" data-go="tela-casos">Casos de uso</a><span aria-hidden="true">/</span><span aria-current="page" id="ed-crumb">Novo</span></nav>
+      <div class="page-head">
+        <h1 id="ed-title">Cadastrar CDU</h1>
+        <span class="draft" id="draft-state" aria-live="polite"></span>
+      </div>
+      <div class="stepper" id="stepper" role="list" aria-label="Blocos do template"></div>
+
+      <div class="editor">
+        <form class="card" id="ed-form" novalidate onsubmit="event.preventDefault()">
+          <fieldset class="ed-step" data-step="1" style="border:0;padding:0;margin:0">
+            <legend class="sr-only">Bloco 1: Identificação</legend>
+            <h2>Identificação</h2>
+            <div class="fields-2">
+              <div class="field" data-validate="code"><label for="f-codigo">Código</label>
+                <input id="f-codigo" placeholder="Ex.: CDU-006" maxlength="20" autocomplete="off"><span class="hint">Único em toda a plataforma. É a identidade do CDU.</span>
+                <span class="error" role="alert" id="codigo-err">✕ Informe um código, por exemplo CDU-006.</span></div>
+              <div class="field" data-validate="required"><label for="f-nome">Nome</label>
+                <input id="f-nome" placeholder="Verbo + objeto. Ex.: Realizar login" maxlength="80"><span class="hint">Descrição curta da interação. Compõe o nome do arquivo exportado.</span>
+                <span class="error" role="alert">✕ Dê um nome ao CDU, começando por um verbo.</span></div>
+            </div>
+          </fieldset>
+
+          <fieldset class="ed-step" data-step="2" hidden style="border:0;padding:0;margin:0">
+            <legend class="sr-only">Bloco 2: Contexto</legend>
+            <h2>Contexto</h2>
+            <p class="small muted">Campos do formulário do CPRE. Não são processados pelas técnicas: caracterizam o artefato como Caso de Uso e sustentam a rastreabilidade.</p>
+            <div class="fields-2">
+              <div class="field" data-validate="required"><label for="f-ator">Ator principal</label>
+                <input id="f-ator" placeholder="Ex.: Estudante" list="atores"><datalist id="atores"></datalist>
+                <span class="error" role="alert">✕ Informe quem interage com o sistema.</span></div>
+              <div class="field"><label for="f-evento">Evento disparador <span class="opt">(opcional)</span></label>
+                <input id="f-evento" placeholder="Ex.: O usuário solicita acesso ao sistema."></div>
+            </div>
+            <div class="field"><label for="f-pre">Pré-condição <span class="opt">(opcional)</span></label>
+              <input id="f-pre" placeholder="Ex.: O usuário possui cadastro ativo."></div>
+            <div class="field" data-validate="required"><label for="f-fluxo">Fluxo normal</label>
+              <textarea id="f-fluxo" rows="5" placeholder="Um passo por linha.&#10;1. O usuário informa usuário e senha.&#10;2. O sistema autentica o acesso."></textarea>
+              <span class="hint">Cenário principal de sucesso. Os passos em que o ator informa dados apontam as Variáveis de Entrada.</span>
+              <span class="error" role="alert">✕ Descreva ao menos um passo do fluxo normal.</span></div>
+            <div class="field"><label for="f-alt">Fluxos alternativos <span class="opt">(opcional)</span></label>
+              <textarea id="f-alt" placeholder="Ex.: 1a. Credencial fora do tamanho permitido: o sistema aciona E01 e volta ao passo 1."></textarea></div>
+            <div class="fields-2">
+              <div class="field"><label for="f-possuc">Pós-condição em caso de sucesso <span class="opt">(opcional)</span></label>
+                <input id="f-possuc" placeholder="Ex.: Sessão iniciada e usuário autenticado."><span class="hint">O que o caso de teste válido verifica.</span></div>
+              <div class="field"><label for="f-posfal">Pós-condição em caso de falha <span class="opt">(opcional)</span></label>
+                <input id="f-posfal" placeholder="Ex.: Acesso negado e mensagem exibida."><span class="hint">O que os casos inválidos verificam.</span></div>
+            </div>
+          </fieldset>
+
+          <fieldset class="ed-step" data-step="3" hidden style="border:0;padding:0;margin:0">
+            <legend class="sr-only">Bloco 3: Regras de negócio</legend>
+            <h2>Regras de negócio <span class="badge">opcional</span></h2>
+            <p class="small muted">Preencher este bloco antes das Variáveis de Entrada é o caminho recomendado. As regras não são processadas pelas técnicas: ajudam a descobrir quais entradas e exceções existem.</p>
+            <div class="items" id="regras" role="list" aria-label="Regras de negócio"></div>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="addItem('regras')">+ Adicionar regra de negócio</button>
+          </fieldset>
+
+          <fieldset class="ed-step" data-step="4" hidden style="border:0;padding:0;margin:0">
+            <legend class="sr-only">Bloco 4: Exceções</legend>
+            <h2>Exceções <span class="badge">opcional</span></h2>
+            <p class="small muted">Necessárias para que uma Condição possa referenciar a Saída Esperada. Sem elas, os casos mostram apenas o desfecho aceita ou rejeitada.</p>
+            <div class="items" id="excecoes" role="list" aria-label="Exceções"></div>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="addItem('excecoes')">+ Adicionar exceção</button>
+          </fieldset>
+
+          <fieldset class="ed-step" data-step="5" hidden style="border:0;padding:0;margin:0">
+            <legend class="sr-only">Bloco 5: Variáveis de Entrada</legend>
+            <h2>Variáveis de Entrada</h2>
+            <p class="muted small">O único bloco processado pelas técnicas. É a extensão da GeraCT ao formulário do CPRE: sem o domínio de cada entrada, PCE e AVL não têm o que consumir.</p>
+            <div id="cond-list"></div>
+            <button type="button" class="btn btn-secondary" onclick="addCond()">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Adicionar Variável de Entrada</button>
+            <div id="apt-box" aria-live="polite"></div>
+          </fieldset>
+
+          <div class="form-foot">
+            <div class="row">
+              <button type="button" class="btn btn-ghost" onclick="cancelEdit()">Cancelar</button>
+              <button type="button" class="btn btn-secondary" id="btn-back" onclick="stepTo(curStep-1)">Voltar</button>
+            </div>
+            <div class="row">
+              <button type="button" class="btn btn-secondary" onclick="saveUC()" title="Salvar (Ctrl+S)">Salvar</button>
+              <button type="button" class="btn btn-primary" id="btn-next" onclick="nextStep()">Continuar</button>
+            </div>
+          </div>
+        </form>
+        <aside class="card aside-help" aria-label="Ajuda deste bloco" id="ed-help"></aside>
+      </div>
+    </section>
+
+    <!-- ================= RESULTADO ================= -->
+    <section class="screen" id="tela-resultado" data-title="Casos de teste">
+      <nav class="breadcrumb" aria-label="Você está em"><a href="#tela-casos" data-go="tela-casos">Casos de uso</a><span aria-hidden="true">/</span><span id="res-crumb"></span><span aria-hidden="true">/</span><span aria-current="page">Casos de teste</span></nav>
+      <div id="res-root"></div>
+    </section>
+
+    <!-- ================= APRENDER (conteúdo de consulta) ================= -->
+    <section class="screen" id="tela-aprender" data-title="Particionamento por Classes de Equivalência">
+      <nav class="subnav" aria-label="Aprender as técnicas">
+        <a href="#tela-aprender" data-go="tela-aprender" aria-current="page">Classes de equivalência</a>
+        <a href="#tela-aprender-avl" data-go="tela-aprender-avl">Valor limite</a>
+        <a href="#tela-aprender-redundancia" data-go="tela-aprender-redundancia">Casos redundantes</a>
+      </nav>
+      <article class="learn-page" style="--c:var(--sky)">
+        <span class="badge b-pce">PCE</span>
+        <h1>Particionamento por Classes de Equivalência</h1>
+        <p>O domínio de cada Variável de Entrada é dividido em classes cujos elementos a especificação trata da mesma maneira, de modo que qualquer um deles representa os demais. As classes são válidas ou inválidas, e são derivadas das Condições da variável.</p>
+        <p>Um caso cobre todas as classes válidas de uma vez. Cada classe inválida ganha um caso exclusivo, em que só aquela variável é violada e as demais ficam no Valor Nominal Válido. Violar duas variáveis no mesmo caso causa mascaramento: não dá para saber qual delas provocou a rejeição.</p>
+        <h2>Exemplo: idade entre 12 e 18</h2>
+        <div class="table-wrap"><table>
+          <thead><tr><th scope="col">Classe</th><th scope="col">Tipo</th><th scope="col">Representante</th></tr></thead>
+          <tbody>
+            <tr><td>12 ≤ idade ≤ 18</td><td><span class="badge b-valid">✓ Válida</span></td><td><span class="val">15</span> ponto médio da faixa</td></tr>
+            <tr><td>idade &lt; 12</td><td><span class="badge b-invalid">✕ Inválida</span></td><td><span class="val">11</span></td></tr>
+            <tr><td>idade &gt; 18</td><td><span class="badge b-invalid">✕ Inválida</span></td><td><span class="val">19</span></td></tr>
+          </tbody>
+        </table></div>
+        <p class="small muted">A literatura pede um elemento de cada classe válida, sem dizer qual. A GeraCT usa o ponto médio; uma derivação manual tenderia a um valor redondo, e as duas escolhas são corretas pelo critério.</p>
+        <h2>Por tipo de variável</h2>
+        <ul class="plain">
+          <li><strong>Faixa numérica:</strong> condições de limite inferior, limite superior e incremento (padrão 1). Gera uma classe válida (dentro da faixa) e duas inválidas (abaixo e acima).</li>
+          <li><strong>Conjunto de valores:</strong> condição de valores admitidos. Cada valor admitido é uma classe válida própria, mais uma classe inválida para valores fora do conjunto. O número de casos cresce com a quantidade de valores.</li>
+          <li><strong>Texto com tamanho:</strong> condições de tamanho mínimo e máximo. As classes são definidas pelo comprimento do texto, não pelo conteúdo.</li>
+          <li><strong>Obrigatoriedade:</strong> em qualquer tipo, acrescenta a classe inválida de ausência (vazio ou nulo).</li>
+        </ul>
+      </article>
+    </section>
+
+    <section class="screen" id="tela-aprender-avl" data-title="Análise de Valor Limite">
+      <nav class="subnav" aria-label="Aprender as técnicas">
+        <a href="#tela-aprender" data-go="tela-aprender">Classes de equivalência</a>
+        <a href="#tela-aprender-avl" data-go="tela-aprender-avl" aria-current="page">Valor limite</a>
+        <a href="#tela-aprender-redundancia" data-go="tela-aprender-redundancia">Casos redundantes</a>
+      </nav>
+      <article class="learn-page" style="--c:var(--orange)">
+        <span class="badge b-avl">AVL</span>
+        <h1>Análise de Valor Limite</h1>
+        <p>Para cada limite, deriva o valor sobre ele e os valores imediatamente abaixo e acima: <code>limite − incremento</code>, <code>limite</code> e <code>limite + incremento</code>.</p>
+        <h2>Exemplo: idade entre 12 e 18, incremento 1</h2>
+        <div class="table-wrap"><table>
+          <thead><tr><th scope="col">Valor</th><th scope="col">Posição</th><th scope="col">Resultado</th></tr></thead>
+          <tbody>
+            <tr><td><span class="val">11</span></td><td>Imediatamente abaixo do limite inferior</td><td>Rejeitada</td></tr>
+            <tr><td><span class="val">12</span></td><td>Sobre o limite inferior</td><td>Aceita</td></tr>
+            <tr><td><span class="val">13</span></td><td>Imediatamente acima do limite inferior</td><td>Aceita</td></tr>
+            <tr><td><span class="val">17</span></td><td>Imediatamente abaixo do limite superior</td><td>Aceita</td></tr>
+            <tr><td><span class="val">18</span></td><td>Sobre o limite superior</td><td>Aceita</td></tr>
+            <tr><td><span class="val">19</span></td><td>Imediatamente acima do limite superior</td><td>Rejeitada</td></tr>
+          </tbody>
+        </table></div>
+        <h2>O incremento</h2>
+        <p>O “± 1” dos exemplos não é a regra da técnica: é o incremento de um domínio inteiro. Em moeda, de R$ 0,01 a R$ 5.000,00, o incremento é 0,01 e o valor imediatamente abaixo do limite superior é <span class="val">4.999,99</span>. Com ± 1, a AVL chegaria a 4.999, que está no meio da classe válida.</p>
+        <h2>Quando se aplica</h2>
+        <p>Só em domínios ordenados: faixa numérica e comprimento de texto. Em texto, a AVL varia o comprimento, nunca o conteúdo: <span class="val">"aaaaa" (5 caracteres)</span>.</p>
+        <p>Num conjunto de valores não existem extremidades. Nesse caso a GeraCT declara no resultado que a AVL não se aplica, com o motivo, em vez de omitir a técnica.</p>
+      </article>
+    </section>
+
+    <section class="screen" id="tela-aprender-redundancia" data-title="Casos redundantes">
+      <nav class="subnav" aria-label="Aprender as técnicas">
+        <a href="#tela-aprender" data-go="tela-aprender">Classes de equivalência</a>
+        <a href="#tela-aprender-avl" data-go="tela-aprender-avl">Valor limite</a>
+        <a href="#tela-aprender-redundancia" data-go="tela-aprender-redundancia" aria-current="page">Casos redundantes</a>
+      </nav>
+      <article class="learn-page" style="--c:var(--green)">
+        <span class="redund">Redundante</span>
+        <h1>Por que aparecem casos redundantes?</h1>
+        <p>PCE e AVL são critérios complementares e às vezes chegam ao mesmo valor por caminhos diferentes. Na faixa de 12 a 18, o valor <span class="val">11</span> representa a classe inválida inferior no PCE e é o valor imediatamente abaixo do limite na AVL.</p>
+        <p>A GeraCT mantém os dois casos, porque a diferença de raciocínio é o que ensina a diferença entre as técnicas, e marca o segundo como <span class="redund">Redundante</span>. Por isso a quantidade de casos gerados não é a quantidade de testes executáveis.</p>
+        <h2>Comprimento zero</h2>
+        <p>Num texto de 1 a 50 caracteres e obrigatório, a AVL deriva o comprimento 0, imediatamente abaixo do limite inferior. Esse valor já é a classe de ausência da Obrigatoriedade, então o caso da AVL recebe a marca de redundância.</p>
+      </article>
+    </section>
+
+  </main>
+
+  <nav class="tabbar" aria-label="Principal" id="nav-tab"></nav>
+</div>
+
+<div class="overlay" id="overlay" role="presentation">
+  <div class="modal" role="alertdialog" aria-modal="true" aria-labelledby="m-title" aria-describedby="m-text">
+    <h2 id="m-title"></h2>
+    <p id="m-text" class="muted"></p>
+    <div class="actions">
+      <button class="btn btn-ghost" id="m-cancel">Cancelar</button>
+      <button class="btn btn-danger" id="m-ok"></button>
+    </div>
+  </div>
+</div>
+<div class="overlay" id="ov-export" role="presentation">
+  <div class="modal wide" role="dialog" aria-modal="true" aria-labelledby="ex-title">
+    <h2 id="ex-title">Documento de Casos de Teste</h2>
+    <p class="muted small" id="ex-name"></p>
+    <pre class="md-preview" id="ex-md" tabindex="0" aria-label="Prévia do Markdown"></pre>
+    <div class="actions">
+      <button class="btn btn-ghost" id="ex-close">Fechar</button>
+      <button class="btn btn-secondary" id="ex-copy">Copiar Markdown</button>
+      <button class="btn btn-primary" id="ex-dl" hidden>Baixar arquivo .md</button>
+    </div>
+  </div>
+</div>
+<div class="overlay" id="ov-ctx" role="presentation">
+  <div class="modal wide" role="dialog" aria-modal="true" aria-labelledby="ctx-title">
+    <h2 id="ctx-title">Contexto do CDU</h2>
+    <div id="ctx-body"></div>
+    <div class="actions"><button class="btn btn-primary" id="ctx-close">Fechar</button></div>
+  </div>
+</div>
+<div class="toast-host" aria-live="polite" id="toasts"></div>
+
+<button class="a11y-fab" id="a11y-fab" aria-label="Opções de acessibilidade" aria-expanded="false" aria-controls="a11y-panel">
+  <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="4" r="2"/><path d="M4 8.5 12 10l8-1.5.4 1.9-5.4 1.3V14l2 7-1.9.6L12 16l-3.1 5.6L7 21l2-7v-2.3L3.6 10.4z"/></svg>
+</button>
+<div class="a11y-panel" id="a11y-panel" role="dialog" aria-label="Acessibilidade">
+  <strong>Acessibilidade</strong>
+  <div class="arow"><span>Tamanho do texto</span><span><button class="icon-btn" data-fs="-1" aria-label="Diminuir texto">A−</button><button class="icon-btn" data-fs="1" aria-label="Aumentar texto">A+</button></span></div>
+  <label class="arow">Alto contraste <input type="checkbox" data-a11y="contrast"></label>
+  <label class="arow">Espaçamento de texto <input type="checkbox" data-a11y="spacing"></label>
+  <label class="arow">Sublinhar links <input type="checkbox" data-a11y="links"></label>
+  <label class="arow">Baixa saturação <input type="checkbox" data-a11y="lowsat"></label>
+  <label class="arow">Pausar animações <input type="checkbox" data-a11y="nomotion"></label>
+  <label class="arow">Tema <select id="theme"><option value="">Do sistema</option><option value="light">Claro</option><option value="dark">Escuro</option></select></label>
+  <div class="arow"><span>Libras</span><button class="btn btn-ghost btn-sm" onclick="toast('Na versão final, este botão ativa o VLibras.')">Ativar VLibras</button></div>
+</div>
+
+<script>
+/* ========================= Utilidades ========================= */
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const svg=(p,s=22)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
+const ICON={
+  home:'<path d="M3 11 12 4l9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',
+  list:'<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/>',
+  plus:'<path d="M12 5v14M5 12h14"/>',
+  book:'<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5M9 7h6"/>',
+  palette:'<circle cx="12" cy="12" r="9"/><circle cx="8" cy="10" r="1.3"/><circle cx="12" cy="7.5" r="1.3"/><circle cx="16" cy="10" r="1.3"/><path d="M12 21a3 3 0 0 1 0-6h2"/>',
+  check:'<path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/>',
+  dots:'<circle cx="12" cy="5" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="12" cy="19" r="1.4"/>',
+  trash:'<path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/>',
+  edit:'<path d="M4 20h4L19 9l-4-4L4 16z"/>',
+  copy:'<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/>',
+  export:'<path d="M12 3v12M7 10l5 5 5-5M5 21h14"/>',
+  info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/>',
+  bulb:'<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/>',
+  ok:'<path d="M5 12l5 5L20 7"/>', no:'<path d="M6 6l12 12M18 6 6 18"/>',
+  draft:'<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/>',
+};
+const fmtDate=t=>new Date(t).toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit',year:'numeric'});
+function relTime(t){ const d=(Date.now()-t)/6e4; if(d<1) return 'agora mesmo'; if(d<60) return `há ${Math.round(d)} min`; if(d<1440) return `há ${Math.round(d/60)} h`; return 'em '+fmtDate(t); }
+const nz=v=>(v===''||v==null||isNaN(+v))?null:+v;
+const slug=s=>String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+const pad3=n=>String(n).padStart(3,'0'), pad2=n=>String(n).padStart(2,'0');
+
+/* ========================= Conexão com a API ========================= */
+const API='/api/casos-de-uso/';
+// O que foi salvo fica no servidor. O rascunho ainda não salvo continua no navegador (localStorage).
+const LS={ get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}}, set(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}}, del(k){try{localStorage.removeItem(k)}catch(e){}} };
+const now=Date.now();
+let UCS=[];          // CDUs no formato que o front edita
+const RESULT={};     // código -> casos gerados pelo motor (resposta de /casos/), ou {erro: [...]}
+const TIPO_API={faixa:'faixa_numerica', conjunto:'conjunto_de_valores', texto:'texto_com_tamanho'};
+const TIPO_FRONT=Object.fromEntries(Object.entries(TIPO_API).map(([k,v])=>[v,k]));
+
+async function chamarApi(caminho, opcoes={}){
+  const resp=await fetch(caminho, {headers:{'Content-Type':'application/json'}, ...opcoes});
+  const dados = resp.status!==204 && (resp.headers.get('content-type')||'').includes('json') ? await resp.json() : null;
+  return {ok:resp.ok, status:resp.status, dados};
+}
+function mensagemDeErro(r){ return r.dados&&r.dados.erros ? r.dados.erros.join(' ') : 'Não foi possível salvar. Tente de novo.'; }
+
+/* Formato do front -> formato do gabarito, que é o que a API recebe. */
+function paraApi(u){
+  const saidas=c=>{ const s={};
+    if(c.saidaDom) s[c.tipo==='conjunto'?'fora_do_conjunto':c.tipo==='texto'?'fora_do_tamanho':'fora_do_intervalo']=c.saidaDom;
+    if(c.obrig&&c.saidaAus) s.ausente=c.saidaAus;
+    return s; };
+  const condicoes=c=>{
+    if(c.tipo==='faixa') return {limite_inferior:nz(c.lo), limite_superior:nz(c.hi), incremento:nz(c.inc)??1};
+    if(c.tipo==='texto') return {tamanho_minimo:nz(c.minLen), tamanho_maximo:nz(c.maxLen)};
+    return {valores_admitidos:c.valores||[]}; };
+  return {
+    codigo:u.codigo, nome:u.nome, ator_principal:u.ator||'', fluxo_normal:u.fluxo||'',
+    evento_disparador:u.evento||'', pre_condicao:u.pre||'', fluxos_alternativos:u.alt||'',
+    pos_condicao_sucesso:u.posSucesso||'', pos_condicao_falha:u.posFalha||'',
+    regras_negocio:u.regras.map(r=>({codigo:r.codigo, descricao:r.desc})),
+    excecoes:u.excecoes.map(e=>({codigo:e.codigo, descricao:e.desc, origem:e.origem||null})),
+    variaveis_entrada:u.conds.map(c=>({nome:c.nome, tipo:TIPO_API[c.tipo], obrigatoria:!!c.obrig, origem:c.origem||null, condicoes:condicoes(c), saida_esperada:saidas(c)})),
+  };
+}
+
+/* Resposta da API -> formato do front. Uma saída só por variável: se a API tiver saída
+   diferente para cada limite, o front mostra a do limite inferior. */
+function deApi(d, indice){
+  const conds=d.variaveis_entrada.map((v,i)=>{
+    const s=v.saida_esperada||{}, k=v.condicoes||{};
+    const c={id:'c'+(i+1), nome:v.nome, tipo:TIPO_FRONT[v.tipo], obrig:v.obrigatoria, origem:v.origem||'',
+      saidaDom:s.fora_do_intervalo||s.fora_do_tamanho||s.fora_do_conjunto||s.abaixo||s.acima||'',
+      saidaAus:s.ausente||'', lo:null, hi:null, inc:1, minLen:null, maxLen:null, valores:[]};
+    if(v.tipo==='faixa_numerica'){ c.lo=k.limite_inferior??null; c.hi=k.limite_superior??null; c.inc=k.incremento??1; }
+    if(v.tipo==='texto_com_tamanho'){ c.minLen=k.tamanho_minimo??null; c.maxLen=k.tamanho_maximo??null; }
+    if(v.tipo==='conjunto_de_valores'){ c.valores=k.valores_admitidos||[]; }
+    return c; });
+  return {id:d.codigo, cenario:'', codigo:d.codigo, nome:d.nome, ator:d.ator_principal, evento:d.evento_disparador,
+    pre:d.pre_condicao, fluxo:d.fluxo_normal, alt:d.fluxos_alternativos, posSucesso:d.pos_condicao_sucesso,
+    posFalha:d.pos_condicao_falha,
+    regras:d.regras_negocio.map(r=>({codigo:r.codigo, desc:r.descricao})),
+    excecoes:d.excecoes.map(e=>({codigo:e.codigo, desc:e.descricao, origem:e.origem||''})),
+    conds, tint:(indice%5)+1, updated:now};
+}
+
+async function carregarUCS(){
+  const lista=await chamarApi(API);
+  if(!lista.ok){ toast('Não foi possível carregar os CDUs do servidor.'); return; }
+  const detalhes=await Promise.all(lista.dados.map(item=>chamarApi(API+encodeURIComponent(item.codigo)+'/')));
+  UCS=detalhes.filter(r=>r.ok).map((r,i)=>deApi(r.dados,i));
+  await Promise.all(UCS.map(atualizarResultado));
+}
+
+/* Pede ao motor os casos do CDU. Sem casos, guarda o motivo para a tela mostrar. */
+async function atualizarResultado(u){
+  if(!aptidao(u).apto){ RESULT[u.codigo]=null; return; }
+  const r=await chamarApi(API+encodeURIComponent(u.codigo)+'/casos/');
+  RESULT[u.codigo]=r.ok ? r.dados : {erro:(r.dados&&r.dados.erros)||['Não foi possível gerar os casos.']};
+}
+
+/* Grava o CDU. Se o código mudou (ou é novo), cria no código novo e apaga o antigo. */
+async function gravarCdu(u, codigoOriginal){
+  const corpo=JSON.stringify(paraApi(u));
+  const novo = codigoOriginal!==u.codigo;
+  const r = novo
+    ? await chamarApi(API,{method:'POST', body:corpo})
+    : await chamarApi(API+encodeURIComponent(u.codigo)+'/',{method:'PUT', body:corpo});
+  if(r.ok && codigoOriginal && codigoOriginal!==u.codigo){
+    await chamarApi(API+encodeURIComponent(codigoOriginal)+'/',{method:'DELETE'});
+  }
+  return r;
+}
+async function apagarCdu(codigo){ return chamarApi(API+encodeURIComponent(codigo)+'/',{method:'DELETE'}); }
+
+/* ========================= MOTOR — PCE + AVL (determinístico) ========================= */
+const TIPOS={faixa:'Faixa numérica', conjunto:'Conjunto de valores', texto:'Texto com tamanho'};
+const decs=x=>{ const s=String(x); return s.includes('e-')? +s.split('e-')[1] : (s.split('.')[1]||'').length; };
+const prec=c=>Math.max(decs(c.inc??1), decs(c.lo??0), decs(c.hi??0));
+const rnd=(c,v)=>+(+v).toFixed(prec(c));
+const fN=(c,v)=>{ const p=prec(c); return (+v).toLocaleString('pt-BR',{minimumFractionDigits:p,maximumFractionDigits:p}); };
+const incOf=c=>(nz(c.inc)&&+c.inc>0)?+c.inc:1;
+function VAL(c,raw){
+  if(raw===null) return {raw:null, key:'∅', show:'(ausente)'};
+  if(c.tipo==='faixa') return {raw, key:'n:'+raw, show:fN(c,raw)};
+  if(c.tipo==='texto'){ const n=raw.length; const q=n===0?'""':(n<=12?`"${raw}"`:`"${raw.slice(0,6)}…"`); return {raw, key: n===0?'∅':'s:'+n, show:`${q} (${n} caractere${n===1?'':'s'})`, len:n}; }
+  return {raw, key:'v:'+raw, show:`"${raw}"`};
+}
+const txt=n=>'a'.repeat(Math.max(0,n));
+function hasRestr(c){ if(c.tipo==='faixa') return nz(c.lo)!=null||nz(c.hi)!=null; if(c.tipo==='conjunto') return (c.valores||[]).length>0; if(c.tipo==='texto') return nz(c.minLen)!=null||nz(c.maxLen)!=null; return false; }
+function aptidao(u){
+  const faltas=[], avisos=[];
+  if(!u.conds.length) faltas.push('O CDU não declara nenhuma Variável de Entrada.');
+  u.conds.forEach(c=>{ const n=c.nome||'sem nome';
+    if(!c.nome) faltas.push('Uma Variável de Entrada está sem nome.');
+    if(c.tipo==='faixa'){ const a=nz(c.lo), b=nz(c.hi);
+      if(a==null&&b==null) faltas.push(`A variável \`${n}\` não possui condições. Sem limites declarados, não é possível derivar classes nem valores limite.`);
+      else if(a==null) avisos.push(`A variável \`${n}\` não tem limite inferior declarado; a AVL fica só no limite superior.`);
+      else if(b==null) avisos.push(`A variável \`${n}\` não tem limite superior declarado; a AVL fica só no limite inferior.`); }
+    if(c.tipo==='conjunto' && !(c.valores||[]).length) faltas.push(`A variável \`${n}\` não possui condições. Sem valores admitidos declarados, não é possível derivar classes nem valores limite.`);
+    if(c.tipo==='texto' && nz(c.minLen)==null && nz(c.maxLen)==null) faltas.push(`A variável \`${n}\` não possui condições. Sem limites declarados, não é possível derivar classes nem valores limite.`);
+  });
+  const aptas=u.conds.filter(c=>c.nome&&hasRestr(c));
+  return {apto:aptas.length>0, faltas, avisos, aptas};
+}
+/* Monta, a partir dos casos que o motor Python devolveu, a estrutura que as telas de resultado leem. */
+function generate(u){
+  const apt=aptidao(u), conds=apt.aptas, res=RESULT[u.codigo];
+  if(res&&res.erro) return {apt:{...apt, apto:false, faltas:res.erro}, conds:[], groups:[], base:null, cases:[], classes:[]};
+  if(!res||!res.casos||!conds.length) return {apt, conds, groups:[], base:null, cases:[], classes:[]};
+
+  const porNome=Object.fromEntries(conds.map(c=>[c.nome,c]));
+  const tecnicaDe=Object.fromEntries(res.casos.map(x=>[x.id,x.tecnica]));
+  const excTexto=code=>{ const e=(u.excecoes||[]).find(x=>x.codigo===code); return e?`${e.codigo} — ${e.desc}`:(code||''); };
+  const entradas=e=>{ const o={}; conds.forEach(c=>o[c.id]=VAL(c, e[c.nome]===undefined ? null : e[c.nome])); return o; };
+
+  // Um caso do motor vira um caso da tela. Redundância: no AVL aponta o PCE; no PCE, os AVL.
+  const converter=x=>{
+    const red=x.redundante_com||[];
+    const variavel=x.variavel ? porNome[x.variavel] : null;
+    const invalido=x.classe!=='valida';
+    return {id:x.id, tec:x.tecnica, cond:variavel?variavel.id:null, entradas:entradas(x.entrada), ok:!invalido,
+      classes:[x.id], label:x.justificativa.split('.')[0], pos:x.posicao||null,
+      restr:invalido?(/ausência/.test(x.justificativa)?'aus':'dom'):null,
+      saida:invalido?excTexto(x.saida_esperada):(u.posSucesso||''), why:x.justificativa,
+      redund: x.tecnica==='AVL' ? red.find(id=>tecnicaDe[id]==='PCE') : undefined,
+      redundWith: x.tecnica==='PCE' ? (red.filter(id=>tecnicaDe[id]==='AVL').join(', ')||undefined) : undefined};
+  };
+  const todos=res.casos.map(converter);
+  const base=todos.find(x=>!x.cond&&x.tec==='PCE');
+
+  const classeDe=(x,c)=>({id:x.id, tipo:x.ok?'valida':'invalida', desc:x.why.split('.')[0], val:x.entradas[c.id], restr:x.restr});
+  const groups=conds.map(c=>{
+    const deste=todos.filter(x=>x.cond===c.id);
+    const pce=deste.filter(x=>x.tec==='PCE'), avl=deste.filter(x=>x.tec==='AVL');
+    // Conjunto: o valor nominal também é uma classe válida (o caso base), então entra na régua.
+    const classes=(c.tipo==='conjunto'?[classeDe(base,c)]:[]).concat(pce.map(x=>classeDe(x,c)));
+    const na=c.tipo==='conjunto'?((res.inaplicabilidades||[]).find(i=>i.variavel===c.nome)||{}).motivo||null:null;
+    return {cond:c, classes, pce, avl:c.tipo==='conjunto'?[]:avl, na, notas:[]};
+  });
+  const cases=[base, ...groups.flatMap(g=>g.pce), ...groups.flatMap(g=>g.avl)];
+  const classes=groups.flatMap(g=>g.classes);
+  return {apt, conds, groups, base, cases, classes};
+}
+function stats(u){ const g=generate(u); const c=g.cases; return {g, total:c.length, pce:c.filter(x=>x.tec==='PCE').length, avl:c.filter(x=>x.tec==='AVL').length, red:c.filter(x=>x.redund).length, na:g.groups.filter(x=>x.na).length}; }
+
+/* ========================= Navegação ========================= */
+const NAV=[{id:'tela-casos',label:'Casos de uso',icon:ICON.list,also:['tela-editor','tela-resultado']},{id:'__new',label:'Cadastrar',icon:ICON.plus,tab:true},{id:'tela-aprender',label:'Aprender',icon:ICON.book,also:['tela-aprender-avl','tela-aprender-redundancia']}];
+const navLink=n=>n.id==='__new'?`<a class="nav-item" href="#tela-editor" onclick="event.preventDefault();newUC()">${svg(n.icon)}<span>${n.label}</span></a>`:`<a class="nav-item" href="#${n.id}" data-go="${n.id}" data-nav="${n.id}">${svg(n.icon)}<span>${n.label}</span></a>`;
+$('#nav-side').innerHTML=NAV.filter(n=>!n.tab).map(navLink).join('')
+ +`<div class="side-foot"><p><strong>Novo por aqui?</strong></p><p>Veja como PCE e AVL funcionam antes de começar.</p><a href="#tela-aprender" data-go="tela-aprender">Abrir o guia</a></div>`;
+$('#nav-tab').innerHTML=NAV.map(navLink).join('');
+let current='tela-casos';
+function go(id,push=true){
+  const el=document.getElementById(id); if(!el) return go('tela-casos',push);
+  if(current==='tela-editor'&&id!=='tela-editor'&&editing&&dirty){
+    return confirmAction({title:'Sair sem salvar?', text:'O rascunho continua guardado neste navegador, mas as alterações só entram no CDU quando você salvar.', confirmLabel:'Sair e manter rascunho', onConfirm:()=>{dirty=false; go(id,push);}});
+  }
+  current=id; $$('.screen').forEach(s=>s.classList.toggle('active',s===el));
+  $$('.subnav a').forEach(a=>a.dataset.go===id?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+  $$('[data-nav]').forEach(a=>{ const n=NAV.find(x=>x.id===a.dataset.nav); (a.dataset.nav===id||(n.also||[]).includes(id))?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'); });
+  document.title=`${el.dataset.title||id} — GeraCT`; if(push) history.replaceState(null,'','#'+id);
+  window.scrollTo(0,0); $('#conteudo').focus({preventScroll:true}); RENDER[id]&&RENDER[id]();
+}
+document.addEventListener('click',e=>{ const t=e.target.closest('[data-go]'); if(!t) return; e.preventDefault(); go(t.dataset.go); });
+window.addEventListener('hashchange',()=>{ const h=location.hash.slice(1); if(h&&h!==current) go(h,false); });
+
+/* ========================= Feedback ========================= */
+function toast(msg,opts={}){ const t=document.createElement('div'); t.className='toast'; t.setAttribute('role','status'); t.innerHTML=`<span>${msg}</span>`;
+  if(opts.undo){ const b=document.createElement('button'); b.textContent='Desfazer'; b.onclick=()=>{opts.undo(); t.remove(); toast('Ação desfeita.')}; t.appendChild(b); }
+  $('#toasts').appendChild(t); setTimeout(()=>t.remove(),opts.undo?7000:3500); }
+let lastFocus=null;
+function trap(ov,close){ ov.onkeydown=e=>{ if(e.key==='Escape') close(); if(e.key==='Tab'){ const f=$$('button:not([hidden]),[tabindex="0"]',ov); const i=f.indexOf(document.activeElement); if(e.shiftKey&&i<=0){e.preventDefault(); f[f.length-1].focus()} else if(!e.shiftKey&&i===f.length-1){e.preventDefault(); f[0].focus()} } }; ov.onclick=e=>{ if(e.target===ov) close(); }; }
+function confirmAction({title,text,confirmLabel='Confirmar',onConfirm,danger=true,cancelLabel='Cancelar',onCancel}){
+  const ov=$('#overlay'); $('#m-title').textContent=title; $('#m-text').textContent=text||''; const ok=$('#m-ok'), cn=$('#m-cancel');
+  ok.textContent=confirmLabel; ok.className='btn '+(danger?'btn-danger':'btn-primary'); cn.textContent=cancelLabel;
+  lastFocus=document.activeElement; ov.classList.add('open'); cn.focus();
+  const close=()=>{ ov.classList.remove('open'); lastFocus&&lastFocus.focus(); };
+  ok.onclick=()=>{ close(); onConfirm&&onConfirm(); }; cn.onclick=()=>{ close(); onCancel&&onCancel(); }; trap(ov,close);
+}
+
+/* ========================= Cartão de CDU ========================= */
+function ucCard(u){
+  const s=stats(u), a=s.g.apt;
+  const tipos=[...new Set(u.conds.map(c=>TIPOS[c.tipo]))].join(', ')||'nenhuma variável';
+  return `<article class="uc-card tint t${u.tint||1}">
+    <div><span class="code">${esc(u.codigo)}</span>${u.cenario?`<span class="cen">Cenário ${u.cenario}</span>`:''}</div>
+    <button class="icon-btn menu-btn" aria-label="Mais ações para ${esc(u.codigo)}" aria-haspopup="true" aria-expanded="false" onclick="toggleMenu(event,'${u.id}')">${svg(ICON.dots,20)}</button>
+    <div class="menu" id="menu-${u.id}" role="menu">
+      <button role="menuitem" onclick="editUC('${u.id}')">${svg(ICON.edit,18)}Editar</button>
+      <button role="menuitem" onclick="dupUC('${u.id}')">${svg(ICON.copy,18)}Duplicar</button>
+      <button role="menuitem" class="danger" onclick="delUC('${u.id}')">${svg(ICON.trash,18)}Excluir</button>
+    </div>
+    <h3><a href="#tela-resultado" onclick="event.preventDefault();${a.apto?`openResult('${u.id}')`:`editUC('${u.id}',5)`}">${esc(u.nome)}</a></h3>
+    <span class="meta">Ator principal: ${esc(u.ator||'não informado')}</span>
+    <span class="meta">${u.conds.length} ${u.conds.length===1?'variável':'variáveis'} de entrada: ${esc(tipos)}</span>
+    <span class="apt">${a.apto?`${svg(ICON.ok,16)}Apto à geração`:`${svg(ICON.draft,16)}Rascunho: ${esc(a.faltas[0]).replace(/`([^`]+)`/g,'$1')}`}</span>
+    <div class="counts">${a.apto?`<span>${s.total} casos de teste</span><span>${s.pce} PCE</span><span>${s.avl} AVL</span>${s.red?`<span>${s.red} redundantes</span>`:''}`:`<span>Complete as Variáveis de Entrada</span>`}</div>
+  </article>`;
+}
+function toggleMenu(e,id){ e.stopPropagation(); const m=$('#menu-'+id), o=!m.classList.contains('open'); $$('.menu.open').forEach(x=>x.classList.remove('open')); m.classList.toggle('open',o); e.currentTarget.setAttribute('aria-expanded',o); if(o) m.querySelector('button').focus(); }
+document.addEventListener('click',()=>$$('.menu.open').forEach(x=>x.classList.remove('open')));
+document.addEventListener('keydown',e=>{ if(e.key==='Escape') $$('.menu.open').forEach(x=>x.classList.remove('open')); });
+function rerender(){ RENDER[current]&&RENDER[current](); refreshSug(); }
+function delUC(id){ const i=UCS.findIndex(u=>u.id===id), u=UCS[i];
+  confirmAction({title:`Excluir ${u.codigo}?`, text:`"${u.nome}", com suas Variáveis de Entrada, regras e exceções, será removido do servidor. Documentos já exportados não são afetados.`, confirmLabel:'Excluir CDU',
+   onConfirm:async()=>{ const r=await apagarCdu(u.codigo); if(!r.ok&&r.status!==404){ toast('Não foi possível excluir. Tente de novo.'); return; }
+     UCS.splice(i,1); delete RESULT[u.codigo]; rerender();
+     toast(`${u.codigo} excluído.`,{undo:async()=>{ const back=await gravarCdu(u); if(back.ok){ UCS.splice(i,0,u); await atualizarResultado(u); rerender(); } }}); }}); }
+function nextCode(){ const m=Math.max(0,...UCS.map(u=>+(/(\d+)\s*$/.exec(u.codigo)||[0,0])[1])); return 'CDU-'+pad3(m+1); }
+async function dupUC(id){ const u=JSON.parse(JSON.stringify(UCS.find(x=>x.id===id))); u.id='u'+Date.now(); u.codigo=nextCode(); u.nome+=' (cópia)'; u.cenario=''; u.updated=Date.now(); u.tint=(UCS.length%5)+1;
+  const r=await gravarCdu(u); if(!r.ok){ toast(mensagemDeErro(r)); return; }
+  u.id=u.codigo; UCS.unshift(u); await atualizarResultado(u); rerender();
+  toast(`Cópia criada como ${u.codigo}.`,{undo:async()=>{ await apagarCdu(u.codigo); UCS=UCS.filter(x=>x.id!==u.id); delete RESULT[u.codigo]; rerender(); }}); }
+
+/* ========================= Lista ========================= */
+const RENDER={};
+function emptyUC(q){ return `<div class="empty card" style="grid-column:1/-1">${svg(ICON.list,40)}<h3>${q?'Nenhum CDU encontrado':'Nenhum CDU ainda'}</h3>
+  <p style="margin:0 auto var(--space-4)">${q?`Nada corresponde a ${esc(q)}. Tente outro termo ou limpe os filtros.`:'Cadastre o primeiro e veja os casos de teste aparecerem com as justificativas.'}</p>
+  ${q?`<button class="btn btn-secondary" onclick="clearFilters()">Limpar busca e filtros</button>`:`<button class="btn btn-primary" onclick="newUC()">Cadastrar CDU</button>`}</div>`; }
+let listFilter=new Set();
+function clearFilters(){ listFilter.clear(); $('#q').value=''; RENDER['tela-casos'](); }
+const LF={apto:['Aptos',u=>aptidao(u).apto],rascunho:['Rascunhos',u=>!aptidao(u).apto],faixa:['Faixa numérica',u=>u.conds.some(c=>c.tipo==='faixa')],conjunto:['Conjunto de valores',u=>u.conds.some(c=>c.tipo==='conjunto')],texto:['Texto com tamanho',u=>u.conds.some(c=>c.tipo==='texto')]};
+RENDER['tela-casos']=()=>{
+  const q=$('#q').value.trim().toLowerCase();
+  $('#list-filters').innerHTML=Object.entries(LF).map(([k,[l,f]])=>`<button class="chip" data-f="${k}" aria-pressed="${listFilter.has(k)}">${l} <span class="n">${UCS.filter(f).length}</span></button>`).join('')+(listFilter.size||q?`<button class="btn btn-ghost btn-sm" onclick="clearFilters()">Limpar filtros</button>`:'');
+  let L=UCS.filter(u=>(!q||(u.codigo+' '+u.nome+' '+u.ator).toLowerCase().includes(q))&&[...listFilter].every(k=>LF[k][1](u)));
+  const s=$('#sort').value;
+  L.sort((a,b)=>s==='name'?a.nome.localeCompare(b.nome,'pt-BR'):s==='cases'?stats(b).total-stats(a).total:a.codigo.localeCompare(b.codigo,'pt-BR',{numeric:true}));
+  $('#list-status').textContent=(q||listFilter.size)?`${L.length} de ${UCS.length} CDUs${q?` para "${q}"`:''}.`:`${UCS.length} CDUs.`;
+  $('#uc-list').innerHTML=L.length?L.map(ucCard).join(''):emptyUC(q?`"${q}"`:'os filtros selecionados');
+};
+$('#list-filters').addEventListener('click',e=>{ const c=e.target.closest('[data-f]'); if(!c) return; const f=c.dataset.f; listFilter.has(f)?listFilter.delete(f):listFilter.add(f); RENDER['tela-casos'](); $(`[data-f="${f}"]`)?.focus(); });
+$('#sort').onchange=()=>RENDER['tela-casos']();
+$('#search-form').onsubmit=e=>{ e.preventDefault(); go('tela-casos'); };
+$('#q').addEventListener('input',()=>{ if(current==='tela-casos') RENDER['tela-casos'](); });
+function refreshSug(){ $('#q-sug').innerHTML=UCS.map(u=>`<option value="${esc(u.codigo)}">${esc(u.nome)}</option>`).join(''); $('#atores').innerHTML=[...new Set(UCS.map(u=>u.ator).filter(Boolean))].map(a=>`<option value="${esc(a)}">`).join(''); }
+
+/* ========================= Editor ========================= */
+let editing=null, curStep=1, dirty=false;
+const STEPS=['Identificação','Contexto','Regras de negócio','Exceções','Variáveis de Entrada'];
+const HELP={
+ 1:`<h3>Bloco 1 de 5</h3><p class="small">Código e Nome são obrigatórios. O Código é único na plataforma e é a chave pela qual os resultados são consultados e exportados.</p><div class="callout">${svg(ICON.info,20)}<p>Com Código e Nome você já pode salvar. O CDU fica como rascunho até ter uma variável de entrada com condição declarada.</p></div>`,
+ 2:`<h3>Bloco 2 de 5</h3><p class="small">Nomes dos campos seguem o formulário de caso de uso do CPRE Foundation Level. Ator principal e Fluxo normal são obrigatórios.</p><div class="callout">${svg(ICON.info,20)}<p>A pós-condição de sucesso é o que o caso válido verifica; a de falha, o que os casos inválidos verificam.</p></div>`,
+ 3:`<h3>Bloco 3 de 5</h3><p class="small">Pense nas regras antes das variáveis de entrada. Uma regra que impõe limite a um dado informado pelo ator dá origem a uma variável, ligada pelo campo Origem no Bloco 5.</p><div class="callout">${svg(ICON.bulb,20)}<p>“Todo acesso é registrado em log” é regra legítima e não tem variável de entrada associada. Ela fica no documento, sem vínculo com as variáveis.</p></div>`,
+ 4:`<h3>Bloco 4 de 5</h3><p class="small">Cada Exceção tem código e descrição e pode apontar a regra que a originou. As Condições referenciam o código em vez de repetir o texto.</p><div class="callout">${svg(ICON.info,20)}<p>Crie uma exceção para campo obrigatório não preenchido: ela vira a Saída Esperada da classe de ausência.</p></div>`,
+ 5:`<h3>Bloco 5 de 5</h3><p class="small">Para cada variável: tipo, Obrigatoriedade, Condições e, opcionalmente, a Exceção esperada quando cada Condição é violada.</p><div class="callout">${svg(ICON.info,20)}<p>Em faixas com casas decimais, informe o Incremento (0,01 em moeda). Sem ele, a AVL confundiria valores internos com valores limite.</p></div><p class="small" style="margin-top:var(--space-3)"><a href="#tela-aprender-avl" data-go="tela-aprender-avl">Como a AVL usa o Incremento</a></p>`
+};
+const FIELDS=['codigo','nome','ator','evento','pre','fluxo','alt','possuc','posfal'], FMAP={possuc:'posSucesso',posfal:'posFalha'};
+function blankUC(){ return {id:'u'+Date.now(), cenario:'', codigo:nextCode(), nome:'', ator:'', evento:'', pre:'', fluxo:'', alt:'', posSucesso:'', posFalha:'', regras:[], excecoes:[], conds:[], tint:(UCS.length%5)+1, updated:Date.now(), _new:true}; }
+function newUC(){ const d=LS.get('geract-draft-v2',null);
+  if(d&&d._new){ confirmAction({title:'Continuar o rascunho?', text:`Há um CDU não salvo${d.nome?` ("${d.nome}")`:''}. Você pode retomá-lo ou começar do zero.`, confirmLabel:'Retomar rascunho', danger:false, cancelLabel:'Começar do zero',
+     onConfirm:()=>openEditor(d), onCancel:()=>{ LS.del('geract-draft-v2'); openEditor(blankUC()); }}); return; }
+  openEditor(blankUC()); }
+function editUC(id,step){ const d=LS.get('geract-draft-v2',null), fromDraft=d&&d.id===id; openEditor(fromDraft?d:JSON.parse(JSON.stringify(UCS.find(u=>u.id===id))),step); if(fromDraft) toast('Rascunho não salvo recuperado.'); }
+function openEditor(u,step=1){ editing=u; dirty=false;
+  FIELDS.forEach(k=>$('#f-'+k).value=u[FMAP[k]||k]||''); $$('#ed-form .field').forEach(f=>f.classList.remove('invalid'));
+  $('#ed-title').textContent=u._new?'Cadastrar CDU':`Editar ${u.codigo}`; $('#ed-crumb').textContent=u._new?'Novo':u.codigo; $('#draft-state').textContent='';
+  renderItems('regras'); renderItems('excecoes'); renderConds(); go('tela-editor'); stepTo(step); }
+function readForm(){ FIELDS.forEach(k=>editing[FMAP[k]||k]=$('#f-'+k).value.trim()); }
+let draftT=null;
+function markDirty(){ dirty=true; clearTimeout(draftT); $('#draft-state').textContent='Salvando rascunho…';
+  draftT=setTimeout(()=>{ readForm(); readConds(); LS.set('geract-draft-v2',editing); $('#draft-state').innerHTML=`${svg(ICON.ok,16)} Rascunho salvo neste navegador`; if(curStep===5) renderApt(); },500); }
+$('#ed-form').addEventListener('input',markDirty); $('#ed-form').addEventListener('change',markDirty);
+function stepTo(n){ if(n<1||n>5) return; readForm(); readConds(); curStep=n;
+  $$('.ed-step').forEach(s=>s.hidden=+s.dataset.step!==n);
+  $('#stepper').innerHTML=STEPS.map((s,i)=>`<button type="button" role="listitem" class="step ${i+1<n?'done':''} ${i+1===n?'current':''}" ${i+1===n?'aria-current="step"':''} onclick="jump(${i+1})"><div class="bar"></div><span>${i+1}. ${s}</span></button>`).join('');
+  $('#btn-back').hidden=n===1; $('#btn-next').textContent=n===5?'Gerar casos de teste':'Continuar'; $('#ed-help').innerHTML=HELP[n];
+  if(n===5){ renderConds(); renderApt(); } window.scrollTo(0,0); }
+function jump(n){ if(n<=curStep||validateStep(curStep)) stepTo(n); }
+function codeProblem(v){ if(!v) return 'Informe um código, por exemplo CDU-006.'; const d=UCS.find(u=>u.codigo.toLowerCase()===v.toLowerCase()&&u.id!==editing.id); return d?`Já existe um CDU com o código ${d.codigo}. O código é único em toda a plataforma.`:''; }
+function validateStep(n){ let ok=true, first=null; const fs=$(`.ed-step[data-step="${n}"]`);
+  $$('.field[data-validate]',fs).forEach(f=>{ const i=f.querySelector('input,textarea'); let bad;
+    if(f.dataset.validate==='code'){ const p=codeProblem(i.value.trim()); bad=!!p; if(p) $('#codigo-err').textContent='✕ '+p; } else bad=!i.value.trim();
+    f.classList.toggle('invalid',bad); i.setAttribute('aria-invalid',bad); if(bad){ ok=false; first=first||i; } });
+  if(first) first.focus(); if(!ok) toast('Corrija os campos destacados para continuar.'); return ok; }
+document.addEventListener('focusout',e=>{ const f=e.target.closest('#ed-form .field[data-validate]'); if(!f||!e.target.value) return; if(f.dataset.validate==='code'){ const p=codeProblem(e.target.value.trim()); f.classList.toggle('invalid',!!p); if(p) $('#codigo-err').textContent='✕ '+p; } else f.classList.remove('invalid'); });
+function nextStep(){ if(curStep<5){ if(validateStep(curStep)) stepTo(curStep+1); return; } generateNow(); }
+function cancelEdit(){ if(!dirty){ editing=null; return go('tela-casos'); }
+  confirmAction({title:'Descartar as alterações?', text:'O que você mudou desde o último salvamento será perdido, inclusive o rascunho.', confirmLabel:'Descartar alterações', onConfirm:()=>{ LS.del('geract-draft-v2'); dirty=false; editing=null; go('tela-casos'); }}); }
+async function saveUC(silent){ readForm(); readConds();
+  const p=codeProblem(editing.codigo); if(p||!editing.nome){ stepTo(1); validateStep(1); return false; }
+  const codigoOriginal=editing._new?null:((UCS.find(u=>u.id===editing.id)||{}).codigo||null);
+  delete editing._new; editing.updated=Date.now();
+  editing.regras=editing.regras.filter(r=>r.codigo||r.desc); editing.excecoes=editing.excecoes.filter(r=>r.codigo||r.desc);
+  const r=await gravarCdu(editing, codigoOriginal);
+  if(!r.ok){ toast(mensagemDeErro(r)); return false; }
+  editing.id=editing.codigo;
+  const copia=JSON.parse(JSON.stringify(editing));
+  const i=UCS.findIndex(u=>u.id===copia.id||(codigoOriginal&&u.codigo===codigoOriginal));
+  i>=0?UCS[i]=copia:UCS.unshift(copia);
+  await atualizarResultado(copia);
+  LS.del('geract-draft-v2'); dirty=false; refreshSug();
+  $('#ed-title').textContent=`Editar ${editing.codigo}`; $('#ed-crumb').textContent=editing.codigo; $('#draft-state').innerHTML=`${svg(ICON.ok,16)} Salvo no servidor`;
+  if(!silent){ const a=aptidao(editing); toast(a.apto?`${editing.codigo} salvo e apto à geração.`:`${editing.codigo} salvo como rascunho.`); }
+  return true; }
+async function generateNow(){ readForm(); readConds();
+  for(const n of [1,2]){ stepTo(n); if(!validateStep(n)) return; } stepTo(5);
+  const a=aptidao(editing); if(!a.apto){ renderApt(); $('#apt-box').scrollIntoView({block:'center'}); toast('Ainda não dá para gerar: veja o que falta abaixo.'); return; }
+  const b=$('#btn-next'); b.classList.add('loading'); b.setAttribute('aria-busy','true');
+  const ok=await saveUC(true); b.classList.remove('loading'); b.removeAttribute('aria-busy');
+  if(!ok) return; const id=editing.id;
+  setTimeout(()=>{ editing=null; openResult(id,true); },550); }
+/* Regras e exceções (listas código + descrição) */
+function renderItems(kind){ const L=editing[kind], R=kind==='regras';
+  $('#'+kind).innerHTML=L.length?L.map((it,i)=>`<div class="item ${R?'':'exc'}" role="listitem">
+    <input class="inp" aria-label="Código ${R?'da regra':'da exceção'} ${i+1}" data-kind="${kind}" data-i="${i}" data-k="codigo" value="${esc(it.codigo)}" placeholder="${R?'RN01':'E01'}">
+    <input class="inp wide" aria-label="Descrição ${R?'da regra':'da exceção'} ${i+1}" data-kind="${kind}" data-i="${i}" data-k="desc" value="${esc(it.desc)}" placeholder="${R?'Ex.: O cadastro é permitido apenas para candidatos de 12 a 18 anos':'Ex.: Idade fora do intervalo permitido'}">
+    ${R?''
+       :`<select class="inp" aria-label="Regra de origem da exceção ${i+1}" data-kind="${kind}" data-i="${i}" data-k="origem"><option value="">Sem regra de origem</option>${editing.regras.filter(r=>r.codigo).map(r=>`<option ${it.origem===r.codigo?'selected':''}>${esc(r.codigo)}</option>`).join('')}</select>`}
+    <button type="button" class="icon-btn" aria-label="Remover ${R?'regra':'exceção'} ${esc(it.codigo)||i+1}" data-rmi="${kind}:${i}">${svg(ICON.trash,18)}</button></div>`).join('')
+   :`<p class="small muted" style="margin:0">${R?'Nenhuma regra de negócio declarada.':'Nenhuma exceção declarada.'}</p>`; }
+function addItem(kind){ const R=kind==='regras', L=editing[kind]; const m=Math.max(0,...L.map(x=>+(/\d+/.exec(x.codigo)||[0])[0]));
+  L.push(R?{codigo:'RN'+pad2(m+1), desc:''}:{codigo:'E'+pad2(m+1), desc:'', origem:''}); renderItems(kind); markDirty(); $$(`#${kind} [data-k="desc"]`).pop().focus(); }
+['regras','excecoes'].forEach(kind=>{ const box=$('#'+kind);
+  box.addEventListener('input',e=>{ const t=e.target; if(t.dataset.kind!==kind) return; const it=editing[kind][+t.dataset.i]; it[t.dataset.k]=t.type==='checkbox'?t.checked:t.value.trim(); });
+  box.addEventListener('change',e=>{ const t=e.target; if(t.dataset.kind!==kind) return; const it=editing[kind][+t.dataset.i]; it[t.dataset.k]=t.type==='checkbox'?t.checked:t.value.trim(); });
+  box.addEventListener('click',e=>{ const b=e.target.closest('[data-rmi]'); if(!b) return; const i=+b.dataset.rmi.split(':')[1], it=editing[kind].splice(i,1)[0]; renderItems(kind); markDirty();
+    toast(`${kind==='regras'?'Regra':'Exceção'} ${it.codigo||''} removida.`,{undo:()=>{ editing[kind].splice(i,0,it); renderItems(kind); markDirty(); }}); });
+});
+/* Variáveis de Entrada */
+function excOpts(sel){ return `<option value="">Só o desfecho aceita ou rejeitada</option>`+editing.excecoes.filter(e=>e.codigo).map(e=>`<option value="${esc(e.codigo)}" ${sel===e.codigo?'selected':''}>${esc(e.codigo)} — ${esc(e.desc)}</option>`).join(''); }
+function condHTML(c,i){ const t=c.tipo;
+  const tipoChips=Object.entries(TIPOS).map(([k,l])=>`<button type="button" class="chip" role="radio" aria-checked="${t===k}" data-tipo="${k}">${l}</button>`).join('');
+  let r='';
+  if(t==='faixa') r=`<div class="fields-3">
+    <div class="field"><label for="${c.id}-lo">Limite inferior</label><input id="${c.id}-lo" data-k="lo" type="number" step="any" inputmode="decimal" value="${c.lo??''}" placeholder="Ex.: 12"></div>
+    <div class="field"><label for="${c.id}-hi">Limite superior</label><input id="${c.id}-hi" data-k="hi" type="number" step="any" inputmode="decimal" value="${c.hi??''}" placeholder="Ex.: 18"><span class="error">✕ O limite superior precisa ser maior que o inferior.</span></div>
+    <div class="field"><label for="${c.id}-inc">Incremento <span class="opt">(padrão 1)</span></label><input id="${c.id}-inc" data-k="inc" type="number" step="any" min="0" inputmode="decimal" value="${c.inc??1}"><span class="hint">Menor variação do domínio: 0,01 em moeda.</span><span class="error">✕ O incremento precisa ser maior que zero.</span></div></div>`;
+  if(t==='texto') r=`<div class="fields-3">
+    <div class="field"><label for="${c.id}-min">Tamanho mínimo</label><input id="${c.id}-min" data-k="minLen" type="number" min="0" step="1" inputmode="numeric" value="${c.minLen??''}" placeholder="Ex.: 5"><span class="hint">Em caracteres.</span></div>
+    <div class="field"><label for="${c.id}-max">Tamanho máximo</label><input id="${c.id}-max" data-k="maxLen" type="number" min="1" step="1" inputmode="numeric" value="${c.maxLen??''}" placeholder="Ex.: 20"><span class="error">✕ O máximo precisa ser maior ou igual ao mínimo.</span></div></div>`;
+  if(t==='conjunto') r=`<div class="field"><span class="lbl">Valores admitidos</span>
+    <div class="chips" data-enum>${(c.valores||[]).map((v,j)=>`<span class="chip" style="cursor:default">${esc(v)}<button type="button" class="icon-btn" style="width:30px;height:30px" aria-label="Remover ${esc(v)}" data-rmv="${j}">${svg(ICON.no,14)}</button></span>`).join('')||'<span class="small muted">Nenhum valor ainda.</span>'}</div>
+    <div class="row" style="margin-top:var(--space-2)"><input class="inp" id="${c.id}-nv" placeholder="Digite um valor e pressione Enter" style="flex:1;width:auto" aria-label="Novo valor admitido"><button type="button" class="btn btn-secondary btn-sm" data-addv>Adicionar</button></div>
+    <span class="hint">Cada valor origina uma classe válida própria.</span></div>`;
+  return `<div class="cond" data-cid="${c.id}">
+    <div class="cond-head"><span class="badge b-pce">Variável ${i+1}</span><h3>${esc(c.nome)||'Sem nome'}</h3>
+      <button type="button" class="icon-btn" aria-label="Remover variável ${esc(c.nome)||i+1}" data-rmc>${svg(ICON.trash,20)}</button></div>
+    <div class="fields-3">
+      <div class="field"><label for="${c.id}-nome">Nome</label><input id="${c.id}-nome" data-k="nome" value="${esc(c.nome)}" placeholder="Ex.: idade"><span class="error">✕ Dê um nome à variável.</span></div>
+      <div class="field"><span class="lbl">Obrigatoriedade</span><label class="switch"><input type="checkbox" data-k="obrig" ${c.obrig?'checked':''}> Obrigatória</label></div>
+      <div class="field"><label for="${c.id}-orig">Origem <span class="opt">(opcional)</span></label><select id="${c.id}-orig" data-k="origem"><option value="">Nenhuma regra</option>${editing.regras.filter(x=>x.codigo).map(x=>`<option ${c.origem===x.codigo?'selected':''}>${esc(x.codigo)}</option>`).join('')}</select></div>
+    </div>
+    <div class="field"><span class="lbl" id="${c.id}-tl">Tipo</span><div class="chips" role="radiogroup" aria-labelledby="${c.id}-tl">${tipoChips}</div></div>
+    ${r}
+    <div class="fields-2">
+      <div class="field" style="margin-bottom:0"><label for="${c.id}-sd">Saída esperada quando ${t==='conjunto'?'fora do conjunto':t==='texto'?'fora do tamanho':'fora da faixa'}</label><select id="${c.id}-sd" data-k="saidaDom">${excOpts(c.saidaDom)}</select></div>
+      ${c.obrig?`<div class="field" style="margin-bottom:0"><label for="${c.id}-sa">Saída esperada quando ausente</label><select id="${c.id}-sa" data-k="saidaAus">${excOpts(c.saidaAus)}</select></div>`:''}
+    </div>
+    ${editing.excecoes.length?'':`<p class="small muted" style="margin:var(--space-2) 0 0">Declare Exceções no bloco 4 para referenciar a Saída Esperada.</p>`}
+  </div>`; }
+function renderConds(){ const L=editing.conds; $('#cond-list').innerHTML=L.length?L.map(condHTML).join(''):`<div class="empty" style="padding:var(--space-5)"><h3>Nenhuma Variável de Entrada ainda</h3><p class="small" style="margin:0 auto">Adicione cada dado que o ator informa no Fluxo normal.</p></div>`; }
+function readConds(){ if(!editing) return; $$('#cond-list .cond').forEach(el=>{ const c=editing.conds.find(x=>x.id===el.dataset.cid); if(!c) return;
+  $$('[data-k]',el).forEach(i=>{ const k=i.dataset.k; c[k]=i.type==='checkbox'?i.checked:(i.type==='number'?(i.value===''?null:+i.value):i.value.trim()); }); }); }
+function markCondErrors(){ editing.conds.forEach(c=>{ const el=$(`.cond[data-cid="${c.id}"]`); if(!el) return; const m=(k,b)=>{ const f=$(`[data-k=${k}]`,el)?.closest('.field'); f&&f.classList.toggle('invalid',b); };
+  m('nome',!c.nome); if(c.tipo==='faixa'){ m('hi',nz(c.lo)!=null&&nz(c.hi)!=null&&+c.hi<=+c.lo); m('inc',c.inc!=null&&+c.inc<=0); } if(c.tipo==='texto') m('maxLen',nz(c.maxLen)!=null&&+c.maxLen<+(c.minLen||0)); }); }
+function condInvalid(){ return editing.conds.some(c=>!c.nome||(c.tipo==='faixa'&&((nz(c.lo)!=null&&nz(c.hi)!=null&&+c.hi<=+c.lo)||(c.inc!=null&&+c.inc<=0)))||(c.tipo==='texto'&&nz(c.maxLen)!=null&&+c.maxLen<+(c.minLen||0))); }
+function renderApt(){ readConds(); markCondErrors(); const a=aptidao(editing), bad=condInvalid();
+  if(a.apto&&!bad){ $('#apt-box').innerHTML=`<div class="apt-box ok"><p><strong>${svg(ICON.ok,18)} Apto à geração.</strong> Ao salvar, o motor gera os casos no servidor.</p>${a.faltas.length||a.avisos.length?`<ul>${[...a.faltas,...a.avisos].map(f=>`<li>${esc(f).replace(/`([^`]+)`/g,'<code>$1</code>')}</li>`).join('')}</ul>`:''}</div>`; }
+  else $('#apt-box').innerHTML=`<div class="apt-box no"><p><strong>Ainda é um rascunho.</strong> Para gerar, falta:</p><ul>${(bad?['Corrija os campos destacados nas Variáveis de Entrada.']:[]).concat(a.faltas).map(f=>`<li>${esc(f).replace(/`([^`]+)`/g,'<code>$1</code>')}</li>`).join('')}</ul></div>`; }
+function addCond(){ readConds(); const c={id:'c'+Date.now(), nome:'', tipo:'faixa', obrig:true, lo:null, hi:null, inc:1, minLen:null, maxLen:null, valores:[], origem:'', saidaDom:'', saidaAus:(editing.excecoes.find(e=>/obrigat/i.test(e.desc))||{}).codigo||''};
+  editing.conds.push(c); renderConds(); markDirty(); $(`#${c.id}-nome`).focus(); }
+$('#cond-list').addEventListener('click',e=>{ const el=e.target.closest('.cond'); if(!el) return; readConds(); const i=editing.conds.findIndex(x=>x.id===el.dataset.cid), c=editing.conds[i];
+  const tp=e.target.closest('[data-tipo]'); if(tp){ c.tipo=tp.dataset.tipo; renderConds(); markDirty(); $(`.cond[data-cid="${c.id}"] [data-tipo="${c.tipo}"]`).focus(); return; }
+  if(e.target.closest('[data-rmc]')){ const rem=editing.conds.splice(i,1)[0]; renderConds(); markDirty(); toast(`Variável “${rem.nome||'sem nome'}” removida.`,{undo:()=>{ editing.conds.splice(i,0,rem); renderConds(); markDirty(); }}); return; }
+  const rv=e.target.closest('[data-rmv]'); if(rv){ c.valores.splice(+rv.dataset.rmv,1); renderConds(); markDirty(); return; }
+  if(e.target.closest('[data-addv]')) addVal(c); });
+$('#cond-list').addEventListener('keydown',e=>{ if(e.key==='Enter'&&e.target.id?.endsWith('-nv')){ e.preventDefault(); readConds(); addVal(editing.conds.find(x=>x.id===e.target.closest('.cond').dataset.cid)); } });
+$('#cond-list').addEventListener('input',e=>{ if(e.target.dataset.k==='nome') e.target.closest('.cond').querySelector('.cond-head h3').textContent=e.target.value||'Sem nome'; });
+$('#cond-list').addEventListener('change',e=>{ if(e.target.dataset.k==='obrig'||e.target.dataset.k==='origem'){ readConds(); renderConds(); renderApt(); } });
+function addVal(c){ const inp=$(`#${c.id}-nv`), v=inp.value.trim(); if(!v) return inp.focus(); if(c.valores.includes(v)) return toast(`“${v}” já está no conjunto.`); c.valores.push(v); renderConds(); markDirty(); $(`#${c.id}-nv`).focus(); }
+
+/* ========================= Resultado ========================= */
+let resUC=null, resF='all';
+function openResult(id,fresh){ resUC=id; resF='all'; go('tela-resultado'); if(fresh) toast(`Casos de teste gerados para ${UCS.find(u=>u.id===id).codigo}.`); }
+function ruler(g){ const c=g.cond;
+  if(c.tipo==='conjunto'){
+    return `<div class="dom">${[['valida','✓ Válidas: cada valor é uma classe','val'],['invalida','✕ Inválidas','inv']].map(([t,l,k])=>{ const ks=g.classes.filter(x=>x.tipo===t); return ks.length?`<div class="dom-g ${k}"><span class="dom-l">${l}</span><div class="dom-t">${ks.map(x=>{ const ct=(x.id===g.classes[0].id?'CT-001':null)||(g.pce.find(k=>k.classes.includes(x.id))||{}).id||'CT-001'; return `<button type="button" class="vt ${t==='valida'?'ok':'no'}" data-ct="${ct}" aria-label="${esc(x.val.show)}, classe ${t==='valida'?'válida':'inválida'} ${x.id}. Abrir ${ct}"><b>${esc(x.val.show)}</b><small>${x.id} · ${ct}</small></button>`; }).join('')}</div></div>`:''; }).join('')}</div>
+    <p class="small muted dom-cap">Clique num valor para abrir o caso.</p>`; }
+  const P=g.avl; if(!P.length) return '';
+  const tx=c.tipo==='texto', lab=p=>tx?String(p.entradas[c.id].len??0):p.entradas[c.id].show;
+  const lo=tx?nz(c.minLen):nz(c.lo), hi=tx?nz(c.maxLen):nz(c.hi), f=v=>tx?v:fN(c,v), un=tx?' caracteres':'';
+  const tile=p=>`<button type="button" class="vt ${p.ok?'ok':'no'} ${p.redund?'red':''}" data-ct="${p.id}" aria-label="${esc(p.entradas[c.id].show)}, ${p.ok?'aceita':'rejeitada'}${p.redund?', redundante':''}. Abrir ${p.id}"><b>${esc(lab(p))}</b><small>${p.id}</small></button>`;
+  const below=P.filter(p=>p.pos==='lo-'&&!p.ok), above=P.filter(p=>p.pos==='hi+'&&!p.ok), inside=P.filter(p=>!below.includes(p)&&!above.includes(p));
+  const inL=inside.filter(p=>p.pos.startsWith('lo')), inH=inside.filter(p=>p.pos.startsWith('hi'));
+  const vLabel = lo!=null&&hi!=null?`${f(lo)} a ${f(hi)}${un}`: lo!=null?`a partir de ${f(lo)}${un}`:`até ${f(hi)}${un}`;
+  return `<div class="dom">
+    ${below.length?`<div class="dom-g inv"><span class="dom-l">✕ Inválida: ${tx?`menos de ${f(lo)}${un}`:`abaixo de ${f(lo)}`}</span><div class="dom-t">${below.map(tile).join('')}</div></div>`:''}
+    <div class="dom-g val grow"><span class="dom-l">✓ Válida: ${vLabel}</span><div class="dom-t spread"><span class="side">${inL.map(tile).join('')}</span>${inL.length&&inH.length?'<span class="gap" aria-hidden="true">···</span>':''}<span class="side">${inH.map(tile).join('')}</span></div></div>
+    ${above.length?`<div class="dom-g inv"><span class="dom-l">✕ Inválida: ${tx?`mais de ${f(hi)}${un}`:`acima de ${f(hi)}`}</span><div class="dom-t">${above.map(tile).join('')}</div></div>`:''}
+  </div>
+  <p class="small muted dom-cap">Valores testados pela AVL${tx?', medidos em caracteres':''}. Clique num valor para abrir o caso; borda tracejada indica redundância.</p>`; }
+const POS={'lo-':'Abaixo do limite inferior','lo':'Sobre o limite inferior','lo+':'Acima do limite inferior','hi-':'Abaixo do limite superior','hi':'Sobre o limite superior','hi+':'Acima do limite superior'};
+function focusCase(ct){ if(resF!=='all'){ resF='all'; RENDER['tela-resultado'](); } const el=document.getElementById('tc-'+ct); if(!el) return; openRow(el,true); el.scrollIntoView({behavior:'smooth',block:'center'}); el.classList.add('flash'); el.querySelector('.tc-head').focus({preventScroll:true}); setTimeout(()=>el.classList.remove('flash'),1500); }
+function openRow(el,o){ el.dataset.open=o; el.querySelector('.tc-head').setAttribute('aria-expanded',o); }
+function shortOf(g,x){ if(!x.cond) return g.conds.length>1?`Cobre ${x.classes.join(', ')}`:'Valor Nominal Válido'; if(x.tec==='AVL') return POS[x.pos]; const k=g.classes.find(c=>c.id===x.classes[0]); return k?`${k.id}: ${k.desc}`:''; }
+function caseRow(u,g,x){ const conds=g.conds, v=x.cond?x.entradas[x.cond]:null, cn=id=>conds.find(c=>c.id===id).nome, rest=conds.filter(c=>c.id!==x.cond);
+  const shown = v ? `<span class="val">${esc(v.show)}</span>` : (conds.length===1?`<span class="val">${esc(x.entradas[conds[0].id].show)}</span>`:conds.map(c=>`<span class="val">${esc(c.nome)} = ${esc(x.entradas[c.id].show)}</span>`).join(' '));
+  return `<article class="tc" id="tc-${x.id}" data-open="false">
+    <button class="tc-head" aria-expanded="false" aria-controls="tcb-${x.id}">
+      <span class="tc-id">${x.id}</span>
+      <span class="tc-v">${shown}</span>
+      <span class="tc-s">${esc(shortOf(g,x))}</span>
+      <span class="tc-r">${x.redund?`<span class="redund" title="Mesmo valor já derivado por PCE em ${x.redund}">Redundante</span>`:''}<span class="res ${x.ok?'ok':'no'}">${svg(x.ok?ICON.ok:ICON.no,16)}${x.ok?'Aceita':'Rejeitada'}</span>${svg(ICON.down,18).replace('<svg','<svg class="chev"')}</span>
+    </button>
+    <div class="tc-body" id="tcb-${x.id}">
+      <p class="tc-why"><b>Por que este caso existe:</b> ${esc(x.why)}</p>
+      <dl class="tc-dl">
+        <div><dt>Resultado esperado</dt><dd>Entrada ${x.ok?'aceita':'rejeitada'}${x.saida?`. Saída: ${esc(x.saida)}`:''}</dd></div>
+        ${x.classes.length?`<div><dt>Classes cobertas</dt><dd>${x.classes.join(', ')}</dd></div>`:''}
+        ${x.redund?`<div><dt>Redundância</dt><dd>Mesmo valor derivado por PCE em ${x.redund}. Mantido para mostrar o caminho da AVL.</dd></div>`:''}
+        ${x.redundWith?`<div><dt>Também derivado por AVL</dt><dd>${x.redundWith}</dd></div>`:''}
+        ${v&&rest.length?`<div><dt>Demais variáveis</dt><dd>${rest.map(c=>`${esc(c.nome)} = ${esc(x.entradas[c.id].show)}`).join('; ')}</dd></div>`:''}
+      </dl>
+    </div></article>`; }
+function openContext(u){ const ov=$('#ov-ctx');
+  $('#ctx-body').innerHTML=`<dl class="ctx">${[['Ator principal',u.ator],['Evento disparador',u.evento],['Pré-condição',u.pre],['Fluxo normal',u.fluxo],['Fluxos alternativos',u.alt],['Pós-condição em caso de sucesso',u.posSucesso],['Pós-condição em caso de falha',u.posFalha],['Regras de negócio',u.regras.map(r=>`${r.codigo} — ${r.desc}`).join('\n')],['Exceções',u.excecoes.map(e=>`${e.codigo} — ${e.desc}${e.origem?` (${e.origem})`:''}`).join('\n')],['Origem das variáveis',u.conds.filter(c=>c.origem).map(c=>`${c.nome}: ${c.origem}`).join('\n')]].filter(([,v])=>v).map(([k,v])=>`<div><dt>${k}</dt><dd style="white-space:pre-line">${esc(v)}</dd></div>`).join('')}</dl>`;
+  lastFocus=document.activeElement; ov.classList.add('open'); $('#ctx-close').focus(); const close=()=>{ ov.classList.remove('open'); lastFocus&&lastFocus.focus(); }; $('#ctx-close').onclick=close; trap(ov,close); }
+RENDER['tela-resultado']=()=>{
+  const u=UCS.find(x=>x.id===resUC)||UCS[0]; if(!u){ $('#res-root').innerHTML=emptyUC(); return; } resUC=u.id;
+  const s=stats(u), g=s.g; $('#res-crumb').innerHTML=`<a href="#" onclick="event.preventDefault();editUC('${u.id}')">${esc(u.codigo)}</a>`; document.title=`Casos de teste de ${u.codigo} — GeraCT`;
+  const head=`<div class="page-head"><div><h1>${esc(u.codigo)}: ${esc(u.nome)}</h1><p class="muted" style="margin:var(--space-2) 0 0">Ator principal: ${esc(u.ator||'não informado')}${u.cenario?`. Cenário Controlado ${u.cenario}`:''}. <button class="linkbtn" onclick="openContext(UCS.find(x=>x.id==='${u.id}'))">Ver contexto do CDU</button></p></div>
+    <div class="actions"><button class="btn btn-secondary" onclick="editUC('${u.id}')">${svg(ICON.edit,18)}Editar CDU</button>${g.apt.apto?`<button class="btn btn-primary" onclick="openExport()" title="Exportar (Ctrl+E)">${svg(ICON.export,18)}Exportar Markdown</button>`:''}</div></div>`;
+  if(!g.apt.apto){ $('#res-root').innerHTML=head+`<div class="card"><div class="apt-box no" style="margin:0"><p><strong>Este CDU ainda é um rascunho.</strong> Nada é gerado até que ele tenha ao menos uma variável de entrada com condição declarada. Falta:</p><ul>${g.apt.faltas.map(f=>`<li>${esc(f).replace(/`([^`]+)`/g,'<code>$1</code>')}</li>`).join('')}</ul></div><button class="btn btn-primary" style="margin-top:var(--space-4)" onclick="editUC('${u.id}',5)">Completar as Variáveis de Entrada</button></div>`; return; }
+  const notes=[...g.apt.faltas,...g.apt.avisos], single=g.conds.length===1;
+  const chip=(v,l)=>`<button class="chip" aria-pressed="${resF===v}" data-rf="${v}">${l}</button>`;
+  const on=t=>resF==='all'||resF===t;
+  $('#res-root').innerHTML=head+`
+  <div class="sumline">
+    <p><strong class="big">${s.total}</strong> <span>casos de teste</span> <span class="badge b-pce">${s.pce} PCE</span> <span class="badge b-avl">${s.avl} AVL</span>${s.red?`<span class="muted small">${s.red} redundantes, ${s.total-s.red} testes distintos. <a href="#tela-aprender-redundancia" data-go="tela-aprender-redundancia">Por quê?</a></span>`:''}</p>
+    <div class="chips" role="group" aria-label="Mostrar técnica">${chip('all','Todas')}${chip('PCE','PCE')}${chip('AVL','AVL')}</div>
+  </div>
+  ${notes.length?`<div class="callout" style="margin-bottom:var(--space-3)">${svg(ICON.info,20)}<p>${notes.map(f=>esc(f).replace(/`([^`]+)`/g,'<code>$1</code>')).join(' ')}</p></div>`:''}
+  ${!single&&on('PCE')?`<section class="tech"><div class="tech-head base"><h3>Caso válido comum</h3><span>todas as variáveis no Valor Nominal Válido</span></div>${caseRow(u,g,g.base)}</section>`:''}
+  ${g.groups.map(G=>{ const c=G.cond; const pce=(single?[g.base]:[]).concat(G.pce);
+    return `<section class="cond-block" aria-labelledby="cb-${c.id}">
+    <div class="cond-title"><h2 id="cb-${c.id}">${esc(c.nome)}</h2><span class="badge">${TIPOS[c.tipo]}${c.tipo==='faixa'?`, ${esc(domShort(c))}`:c.tipo==='texto'?`, ${esc(domShort(c))}`:''}</span><span class="badge ${c.obrig?'b-yellow':'b-na'}">${c.obrig?'Obrigatória':'Opcional'}</span></div>
+    ${ruler(G)}
+    ${on('PCE')?`<div class="tech"><div class="tech-head pce"><h3>PCE</h3><span>${pce.length} caso${pce.length===1?'':'s'}</span></div>${pce.length?pce.map(x=>caseRow(u,g,x)).join(''):`<p class="small muted" style="margin:0;padding:var(--space-3) var(--space-4)">Coberta pelo caso válido comum.</p>`}</div>`:''}
+    ${on('AVL')?(G.na?`<div class="tech"><div class="tech-head avl"><h3>AVL</h3><span>não se aplica</span></div><p class="small" style="margin:0;padding:var(--space-3) var(--space-4)">${esc(G.na)}</p></div>`
+      :`<div class="tech"><div class="tech-head avl"><h3>AVL</h3><span>${G.avl.length} casos${c.tipo==='faixa'?`, incremento ${fN(c,incOf(c))}`:', sobre o comprimento'}</span></div>${G.avl.map(x=>caseRow(u,g,x)).join('')}${G.notas.map(n=>`<p class="small muted" style="margin:0;padding:var(--space-3) var(--space-4);border-top:1px solid var(--color-border)">${esc(n)}</p>`).join('')}</div>`):''}
+    </section>`; }).join('')}`;
+  $$('#res-root .vt[data-ct]').forEach(b=>b.onclick=()=>focusCase(b.dataset.ct));
+  $$('#res-root .tc-head').forEach(b=>b.onclick=()=>{ const a=b.closest('.tc'); openRow(a,a.dataset.open!=='true'); });
+};
+function domShort(c){ if(c.tipo==='faixa'){ const a=nz(c.lo), b=nz(c.hi); return a!=null&&b!=null?`${fN(c,a)} a ${fN(c,b)}`:a!=null?`a partir de ${fN(c,a)}`:`até ${fN(c,b)}`; } const a=nz(c.minLen)??0, b=nz(c.maxLen); return b!=null?`${a} a ${b} caracteres`:`mínimo ${a}`; }
+document.addEventListener('click',e=>{ const f=e.target.closest('[data-rf]'); if(!f) return; resF=f.dataset.rf; RENDER['tela-resultado'](); $(`[data-rf="${resF}"]`)?.focus(); });
+
+let downloads=null;
+(async()=>{ try{ if(window.claude&&typeof window.claude.use==='function') downloads=await window.claude.use('downloads'); }catch(e){ downloads=null; } })();
+async function openExport(){ const u=UCS.find(x=>x.id===resUC), name=`${u.codigo}-${slug(u.nome)}.md`, ov=$('#ov-export');
+  const resp=await fetch(API+encodeURIComponent(u.codigo)+'/documento/'); if(!resp.ok){ toast('Não foi possível gerar o documento. Confira os campos do CDU.'); return; }
+  const md=await resp.text();
+  $('#ex-md').textContent=md; $('#ex-name').textContent=`Arquivo ${name}. Gerado pelo servidor a partir dos casos de teste.`; $('#ex-dl').hidden=!downloads;
+  lastFocus=document.activeElement; ov.classList.add('open'); $('#ex-copy').focus(); const close=()=>{ ov.classList.remove('open'); lastFocus&&lastFocus.focus(); }; $('#ex-close').onclick=close; trap(ov,close);
+  $('#ex-copy').onclick=async()=>{ try{ await navigator.clipboard.writeText(md); toast('Markdown copiado.'); }catch(e){ const r=document.createRange(); r.selectNodeContents($('#ex-md')); const s=getSelection(); s.removeAllRanges(); s.addRange(r); toast('Texto selecionado. Use Ctrl+C para copiar.'); } };
+  $('#ex-dl').onclick=async()=>{ const b=$('#ex-dl'); b.classList.add('loading'); try{ await downloads.save({filename:name, data:md}); toast(`${name} baixado.`); }catch(e){ toast(e&&e.code==='declined'?'Download cancelado.':'Não foi possível baixar aqui. Use Copiar Markdown.'); } finally{ b.classList.remove('loading'); } }; }
+
+/* ========================= Acessibilidade e atalhos ========================= */
+const root=document.documentElement; let prefs=LS.get('geract-a11y',{});
+function apply(){ ['contrast','spacing','links','lowsat','nomotion'].forEach(k=>root.classList.toggle('a11y-'+k,!!prefs[k])); root.style.setProperty('--fs-scale',prefs.fs||1);
+  prefs.theme?root.setAttribute('data-theme',prefs.theme):root.removeAttribute('data-theme'); $$('[data-a11y]').forEach(i=>i.checked=!!prefs[i.dataset.a11y]); $('#theme').value=prefs.theme||''; }
+$$('[data-a11y]').forEach(i=>i.onchange=()=>{ prefs[i.dataset.a11y]=i.checked; LS.set('geract-a11y',prefs); apply(); });
+$$('[data-fs]').forEach(b=>b.onclick=()=>{ prefs.fs=Math.min(1.6,Math.max(.85,(prefs.fs||1)+(+b.dataset.fs)*.1)); LS.set('geract-a11y',prefs); apply(); });
+$('#theme').onchange=e=>{ prefs.theme=e.target.value; LS.set('geract-a11y',prefs); apply(); };
+const fab=$('#a11y-fab'), panel=$('#a11y-panel');
+fab.onclick=()=>{ const o=panel.classList.toggle('open'); fab.setAttribute('aria-expanded',o); if(o) panel.querySelector('button,input').focus(); };
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'&&panel.classList.contains('open')){ panel.classList.remove('open'); fab.setAttribute('aria-expanded',false); fab.focus(); }
+  const typing=/input|textarea|select/i.test(document.activeElement.tagName);
+  if(e.key==='/'&&!typing){ e.preventDefault(); $('#q').focus(); }
+  if(e.key==='?'&&!typing) go('tela-aprender');
+  if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='s'&&current==='tela-editor'){ e.preventDefault(); saveUC(); }
+  if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='e'&&current==='tela-resultado'){ e.preventDefault(); openExport(); }
+});
+
+/* ========================= Dinamismo ========================= */
+const motionOff=()=>root.classList.contains('a11y-nomotion')||matchMedia('(prefers-reduced-motion: reduce)').matches;
+function animateIn(scope){ if(!scope||motionOff()) return;
+  const sel='.uc-card';
+  let i=0; $$(sel,scope).forEach(el=>{ if(el.closest('.anim')&&el.closest('.anim')!==el) return; el.classList.remove('anim'); void el.offsetWidth; el.style.setProperty('--i',Math.min(i++,14)); el.classList.add('anim'); });
+}
+const _go=go; go=function(id,push=true){ const before=current; _go(id,push); const el=document.getElementById(current); if(el&&(before!==current||id===current)) animateIn(el); };
+const _rr=RENDER['tela-resultado']; RENDER['tela-resultado']=()=>{ _rr(); if(current==='tela-resultado') requestAnimationFrame(()=>animateIn($('#res-root'))); };
+const _rc=RENDER['tela-casos']; RENDER['tela-casos']=()=>{ _rc(); if(current==='tela-casos') animateIn($('#uc-list')); };
+const _rcond=renderConds; renderConds=function(){ _rcond(); };
+
+
+apply();
+(async()=>{ await carregarUCS(); refreshSug();
+  const start=location.hash.slice(1); if(start==='tela-resultado') resUC=UCS[0]?.id;
+  go(start==='tela-editor'?'tela-casos':(document.getElementById(start)?start:'tela-casos'),false); })();
+</script>
+</body>
+</html>
+
+</body></html>
