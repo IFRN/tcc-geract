@@ -103,3 +103,40 @@ def test_determinismo(cenario):
     primeira = motor.gerar_casos(cenario["caso_de_uso"])
     segunda = motor.gerar_casos(cenario["caso_de_uso"])
     assert primeira == segunda
+
+
+def _como_conjunto(valor):
+    """O gabarito escreve `redundante_com` como nulo, um id ou uma lista."""
+    if valor is None:
+        return set()
+    if isinstance(valor, str):
+        return {valor}
+    return set(valor)
+
+
+@pytest.mark.parametrize("caso_de_uso, esperado", list(casos_parametrizados()))
+def test_saida_esperada(caso_de_uso, esperado):
+    """Casos inválidos apontam a exceção correta (E01, E02); casos válidos não apontam nenhuma."""
+    obtido = gerados_por_cenario(caso_de_uso)[esperado["id"]]
+    assert obtido["saida_esperada"] == esperado.get("saida_esperada"), "saída divergente"
+
+
+@pytest.mark.parametrize("caso_de_uso, esperado", list(casos_parametrizados()))
+def test_redundancia(caso_de_uso, esperado):
+    """Casos com a mesma entrada são marcados como redundantes entre si."""
+    obtido = gerados_por_cenario(caso_de_uso)[esperado["id"]]
+    assert set(obtido["redundante_com"] or []) == _como_conjunto(esperado["redundante_com"]), (
+        "redundância divergente"
+    )
+
+
+@pytest.mark.parametrize("caso_de_uso, esperado", list(casos_parametrizados()))
+def test_justificativa_menciona_variavel(caso_de_uso, esperado):
+    """A justificativa é gerada por modelo, então não é comparada palavra por palavra com o
+    gabarito. Aqui basta que exista e que cite ao menos uma variável da entrada."""
+    obtido = gerados_por_cenario(caso_de_uso)[esperado["id"]]
+    justificativa = obtido["justificativa"]
+    assert justificativa, "justificativa vazia"
+    assert any(nome in justificativa for nome in obtido["entrada"]), (
+        "justificativa não menciona nenhuma variável"
+    )
