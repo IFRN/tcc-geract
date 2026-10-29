@@ -14,36 +14,97 @@ O público-alvo é o estudante que está aprendendo a projetar testes funcionais
 
 **Curso:** Tecnologia em Análise e Desenvolvimento de Sistemas — IFRN, Campus Natal-Central
 
-## Ambiente local
+## Pré-requisitos
 
-> A preencher conforme o ambiente for configurado (a partir de 12/10), mantendo as dependências fixadas — o RNF04 exige que o projeto suba a partir deste README, em repositório limpo.
+- Python 3.12 (o projeto usa Django 5.2, que exige Python 3.10 ou superior)
+- Docker, para subir o PostgreSQL. Os testes do Django e o servidor precisam dele.
 
-```powershell
-# backend (execute a partir da raiz do repositório)
-python -m venv .venv
-.\.venv\Scripts\Activate.ps1
+## Banco de dados (PostgreSQL)
+
+O banco roda em um container Docker, na porta `5433` para não conflitar com um PostgreSQL já instalado na `5432`:
+
+```bash
+docker run -d --name geract-pg \
+  -e POSTGRES_USER=geract \
+  -e POSTGRES_PASSWORD=<escolha-uma-senha> \
+  -e POSTGRES_DB=geract \
+  -p 5433:5432 postgres:16
+```
+
+Depois de criar o container, configure as variáveis de conexão. O `settings.py` lê estas variáveis do ambiente (ele não lê o arquivo `.env` sozinho):
+
+| Variável | Padrão | Valor para o container acima |
+| --- | --- | --- |
+| `POSTGRES_DB` | `geract` | `geract` |
+| `POSTGRES_USER` | `geract` | `geract` |
+| `POSTGRES_PASSWORD` | vazio | a senha escolhida |
+| `POSTGRES_HOST` | `localhost` | `localhost` |
+| `POSTGRES_PORT` | `5432` | `5433` |
+
+Se preferir guardar as variáveis em um arquivo `.env` na raiz (já ignorado pelo Git), carregue-as no terminal antes de rodar qualquer comando:
+
+```bash
+set -a; . ./.env; set +a   # macOS / Linux
+```
+
+## Ambiente Python
+
+A partir da raiz do repositório:
+
+```bash
+python3.12 -m venv .venv
+source .venv/bin/activate          # Windows: .\.venv\Scripts\Activate.ps1
 pip install -r backend/requirements.txt
+```
+
+## Rodar com o front
+
+O front é um arquivo único, `frontend/index.html`, e o próprio Django o serve na mesma origem da API. Não há build nem `npm`.
+
+```bash
 cd backend
 python manage.py migrate
+python manage.py carregar_exemplos     # opcional: cria os cinco cenários do gabarito
 python manage.py runserver
 ```
 
-Para iniciar o frontend, em outro terminal a partir da raiz:
+Abra `http://127.0.0.1:8000/`. A lista de CDUs, o editor, os casos gerados e a exportação em Markdown usam a API.
 
-```powershell
-cd frontend
-npm install
-npm run dev
+## Rodar sem o front (só a API)
+
+Use os mesmos passos de banco e migração, e não precisa abrir a página. Os endpoints ficam em `http://127.0.0.1:8000/api/`:
+
+| Método e caminho | O que faz |
+| --- | --- |
+| `GET /api/casos-de-uso/` | lista os CDUs (código e nome) |
+| `POST /api/casos-de-uso/` | cadastra um CDU (rascunho permitido) |
+| `GET /api/casos-de-uso/<codigo>/` | lê um CDU |
+| `PUT /api/casos-de-uso/<codigo>/` | substitui um CDU |
+| `DELETE /api/casos-de-uso/<codigo>/` | exclui um CDU |
+| `GET /api/casos-de-uso/<codigo>/casos/` | gera os casos de teste (422 se o CDU ainda não puder ser gerado) |
+| `GET /api/casos-de-uso/<codigo>/documento/` | documento de casos de teste em Markdown |
+
+Exemplo, com os cenários já carregados:
+
+```bash
+curl http://127.0.0.1:8000/api/casos-de-uso/CDU-001/casos/
 ```
 
 ## Testes
 
-O motor de geração é validado contra os cenários do Gabarito, em `gabarito/`.
+Há duas suítes, com requisitos diferentes:
 
-```powershell
+```bash
 cd backend
+
+# Motor, validação e gabarito. Não precisa de banco.
 pytest
+
+# API e modelos do Django. Precisa do PostgreSQL rodando.
+python manage.py test geract.api
 ```
+
+Para rodar tudo, execute as duas. A suíte do gabarito compara o motor com os cenários em `gabarito/`, que é a fonte única da validação.
 
 ## Documentação
 
@@ -56,7 +117,7 @@ pytest
 
 ```
 backend/    Django (config/) e domínio da aplicação (geract/core/, geract/api/)
-frontend/   React + TypeScript
+frontend/   HTML único (index.html), servido pelo Django
 gabarito/   cenários controlados em YAML — fonte única da validação
 scripts/    geração do apêndice do TCC a partir do gabarito
 docs/       documento de visão, template de CDU e ADRs

@@ -151,7 +151,7 @@ O RNF02 merece destaque porque trata da confiabilidade do próprio mecanismo que
 - **Sem entidade agrupadora:** os CDUs formam lista única e plana, com unicidade global do
   Código.
 - **Casos de Teste não são persistidos:** por determinismo do motor, são derivados sob demanda.
-- **Tecnologias:** React com TypeScript no front-end, Django/Python no back-end, PostgreSQL
+- **Tecnologias:** HTML com JavaScript no front-end, servido pelo Django, Django/Python no back-end, PostgreSQL
   como banco, Git e GitHub para versionamento.
 
 ---
