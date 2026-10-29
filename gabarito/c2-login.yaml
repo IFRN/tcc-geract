@@ -164,7 +164,9 @@ casos_esperados:
     justificativa: >
       Comprimento situado exatamente sobre o mínimo de usuario.
     base: L4 + L5 + P4
-    redundante_com: CT-001
+    redundante_com:
+      - CT-001
+      - CT-013
 
   - id: CT-010
     tecnica: AVL
@@ -222,7 +224,9 @@ casos_esperados:
     justificativa: >
       Comprimento situado exatamente sobre o mínimo de senha.
     base: L4 + L5 + P4
-    redundante_com: CT-001
+    redundante_com:
+      - CT-001
+      - CT-009
 
   - id: CT-014
     tecnica: AVL
