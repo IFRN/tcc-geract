@@ -99,14 +99,52 @@ Há duas suítes, com requisitos diferentes:
 ```bash
 cd backend
 
-# Motor, validação e gabarito. Não precisa de banco.
+# Motor, validação e gabarito. Não precisa de banco nem do Django.
 pytest
 
 # API e modelos do Django. Precisa do PostgreSQL rodando.
 python manage.py test geract.api
 ```
 
-Para rodar tudo, execute as duas. A suíte do gabarito compara o motor com os cenários em `gabarito/`, que é a fonte única da validação.
+Para rodar tudo, execute as duas.
+
+### Testar o motor isoladamente
+
+O `pytest` roda apenas `backend/tests/`, que contém a suíte do gabarito (`test_gabarito.py`) e a validação do caso de uso (`test_validacao.py`). Nenhum desses testes inicia o Django nem acessa o banco, então o motor pode ser verificado sozinho.
+
+Para cada caso esperado de cada cenário em `gabarito/`, a suíte do gabarito confere:
+
+- **id**: o motor gera um caso com o mesmo identificador;
+- **técnica**: PCE ou AVL;
+- **entrada**: os valores de cada variável;
+- **classe**: válida ou inválida;
+- **resultado esperado**: aceito ou rejeitado;
+- **saída de exceção**: E01, E02 etc. (casos válidos não têm saída);
+- **redundância**: os casos com a mesma entrada estão marcados entre si;
+- **justificativa**: existe e menciona pelo menos uma variável do caso. O texto não é comparado palavra por palavra.
+
+Também há testes que conferem que o motor não gera casos a mais e que a mesma entrada produz sempre a mesma saída.
+
+Para rodar só um cenário, use o nome dele com `-k`. Por exemplo, o login (C2):
+
+```bash
+pytest -k C2
+```
+
+Para chamar o motor direto num terminal Python, a partir de `backend/`:
+
+```python
+import yaml
+from geract.core.gerador import gerar_casos
+
+with open("../gabarito/c2-login.yaml", encoding="utf-8") as arquivo:
+    caso = yaml.safe_load(arquivo)["caso_de_uso"]
+
+for c in gerar_casos(caso):
+    print(c["id"], c["tecnica"], c["entrada"], c["classe"], c["saida_esperada"])
+```
+
+A função recebe o caso de uso no mesmo formato do gabarito e devolve uma lista de dicionários, cada um com `id`, `tecnica`, `entrada`, `classe`, `resultado_esperado`, `saida_esperada`, `justificativa`, `variavel`, `posicao` e `redundante_com`.
 
 ## Documentação
 
