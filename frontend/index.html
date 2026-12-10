@@ -880,10 +880,11 @@ function generate(u){
 
   const porNome=Object.fromEntries(conds.map(c=>[c.nome,c]));
   const tecnicaDe=Object.fromEntries(res.casos.map(x=>[x.id,x.tecnica]));
+  const ordem=Object.fromEntries(res.casos.map((x,i)=>[x.id,i]));
   const excTexto=code=>{ const e=(u.excecoes||[]).find(x=>x.codigo===code); return e?`${e.codigo} — ${e.desc}`:(code||''); };
   const entradas=e=>{ const o={}; conds.forEach(c=>o[c.id]=VAL(c, e[c.nome]===undefined ? null : e[c.nome])); return o; };
 
-  // Um caso do motor vira um caso da tela. Redundância: no AVL aponta o PCE; no PCE, os AVL.
+  // Um caso do motor vira um caso da tela. Redundância: quem repete uma entrada já vista aponta o primeiro caso dela; o primeiro lista os que o repetem.
   const converter=x=>{
     const red=x.redundante_com||[];
     const variavel=x.variavel ? porNome[x.variavel] : null;
@@ -892,8 +893,8 @@ function generate(u){
       classes:[x.id], label:x.justificativa.split('.')[0], pos:x.posicao||null,
       restr:invalido?(/ausência/.test(x.justificativa)?'aus':'dom'):null,
       saida:invalido?excTexto(x.saida_esperada):(u.posSucesso||''), why:x.justificativa,
-      redund: x.tecnica==='AVL' ? red.find(id=>tecnicaDe[id]==='PCE') : undefined,
-      redundWith: x.tecnica==='PCE' ? (red.filter(id=>tecnicaDe[id]==='AVL').join(', ')||undefined) : undefined};
+      redund: red.find(id=>ordem[id]<ordem[x.id]),
+      redundWith: red.some(id=>ordem[id]<ordem[x.id]) ? undefined : (red.filter(id=>ordem[id]>ordem[x.id]).join(', ')||undefined)};
   };
   const todos=res.casos.map(converter);
   const base=todos.find(x=>!x.cond&&x.tec==='PCE');
@@ -1173,15 +1174,15 @@ function caseRow(u,g,x){ const conds=g.conds, v=x.cond?x.entradas[x.cond]:null, 
       <span class="tc-id">${x.id}</span>
       <span class="tc-v">${shown}</span>
       <span class="tc-s">${esc(shortOf(g,x))}</span>
-      <span class="tc-r">${x.redund?`<span class="redund" title="Mesmo valor já derivado por PCE em ${x.redund}">Redundante</span>`:''}<span class="res ${x.ok?'ok':'no'}">${svg(x.ok?ICON.ok:ICON.no,16)}${x.ok?'Aceita':'Rejeitada'}</span>${svg(ICON.down,18).replace('<svg','<svg class="chev"')}</span>
+      <span class="tc-r">${x.redund?`<span class="redund" title="Mesma entrada já derivada em ${x.redund}">Redundante</span>`:''}<span class="res ${x.ok?'ok':'no'}">${svg(x.ok?ICON.ok:ICON.no,16)}${x.ok?'Aceita':'Rejeitada'}</span>${svg(ICON.down,18).replace('<svg','<svg class="chev"')}</span>
     </button>
     <div class="tc-body" id="tcb-${x.id}">
       <p class="tc-why"><b>Por que este caso existe:</b> ${esc(x.why)}</p>
       <dl class="tc-dl">
         <div><dt>Resultado esperado</dt><dd>Entrada ${x.ok?'aceita':'rejeitada'}${x.saida?`. Saída: ${esc(x.saida)}`:''}</dd></div>
         ${x.classes.length?`<div><dt>Classes cobertas</dt><dd>${x.classes.join(', ')}</dd></div>`:''}
-        ${x.redund?`<div><dt>Redundância</dt><dd>Mesmo valor derivado por PCE em ${x.redund}. Mantido para mostrar o caminho da AVL.</dd></div>`:''}
-        ${x.redundWith?`<div><dt>Também derivado por AVL</dt><dd>${x.redundWith}</dd></div>`:''}
+        ${x.redund?`<div><dt>Redundância</dt><dd>Mesma entrada derivada em ${x.redund}. Mantido para mostrar o raciocínio que chegou a ela.</dd></div>`:''}
+        ${x.redundWith?`<div><dt>Também derivado em</dt><dd>${x.redundWith}</dd></div>`:''}
         ${v&&rest.length?`<div><dt>Demais variáveis</dt><dd>${rest.map(c=>`${esc(c.nome)} = ${esc(x.entradas[c.id].show)}`).join('; ')}</dd></div>`:''}
       </dl>
     </div></article>`; }
