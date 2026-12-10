@@ -31,6 +31,12 @@ docker run -d --name geract-pg \
   -p 5433:5432 postgres:16
 ```
 
+O `docker run` só é necessário na primeira vez. Depois de reiniciar o computador, o container fica parado; para religá-lo:
+
+```bash
+docker start geract-pg
+```
+
 Depois de criar o container, configure as variáveis de conexão. O `settings.py` carrega automaticamente o arquivo `.env` na raiz do repositório, sem sobrescrever variáveis já definidas no ambiente:
 
 | Variável | Padrão | Valor para o container acima |
@@ -152,6 +158,15 @@ A função recebe o caso de uso no mesmo formato do gabarito e devolve uma lista
 - [Glossário](GLOSSARIO.md) — terminologia do domínio
 - [Template de CDU](docs/template-cdu.md) — estrutura de entrada da plataforma
 - [Decisões de arquitetura](docs/adr/) — ADRs
+- Diagramas em Mermaid: [arquitetura em camadas](docs/arquitetura-camadas.mmd), [fluxo da plataforma](docs/fluxo-geract.mmd) e [modelo de dados](docs/modelo-dados.mmd)
+
+## Apêndice do TCC
+
+O apêndice com o gabarito dos cenários é gerado a partir de `gabarito/`, sem transcrição manual (ADR-0005). A partir da raiz do repositório:
+
+```bash
+python scripts/gerar_apendice.py > apendice-gabarito.md
+```
 
 ## Estrutura
 
@@ -160,5 +175,5 @@ backend/    Django (config/) e domínio da aplicação (geract/core/, geract/api
 frontend/   HTML único (index.html), servido pelo Django
 gabarito/   cenários controlados em YAML — fonte única da validação
 scripts/    geração do apêndice do TCC a partir do gabarito
-docs/       documento de visão, template de CDU e ADRs
+docs/       documento de visão, template de CDU, ADRs e diagramas
 ```
