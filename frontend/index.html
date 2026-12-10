@@ -913,7 +913,7 @@ function generate(u){
   const classes=groups.flatMap(g=>g.classes);
   return {apt, conds, groups, base, cases, classes};
 }
-function stats(u){ const g=generate(u); const c=g.cases; return {g, total:c.length, pce:c.filter(x=>x.tec==='PCE').length, avl:c.filter(x=>x.tec==='AVL').length, red:c.filter(x=>x.redund).length, na:g.groups.filter(x=>x.na).length}; }
+function stats(u){ const g=generate(u); const c=g.cases; return {g, total:c.length, pce:c.filter(x=>x.tec==='PCE').length, avl:c.filter(x=>x.tec==='AVL').length, red:c.length-new Set(c.map(x=>JSON.stringify(Object.values(x.entradas).map(v=>v.raw)))).size, na:g.groups.filter(x=>x.na).length}; }
 
 /* ========================= Navegação ========================= */
 const NAV=[{id:'tela-casos',label:'Casos de uso',icon:ICON.list,also:['tela-editor','tela-resultado']},{id:'__new',label:'Cadastrar',icon:ICON.plus,tab:true},{id:'tela-aprender',label:'Aprender',icon:ICON.book,also:['tela-aprender-avl','tela-aprender-redundancia']}];
